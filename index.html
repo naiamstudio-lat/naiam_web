@@ -1,71 +1,448 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Naiam Studio — Immersive 3D Experiences That Sell</title>
-  <meta name="description" content="Naiam Studio is a software factory building immersive 3D experiences: interactive configurators, virtual tours and real-time 3D for real estate, automotive dealerships, yachts and beyond.">
-  <meta name="theme-color" content="#050708">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Naiam Studio">
-  <meta property="og:title" content="Naiam Studio — Immersive 3D Experiences That Sell">
-  <meta property="og:description" content="Interactive 3D configurators, virtual tours and product experiences for real estate, automotive and yachts.">
-  <meta property="og:url" content="https://www.naiamstudio.com/">
-  <meta property="og:image" content="assets/hero-showroom.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naiam Studio — Immersive 3D Experiences That Sell</title>
+<meta name="description" content="Naiam Studio is a software factory building immersive 3D experiences: interactive configurators, virtual tours and real-time 3D for real estate, automotive dealerships, yachts and beyond.">
+<meta name="theme-color" content="#050708">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050708;
+  --line:rgba(148,233,216,.18);
+  --text:#f4f8f7;
+  --muted:#b3c4c0;
+  --mint:#7fe7cf;
+  --teal:#22b8a6;
+  --violet:#9a7bff;
+  --grad:linear-gradient(92deg,#8ff0d2 0%,#2ec4b6 38%,#7c6cf0 78%,#a78bfa 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2{font-family:"Sora","Manrope",sans-serif;line-height:1.07;margin:0 0 .45em;letter-spacing:-.015em;font-weight:800}
+h1{font-size:clamp(2.5rem,6.2vw,5rem)}
+h2{font-size:clamp(2.1rem,5vw,4rem)}
+p{margin:0}
+a{color:var(--mint)}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.container{width:min(1220px,100% - 3rem);margin-inline:auto}
+
+/* Scroll progress */
+.progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:80;background:rgba(255,255,255,.06)}
+.progress-bar{height:100%;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+
+/* Nav */
+.site-header{position:fixed;inset:0 0 auto;z-index:70;background:linear-gradient(180deg,rgba(5,7,8,.78),rgba(5,7,8,0))}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem 0}
+.brand{display:inline-flex;align-items:center;text-decoration:none;flex:none}
+.brand img{height:38px;width:auto} /* logo chico en nav */
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-demo{color:var(--text);text-decoration:none;font-weight:700;opacity:.9;transition:opacity .2s,color .2s}
+.nav-demo:hover{opacity:1;color:var(--mint)}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;justify-content:center;
+  padding:.85rem 1.6rem;border-radius:999px;font-weight:800;font-size:1rem;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:transform .2s,box-shadow .2s,border-color .2s,color .2s;font-family:inherit;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-gradient{background:var(--grad);color:#06231f;box-shadow:0 10px 30px rgba(46,196,182,.30)}
+.btn-gradient:hover{box-shadow:0 14px 36px rgba(124,108,240,.42)}
+.btn-ghost{background:rgba(5,10,11,.45);color:var(--text);border-color:rgba(148,233,216,.4);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+.btn-small{padding:.55rem 1.25rem;font-size:.95rem}
+.play{font-size:.75em}
+
+/* Pinned stage journey */
+.journey{position:relative;height:480vh}
+.stage{position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate}
+.stage-bg{position:absolute;inset:-6% 0;z-index:-3;will-change:transform}
+.stage-bg img{width:100%;height:100%;object-fit:cover}
+.glow{position:absolute;inset:0;z-index:-2;pointer-events:none;will-change:opacity}
+.glow-mint{background:radial-gradient(760px 460px at 16% 30%,rgba(46,196,182,.34),transparent 65%),radial-gradient(620px 420px at 85% 90%,rgba(127,231,207,.16),transparent 65%)}
+.glow-violet{background:radial-gradient(780px 480px at 86% 24%,rgba(124,108,240,.40),transparent 65%),radial-gradient(640px 440px at 12% 92%,rgba(154,123,255,.20),transparent 65%);opacity:0}
+.vignette{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,7,8,.55) 0%,rgba(5,7,8,.12) 30%,rgba(5,7,8,.28) 62%,rgba(5,7,8,.92) 100%),
+             linear-gradient(90deg,rgba(5,7,8,.72) 0%,rgba(5,7,8,.18) 55%,rgba(5,7,8,.05) 100%);
+}
+
+/* Panels crossfading over the stage */
+.panel{
+  position:absolute;inset:0;display:flex;align-items:center;
+  padding:6.5rem 0 5.5rem;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;
+}
+.panel-inner{width:min(1220px,100% - 3rem);margin-inline:auto;position:relative}
+.panel-copy{max-width:40rem;position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;text-transform:uppercase;
+  letter-spacing:.16em;font-size:.78rem;font-weight:800;color:var(--mint);margin-bottom:1.05rem;
+}
+.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(127,231,207,.9);flex:none}
+.lead{font-size:clamp(1.05rem,1.6vw,1.28rem);color:var(--muted);max-width:35rem;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.9rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;margin:1.7rem 0 0;padding:0}
+.hero-tags li{padding:.4rem .95rem;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.9rem;background:rgba(5,10,11,.5);backdrop-filter:blur(8px)}
+.hero-tags .tag-more{color:var(--mint)}
+
+/* Headline word reveal */
+.word{display:inline-block;opacity:0;transform:translateY(.55em) rotate(1.5deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+body.loaded .word{opacity:1;transform:none}
+
+/* Industry moments */
+.numeral{
+  position:absolute;z-index:1;right:-.04em;top:50%;transform:translateY(-54%);
+  font-family:"Sora",sans-serif;font-weight:800;line-height:.85;pointer-events:none;user-select:none;
+  font-size:clamp(11rem,30vw,26rem);color:transparent;
+  -webkit-text-stroke:2px rgba(127,231,207,.35);
+  text-shadow:0 0 90px rgba(46,196,182,.18);
+}
+.industry-kicker{font-family:"Sora",sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--mint);margin-bottom:1rem}
+.mini-list{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.55rem;color:var(--text);font-weight:600}
+.mini-list li{padding-left:1.25rem;position:relative;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.mini-list li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
+
+/* Final CTA */
+.cta-card{
+  max-width:44rem;padding:clamp(1.8rem,4vw,3rem);border-radius:28px;
+  border:1px solid var(--line);background:rgba(7,12,13,.68);backdrop-filter:blur(16px);
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+}
+.cta-mail{margin-top:1.6rem;color:var(--muted)}
+.cta-mail a{font-weight:800;text-decoration:none}
+.cta-mail a:hover{text-decoration:underline}
+.copyright{margin-top:2.2rem;color:var(--muted);font-size:.9rem}
+
+/* Stage chrome: dots + scroll hint */
+.dots{position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:.7rem}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid rgba(244,248,247,.55);background:transparent;padding:0;cursor:pointer;transition:transform .3s,background .3s,border-color .3s}
+.dot.active{background:var(--grad);border-color:transparent;transform:scale(1.45)}
+.scroll-hint{
+  position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:20;
+  display:grid;justify-items:center;gap:.45rem;color:var(--muted);
+  font-size:.75rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;pointer-events:none;
+}
+.scroll-hint .mouse{width:24px;height:38px;border:2px solid rgba(244,248,247,.5);border-radius:14px;position:relative}
+.scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--mint);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}60%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.chapter{
+  position:absolute;left:1.4rem;bottom:1.6rem;z-index:20;color:var(--muted);
+  font-family:"Sora",sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.14em;pointer-events:none;
+}
+.chapter strong{color:var(--text)}
+
+/* Mobile */
+@media (max-width:860px){
+  .container,.panel-inner{width:calc(100% - 2.2rem)}
+  .brand img{height:34px}
+  .panel{align-items:flex-end;padding:6rem 0 6.2rem}
+  .numeral{font-size:clamp(9rem,52vw,15rem);top:26%;right:-.12em;opacity:.8}
+  .dots{right:.8rem}
+  .chapter{display:none}
+  .vignette{background:linear-gradient(180deg,rgba(5,7,8,.5) 0%,rgba(5,7,8,.08) 32%,rgba(5,7,8,.55) 62%,rgba(5,7,8,.95) 100%)}
+}
+@media (max-width:420px){
+  .nav-demo{display:none}
+  .hero-actions .btn{flex:1 1 auto;padding:.8rem 1rem;font-size:.95rem}
+  .hero-tags li{padding:.34rem .8rem;font-size:.85rem}
+  .scroll-hint{display:none}
+}
+
+/* Reduced motion: static stacked story, no pinning */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .progress,.dots,.scroll-hint,.chapter{display:none}
+  .journey{height:auto}
+  .stage{position:relative;height:auto;overflow:visible;padding-top:5.5rem}
+  .stage-bg{position:absolute;inset:0;height:100dvh}
+  .glow-violet{opacity:.5}
+  .panel{position:relative;inset:auto;min-height:0;padding:3.2rem 0;opacity:1;visibility:visible;pointer-events:auto}
+  .word{opacity:1;transform:none;transition:none}
+  .scroll-hint .mouse::after{animation:none}
+  .btn{transition:none}
+}
+</style>
 </head>
 <body>
-  <div class="page">
-    <div class="hero-glow" aria-hidden="true"></div>
 
-    <header class="site-header">
-      <nav class="nav container" aria-label="Primary">
-        <a class="brand" href="./" aria-label="Naiam Studio home">
-          <img src="assets/logo-naiam-studio.png" alt="Naiam Studio" width="989" height="395">
-        </a>
-        <div class="nav-links">
-          <a class="nav-demo" href="https://democar.naiamstudio.com" target="_blank" rel="noopener">Live demo</a>
-          <a class="btn btn-gradient btn-small" href="mailto:naiam.founders@gmail.com?subject=3D%20project%20inquiry%20—%20Naiam%20Studio">Contact</a>
+<div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="./" aria-label="Naiam Studio home">
+      <img src="assets/logo-naiam-studio.png" alt="Naiam Studio" width="989" height="395">
+    </a>
+    <div class="nav-links">
+      <a class="nav-demo" href="https://democar.naiamstudio.com" target="_blank" rel="noopener">Live demo</a>
+      <a class="btn btn-gradient btn-small" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%21%20I%27d%20like%20to%20talk%20about%20an%20immersive%203D%20project." target="_blank" rel="noopener">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="journey" id="journey" aria-label="Naiam Studio immersive 3D story">
+  <div class="stage" id="stage">
+    <div class="stage-bg" id="stageBg" aria-hidden="true">
+      <img src="assets/hero-showroom.webp" alt="" width="1800" height="1013" fetchpriority="high">
+    </div>
+    <div class="glow glow-mint" id="glowMint" aria-hidden="true"></div>
+    <div class="glow glow-violet" id="glowViolet" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- 0 · Hero -->
+    <section class="panel" data-panel aria-labelledby="hero-title">
+      <div class="panel-inner">
+        <div class="panel-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Software factory · Immersive 3D</p>
+          <h1 id="hero-title">We build immersive 3D experiences <span class="grad-text">that sell.</span></h1>
+          <p class="lead">Interactive configurators, virtual tours and real-time product experiences — designed, engineered and shipped for the web. Keep scrolling: this is the showroom.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gradient" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%21%20I%27d%20like%20to%20talk%20about%20an%20immersive%203D%20project." target="_blank" rel="noopener">Start a project</a>
+            <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> See the car demo</a>
+          </div>
+          <ul class="hero-tags" aria-label="Industries we serve">
+            <li>Real Estate</li><li>Automotive</li><li>Yachts</li><li class="tag-more">+ more</li>
+          </ul>
         </div>
-      </nav>
-    </header>
+      </div>
+    </section>
 
-    <main class="hero container">
-      <section class="hero-copy" aria-labelledby="hero-title">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Software factory · Immersive 3D</p>
-        <h1 id="hero-title">We build immersive 3D experiences <span class="grad-text">that sell.</span></h1>
-        <p class="lead">Interactive configurators, virtual tours and real-time product experiences for real estate, automotive and yachts — designed, engineered and shipped for the web.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gradient" href="mailto:naiam.founders@gmail.com?subject=3D%20project%20inquiry%20—%20Naiam%20Studio">Start a project</a>
-          <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener">
-            <span class="play" aria-hidden="true">▶</span> See the car demo
-          </a>
+    <!-- 1 · Real Estate -->
+    <section class="panel" data-panel aria-labelledby="re-title">
+      <div class="panel-inner">
+        <div class="numeral" data-numeral aria-hidden="true">01</div>
+        <div class="panel-copy">
+          <p class="industry-kicker">01 — Real Estate</p>
+          <h2 id="re-title">Walk the home <span class="grad-text">before it exists.</span></h2>
+          <p class="lead">Off-plan developments, model units and masterplans people can explore from anywhere — with availability and finishes one click away.</p>
+          <ul class="mini-list">
+            <li>Virtual model-unit tours</li>
+            <li>Finish &amp; layout configurators</li>
+            <li>Interactive masterplans</li>
+          </ul>
         </div>
-        <ul class="hero-tags" aria-label="Industries we serve">
-          <li>Real Estate</li>
-          <li>Automotive</li>
-          <li>Yachts</li>
-          <li class="tag-more">+ more</li>
-        </ul>
-      </section>
+      </div>
+    </section>
 
-      <figure class="hero-media">
-        <img src="assets/hero-showroom.webp" alt="Dark 3D showroom with a sports car, an architectural model and a yacht lit in mint and violet" width="1800" height="1013" fetchpriority="high">
-        <figcaption class="hero-chip"><span class="live-dot"></span> Real-time 3D · Drag, configure, explore</figcaption>
-      </figure>
-    </main>
+    <!-- 2 · Automotive -->
+    <section class="panel" data-panel aria-labelledby="auto-title">
+      <div class="panel-inner">
+        <div class="numeral" data-numeral aria-hidden="true">02</div>
+        <div class="panel-copy">
+          <p class="industry-kicker">02 — Automotive &amp; Dealerships</p>
+          <h2 id="auto-title">A showroom that <span class="grad-text">never closes.</span></h2>
+          <p class="lead">Paint, wheels, spoilers, interiors and trim — configured in real time on your website or in-store screens.</p>
+          <ul class="mini-list">
+            <li>Exterior &amp; interior configurators</li>
+            <li>Accessory and tuning visualizers</li>
+            <li>Digital showroom experiences</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> Open the live car demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer class="site-footer container">
-      <p class="services">3D Configurators <span aria-hidden="true">·</span> Virtual Tours <span aria-hidden="true">·</span> Interactive Product Experiences</p>
-      <p class="copyright">© <span id="year">2026</span> Naiam Studio</p>
-    </footer>
+    <!-- 3 · Yachts -->
+    <section class="panel" data-panel aria-labelledby="yacht-title">
+      <div class="panel-inner">
+        <div class="numeral" data-numeral aria-hidden="true">03</div>
+        <div class="panel-copy">
+          <p class="industry-kicker">03 — Marine &amp; Yachts</p>
+          <h2 id="yacht-title">Feel the deck <span class="grad-text">before boarding.</span></h2>
+          <p class="lead">Deck-by-deck tours and cabin configurators that let buyers feel the space, the light and the materials — from anywhere in the world.</p>
+          <ul class="mini-list">
+            <li>Deck &amp; cabin virtual tours</li>
+            <li>Materials and layout options</li>
+            <li>Charter and sales presentations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Final CTA -->
+    <section class="panel" data-panel aria-labelledby="cta-title">
+      <div class="panel-inner">
+        <div class="cta-card">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Your product, in 3D</p>
+          <h2 id="cta-title">What would you like people to <span class="grad-text">experience?</span></h2>
+          <p class="lead">Furniture, industrial equipment, retail, events — if it can be modeled, it can be experienced. Tell us what you sell and we will reply with honest first thoughts and a path to a prototype.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gradient" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%21%20I%27d%20like%20to%20talk%20about%20an%20immersive%203D%20project." target="_blank" rel="noopener">Start a project</a>
+            <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> See the car demo</a>
+          </div>
+          <p class="cta-mail">Prefer email? <a href="mailto:naiam.founders@gmail.com">naiam.founders@gmail.com</a></p>
+          <p class="copyright">© <span id="year">2026</span> Naiam Studio · Immersive 3D experiences, built for the web.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter" aria-hidden="true"><strong id="chapterNow">01</strong> / 05</div>
+    <nav class="dots" id="dots" aria-label="Story chapters"></nav>
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+      <span class="mouse"></span><span>Scroll</span>
+    </div>
   </div>
+</main>
 
-  <script src="script.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  // Split the headline into words for the staggered reveal.
+  var title = document.getElementById("hero-title");
+  if (title) {
+    var delay = 0;
+    function wrapWords(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            var span = document.createElement("span");
+            span.className = "word";
+            span.style.transitionDelay = (delay += 70) + "ms";
+            span.textContent = part;
+            frag.appendChild(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrapWords(child);
+        }
+      });
+    }
+    wrapWords(title);
+  }
+  requestAnimationFrame(function () { document.body.classList.add("loaded"); });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var journey = document.getElementById("journey");
+  var panels = Array.prototype.slice.call(document.querySelectorAll("[data-panel]"));
+  var numerals = panels.map(function (p) { return p.querySelector("[data-numeral]"); });
+  var stageBg = document.getElementById("stageBg");
+  var glowMint = document.getElementById("glowMint");
+  var glowViolet = document.getElementById("glowViolet");
+  var progressBar = document.getElementById("progressBar");
+  var scrollHint = document.getElementById("scrollHint");
+  var chapterNow = document.getElementById("chapterNow");
+  var dotsNav = document.getElementById("dots");
+
+  // Panel centers along the 0..1 scroll timeline.
+  var CENTERS = [0, 0.27, 0.51, 0.75, 1];
+  var LABELS = ["Intro", "Real Estate", "Automotive", "Yachts", "Start a project"];
+
+  var dots = CENTERS.map(function (center, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot";
+    b.setAttribute("aria-label", "Go to " + LABELS[i]);
+    b.addEventListener("click", function () {
+      var total = journey.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: journey.offsetTop + center * total, behavior: reduced.matches ? "auto" : "smooth" });
+    });
+    dotsNav.appendChild(b);
+    return b;
+  });
+
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  var target = 0, current = 0, rafId = null;
+
+  function readProgress() {
+    var total = journey.offsetHeight - window.innerHeight;
+    if (total <= 0) return 0;
+    return clamp(-journey.getBoundingClientRect().top / total, 0, 1);
+  }
+
+  function render(p) {
+    progressBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+
+    // Cinematic background: slow push-in + parallax drift.
+    var scale = 1.06 + p * 0.22;
+    var drift = (0.5 - p) * 56;
+    stageBg.style.transform = "translate3d(0," + drift.toFixed(1) + "px,0) scale(" + scale.toFixed(4) + ")";
+
+    // Glow crossfades mint -> violet across the journey.
+    glowMint.style.opacity = String(1 - p * 0.85);
+    glowViolet.style.opacity = String(clamp(p * 1.15, 0, 1));
+
+    scrollHint.style.opacity = String(clamp(1 - p / 0.035, 0, 1));
+
+    var nearest = 0, nearestDist = Infinity;
+    panels.forEach(function (panel, i) {
+      var d = p - CENTERS[i];
+      var ad = Math.abs(d);
+      // Plateau near the center, then fade/slide out.
+      var opacity = clamp(1 - Math.max(0, ad - 0.055) / 0.105, 0, 1);
+      var y = d * -260;
+      var s = 0.965 + opacity * 0.035;
+      panel.style.opacity = opacity.toFixed(3);
+      panel.style.transform = "translate3d(0," + y.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
+      panel.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
+      panel.style.pointerEvents = opacity > 0.6 ? "auto" : "none";
+      panel.setAttribute("aria-hidden", opacity <= 0.01 ? "true" : "false");
+      if (numerals[i]) {
+        numerals[i].style.transform = "translate3d(" + (d * 340).toFixed(1) + "px,-54%,0)";
+      }
+      if (ad < nearestDist) { nearestDist = ad; nearest = i; }
+    });
+
+    dots.forEach(function (dot, i) { dot.classList.toggle("active", i === nearest); });
+    chapterNow.textContent = "0" + (nearest + 1);
+  }
+
+  function loop() {
+    current += (target - current) * 0.085; // lerp smoothing
+    if (Math.abs(target - current) < 0.00012) current = target;
+    render(current);
+    rafId = current !== target ? requestAnimationFrame(loop) : null;
+  }
+  function kick() {
+    target = readProgress();
+    if (rafId === null) rafId = requestAnimationFrame(loop);
+  }
+
+  function enable() {
+    current = target = readProgress();
+    render(current);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+  }
+  function disable() {
+    window.removeEventListener("scroll", kick);
+    window.removeEventListener("resize", kick);
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
+    // CSS (reduced-motion block) shows every panel stacked; clear inline styles.
+    panels.forEach(function (panel) {
+      panel.removeAttribute("style");
+      panel.removeAttribute("aria-hidden");
+    });
+    numerals.forEach(function (n) { if (n) n.removeAttribute("style"); });
+    [stageBg, glowMint, glowViolet, progressBar, scrollHint].forEach(function (el) {
+      if (el) el.removeAttribute("style");
+    });
+  }
+
+  if (reduced.matches) { disable(); } else { enable(); }
+  if (typeof reduced.addEventListener === "function") {
+    reduced.addEventListener("change", function (e) { e.matches ? disable() : enable(); });
+  }
+})();
+</script>
 </body>
 </html>
