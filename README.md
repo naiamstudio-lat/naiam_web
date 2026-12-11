@@ -1,8 +1,9 @@
 # Naiam Studio — Website
 
-English-language marketing site for **Naiam Studio**, a software factory building
-immersive 3D experiences for real estate, automotive dealerships, yachts and
-other interactive product experiences.
+English-language, **hero-only** site (single viewport, no scroll) for
+**Naiam Studio**, a software factory building immersive 3D experiences for
+real estate, automotive dealerships, yachts and other interactive product
+experiences.
 
 Dark Showroom concept, brand colors only: black, white, mint/teal and violet
 from the Naiam Studio logo.
@@ -11,6 +12,8 @@ from the Naiam Studio logo.
 
 Static site, no build step: vanilla HTML, CSS and JavaScript with relative
 paths, ready for GitHub Pages or Cloudflare Pages.
+
+Preview: https://naiamstudio-lat.github.io/naiam_web/
 
 ## Preview locally
 
@@ -22,12 +25,12 @@ python3 -m http.server 8000
 
 ## Structure
 
-- `index.html` — all sections (hero, what we do, industries, playground,
-  how we work, studio, contact)
-- `styles.css` — dark showroom design system, responsive, reduced-motion aware
-- `script.js` — mobile nav, scroll reveal, contact form via `mailto:`
+- `index.html` — the single hero: nav, headline, CTAs, industry tags, footer strip
+- `styles.css` — dark showroom design, 100dvh layout with `overflow: hidden`,
+  responsive (showroom image becomes the backdrop on mobile), reduced-motion aware
+- `script.js` — footer year only
 - `assets/logo-naiam-studio.png` — new logo, cropped, transparent background
-  (rendered small: 40px tall in the nav, 44px in the footer)
+  (rendered small: 40px tall in the nav, 34px on mobile)
 - `assets/hero-showroom.webp` — hero image
 - `assets/favicon.png` — isotipo favicon
 
