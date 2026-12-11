@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naiam Studio — Immersive 3D Experiences That Sell</title>
+<meta name="description" content="Naiam Studio is a software factory building immersive 3D experiences: interactive configurators, virtual tours and real-time 3D for real estate, automotive dealerships, yachts and beyond.">
+<meta name="theme-color" content="#050708">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050708; --panel:#0c1114; --line:rgba(148,233,216,.16);
+  --text:#f4f8f7; --muted:#a7b8b5;
+  --mint:#7fe7cf; --teal:#22b8a6; --violet:#9a7bff;
+  --accent:#7fe7cf; --accent-soft:rgba(127,231,207,.35);
+  --grad:linear-gradient(92deg,#8ff0d2 0%,#2ec4b6 38%,#7c6cf0 78%,#a78bfa 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Sora","Manrope",sans-serif;line-height:1.08;margin:0 0 .45em;letter-spacing:-.015em}
+h1{font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:700}
+h3{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:700}
+p{margin:0}
+a{color:var(--mint)}
+img{display:block;max-width:100%}
+.container{width:min(1220px,100% - 3rem);margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:800;color:var(--accent);margin-bottom:1rem;transition:color .4s}
+.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent-soft);flex:none;transition:background .4s}
+
+/* Scroll progress */
+.progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:80;transform-origin:0 50%;transform:scaleX(0);background:var(--grad)}
+
+/* Nav */
+.site-header{position:fixed;inset:0 0 auto;z-index:70;background:linear-gradient(180deg,rgba(5,7,8,.88),rgba(5,7,8,.55) 70%,transparent);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem 0}
+.brand{display:inline-flex;flex:none;text-decoration:none}
+.brand img{height:38px;width:auto} /* logo small in nav */
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-demo{color:var(--text);text-decoration:none;font-weight:700;opacity:.88}
+.nav-demo:hover{opacity:1;color:var(--mint)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;justify-content:center;padding:.85rem 1.6rem;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-gradient{background:var(--grad);color:#06231f;box-shadow:0 10px 30px rgba(46,196,182,.28)}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--text);border-color:rgba(148,233,216,.35)}
+.btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+.btn-small{padding:.55rem 1.25rem;font-size:.95rem}
+.play{font-size:.75em}
+
+/* Ambient glows follow the chosen accent */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity .4s;
+  background:
+    radial-gradient(600px 360px at 14% 22%,var(--accent-soft),transparent 65%),
+    radial-gradient(700px 400px at 88% 10%,rgba(124,108,240,.18),transparent 65%),
+    radial-gradient(760px 460px at 55% 112%,rgba(46,196,182,.10),transparent 65%);
+  opacity:.55;
+}
+
+/* ---------- Hero: tall track, sticky stage, scroll = orbit ---------- */
+.hero-track{position:relative;height:230vh}
+.hero-stage{position:sticky;top:0;height:100dvh;display:grid;align-items:center;overflow:hidden;padding-top:4.5rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+.hero-copy{will-change:transform,opacity}
+.lead{font-size:clamp(1.02rem,1.5vw,1.22rem);color:var(--muted);max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin:1.7rem 0 1.5rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;margin:0;padding:0}
+.hero-tags li{padding:.4rem .95rem;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.03)}
+.hero-tags .tag-more{color:var(--mint)}
+.scroll-hint{margin-top:2rem;color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+.scroll-hint .wheel{width:20px;height:32px;border:2px solid var(--line);border-radius:12px;position:relative;flex:none}
+.scroll-hint .wheel::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:3px;background:var(--accent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+
+.orbit-wrap{position:relative;perspective:1200px;min-width:0}
+.orbit-ring{
+  position:absolute;inset:-9% -6%;border-radius:50%;pointer-events:none;will-change:transform;
+  background:conic-gradient(from 0deg,transparent 0 62%,var(--mint) 78%,var(--teal) 86%,var(--violet) 96%,transparent 100%);
+  -webkit-mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 82%,transparent 83%);
+          mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 82%,transparent 83%);
+  filter:drop-shadow(0 0 18px var(--accent-soft));opacity:.9;
+}
+.orbit-ring.ring-2{inset:-16% -12%;opacity:.35;animation:none;
+  background:conic-gradient(from 180deg,transparent 0 70%,var(--violet) 88%,var(--mint) 100%);
+}
+.orbit-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent);top:6%;right:10%;transition:background .4s}
+.glass-panel{
+  position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px -18px var(--accent-soft);
+  transform-style:preserve-3d;will-change:transform;background:var(--panel);
+  transition:box-shadow .4s;
+}
+.glass-panel img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.glass-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 38%),linear-gradient(180deg,transparent 60%,rgba(5,7,8,.6));}
+.hero-chip{position:absolute;left:1rem;bottom:1rem;z-index:2;display:inline-flex;align-items:center;gap:.5rem;background:rgba(5,10,11,.72);backdrop-filter:blur(8px);border:1px solid var(--line);padding:.45rem .9rem;border-radius:999px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:none;animation:pulse 2s infinite;transition:background .4s}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.orbit-readout{position:absolute;right:1rem;top:1rem;z-index:2;font-family:"Sora",sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.12em;color:var(--text);background:rgba(5,10,11,.6);border:1px solid var(--line);padding:.35rem .8rem;border-radius:999px;backdrop-filter:blur(8px)}
+
+/* ---------- Configurator strip ---------- */
+.config{padding:clamp(3rem,7vh,5rem) 0}
+.config-panel{border:1px solid var(--line);border-radius:26px;padding:clamp(1.6rem,3.5vw,2.6rem);
+  background:linear-gradient(180deg,rgba(16,23,27,.9),rgba(9,13,15,.9));
+  box-shadow:0 0 80px -30px var(--accent-soft);transition:box-shadow .4s;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.config-panel p{color:var(--muted);max-width:36rem}
+.swatches{display:flex;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
+.swatch{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s;background:var(--sw)}
+.swatch:hover{transform:translateY(-3px) scale(1.05)}
+.swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15),0 12px 30px -8px var(--sw)}
+.swatch span{position:absolute;left:50%;bottom:-1.55rem;transform:translateX(-50%);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.swatch[aria-pressed="true"] span{color:var(--text)}
+.config-note{margin-top:2.2rem;font-size:.9rem;color:var(--muted)}
+
+/* ---------- Industry cards: 3D flip/tilt on scroll ---------- */
+.industries{padding:clamp(2rem,6vh,4rem) 0 clamp(3rem,8vh,6rem)}
+.section-head{max-width:44rem;margin-bottom:2.6rem}
+.section-head p{color:var(--muted);font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;perspective:1400px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:24px;padding:2rem 1.8rem;min-height:340px;
+  background:linear-gradient(180deg,#10171b,#090e10);transform-style:preserve-3d;will-change:transform,opacity;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background:radial-gradient(340px 200px at 85% 0%,var(--accent-soft),transparent 65%);transition:opacity .4s}
+.card > *{position:relative;transform:translateZ(34px)}
+.card-num{font-family:"Sora",sans-serif;font-weight:800;letter-spacing:.12em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1rem}
+.card p{color:var(--muted)}
+.card ul{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.5rem;color:var(--muted);font-size:.96rem}
+.card li{padding-left:1.15rem;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--accent);transition:background .4s}
+.card .card-cta{margin-top:auto;padding-top:1.6rem;font-weight:800;text-decoration:none}
+.card .card-cta:hover{text-decoration:underline}
+
+/* ---------- CTA ---------- */
+.cta{padding:0 0 clamp(3.5rem,9vh,6.5rem)}
+.cta-panel{position:relative;text-align:center;border:1px solid var(--line);border-radius:30px;overflow:hidden;
+  padding:clamp(2.6rem,7vh,4.5rem) clamp(1.4rem,5vw,4rem);
+  background:
+    radial-gradient(520px 300px at 15% 0%,var(--accent-soft),transparent 65%),
+    radial-gradient(520px 300px at 88% 100%,rgba(124,108,240,.28),transparent 65%),
+    linear-gradient(180deg,#0e1518,#070b0c);
+  transition:background .4s}
+.cta-panel p{color:var(--muted);max-width:38rem;margin:0 auto}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:2rem}
+.site-footer{border-top:1px solid rgba(148,233,216,.09);padding:1.4rem 0 1.8rem;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+.services{font-weight:700;color:var(--text)}
+.services span{color:var(--mint);margin:0 .35rem}
+
+@media (max-width:900px){
+  .container{width:calc(100% - 2.2rem)}
+  .brand img{height:34px}
+  .hero-track{height:190vh}
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem;align-content:center}
+  .orbit-wrap{order:-1;margin-top:1rem}
+  .glass-panel img{aspect-ratio:16/8.5}
+  .scroll-hint{display:none}
+  .config-panel{grid-template-columns:1fr}
+  .swatches{justify-content:flex-start;padding-bottom:1.6rem}
+  .cards{grid-template-columns:1fr}
+  .card{min-height:0}
+  .services{display:none}
+}
+@media (max-width:420px){
+  .nav-demo{display:none}
+  .hero-actions .btn{flex:1 1 auto;padding:.8rem 1rem;font-size:.95rem}
+  .hero-chip{font-size:.78rem}
+  .swatch{width:54px;height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .live-dot,.scroll-hint .wheel::after{animation:none}
+  .btn,.swatch{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="./" aria-label="Naiam Studio home">
+      <img src="../assets/logo-naiam-studio.png" alt="Naiam Studio" width="989" height="395">
+    </a>
+    <div class="nav-links">
+      <a class="nav-demo" href="https://democar.naiamstudio.com" target="_blank" rel="noopener">Live demo</a>
+      <a class="btn btn-gradient btn-small" href="mailto:naiam.founders@gmail.com?subject=3D%20project%20inquiry%20—%20Naiam%20Studio">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO / ORBIT -->
+  <section class="hero-track" id="heroTrack" aria-labelledby="hero-title">
+    <div class="hero-stage">
+      <div class="container hero-grid">
+        <div class="hero-copy" id="heroCopy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Software factory · Immersive 3D</p>
+          <h1 id="hero-title">We build immersive 3D experiences <span class="grad-text">that sell.</span></h1>
+          <p class="lead">Interactive configurators, virtual tours and real-time product experiences for real estate, automotive and yachts — designed, engineered and shipped for the web.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gradient" href="mailto:naiam.founders@gmail.com?subject=3D%20project%20inquiry%20—%20Naiam%20Studio">Start a project</a>
+            <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> See the car demo</a>
+          </div>
+          <ul class="hero-tags" aria-label="Industries we serve">
+            <li>Real Estate</li><li>Automotive</li><li>Yachts</li><li class="tag-more">+ more</li>
+          </ul>
+          <p class="scroll-hint"><span class="wheel" aria-hidden="true"></span> Scroll to orbit</p>
+        </div>
+
+        <div class="orbit-wrap" id="orbitWrap">
+          <div class="orbit-ring ring-2" id="ring2" aria-hidden="true"></div>
+          <div class="orbit-ring" id="ring" aria-hidden="true"></div>
+          <figure class="glass-panel" id="panel" style="margin:0">
+            <img src="../assets/hero-showroom.webp" alt="Dark 3D showroom with a sports car, an architectural model and a yacht lit in mint and violet" width="1800" height="1013" fetchpriority="high">
+            <span class="orbit-readout" id="readout" aria-hidden="true">ORBIT 000°</span>
+            <figcaption class="hero-chip"><span class="live-dot"></span> Real-time 3D · Drag, configure, explore</figcaption>
+          </figure>
+          <span class="orbit-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATOR -->
+  <section class="config container" aria-labelledby="config-title">
+    <div class="config-panel">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Interactive playground</p>
+        <h2 id="config-title">Try the configurator mindset.</h2>
+        <p>This is what we ship for clients: pick a finish and the whole experience reacts in real time. Go on — change the accent and watch the showroom follow.</p>
+        <p class="config-note">Paint, wheels, finishes, interiors — if your buyers can choose it, we can render it live in the browser.</p>
+      </div>
+      <div class="swatches" role="group" aria-label="Accent color">
+        <button class="swatch" type="button" style="--sw:#7fe7cf" data-accent="#7fe7cf" data-soft="rgba(127,231,207,.35)" aria-pressed="true" aria-label="Mint accent"><span>Mint</span></button>
+        <button class="swatch" type="button" style="--sw:#22b8a6" data-accent="#22b8a6" data-soft="rgba(34,184,166,.38)" aria-pressed="false" aria-label="Teal accent"><span>Teal</span></button>
+        <button class="swatch" type="button" style="--sw:#9a7bff" data-accent="#9a7bff" data-soft="rgba(154,123,255,.38)" aria-pressed="false" aria-label="Violet accent"><span>Violet</span></button>
+        <button class="swatch" type="button" style="--sw:#f4f8f7" data-accent="#f4f8f7" data-soft="rgba(244,248,247,.30)" aria-pressed="false" aria-label="White accent"><span>White</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="industries container" aria-labelledby="industries-title">
+    <div class="section-head">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Industries</p>
+      <h2 id="industries-title">Built for high-consideration purchases.</h2>
+      <p>When the ticket is big, a photo gallery is not enough. These are the worlds we build for first — keep scrolling, they turn toward you.</p>
+    </div>
+    <div class="cards">
+      <article class="card tilt-card">
+        <p class="card-num">01</p>
+        <h3>Real Estate</h3>
+        <p>Off-plan developments, model units and masterplans people can walk through from anywhere.</p>
+        <ul><li>Virtual model-unit tours</li><li>Finish &amp; layout configurators</li><li>Interactive masterplans</li></ul>
+        <a class="card-cta" href="mailto:naiam.founders@gmail.com?subject=Real%20estate%203D%20—%20Naiam%20Studio">Build my tour →</a>
+      </article>
+      <article class="card tilt-card">
+        <p class="card-num">02</p>
+        <h3>Automotive &amp; Dealerships</h3>
+        <p>Showroom-grade car configurators rendered in real time for your website or in-store screens.</p>
+        <ul><li>Exterior &amp; interior configurators</li><li>Accessory and tuning visualizers</li><li>Digital showroom experiences</li></ul>
+        <a class="card-cta" href="https://democar.naiamstudio.com" target="_blank" rel="noopener">Open the car demo →</a>
+      </article>
+      <article class="card tilt-card">
+        <p class="card-num">03</p>
+        <h3>Marine &amp; Yachts</h3>
+        <p>Deck-by-deck tours and cabin configurators that let buyers feel the space before stepping on board.</p>
+        <ul><li>Deck &amp; cabin virtual tours</li><li>Materials and layout options</li><li>Charter and sales presentations</li></ul>
+        <a class="card-cta" href="mailto:naiam.founders@gmail.com?subject=Yacht%203D%20—%20Naiam%20Studio">Build my deck tour →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta container" aria-labelledby="cta-title">
+    <div class="cta-panel">
+      <p class="eyebrow" style="justify-content:center"><span class="eyebrow-dot"></span> Start a project</p>
+      <h2 id="cta-title">What would you like people to experience in 3D?</h2>
+      <p>Tell us about your product and your buyers. We’ll reply with honest first thoughts and a path to a clickable prototype.</p>
+      <div class="cta-actions">
+        <a class="btn btn-gradient" href="mailto:naiam.founders@gmail.com?subject=3D%20project%20inquiry%20—%20Naiam%20Studio">Start a project</a>
+        <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> See the car demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <p class="services">3D Configurators <span aria-hidden="true">·</span> Virtual Tours <span aria-hidden="true">·</span> Interactive Product Experiences</p>
+  <p>© <span id="year">2026</span> Naiam Studio</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  /* Accent swatches (works with or without motion) */
+  var root = document.documentElement;
+  var swatches = Array.prototype.slice.call(document.querySelectorAll(".swatch"));
+  swatches.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      root.style.setProperty("--accent", btn.getAttribute("data-accent"));
+      root.style.setProperty("--accent-soft", btn.getAttribute("data-soft"));
+      swatches.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    });
+  });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var progress = document.getElementById("progress");
+  if (reduced) {
+    /* Static, fully readable page; only the progress bar still tracks. */
+    var onScrollReduced = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+    };
+    window.addEventListener("scroll", onScrollReduced, { passive: true });
+    onScrollReduced();
+    return;
+  }
+
+  var track = document.getElementById("heroTrack");
+  var panel = document.getElementById("panel");
+  var ring = document.getElementById("ring");
+  var ring2 = document.getElementById("ring2");
+  var copy = document.getElementById("heroCopy");
+  var readout = document.getElementById("readout");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".tilt-card"))
+    .map(function (el) { return { el: el, rx: 55, ry: -14, ty: 90, op: 0 }; });
+
+  /* Targets from scroll/mouse, current values lerped every frame. */
+  var target = { orbit: 0, mx: 0, my: 0, page: 0 };
+  var cur = { orbit: 0, mx: 0, my: 0, page: 0 };
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function measure() {
+    var rect = track.getBoundingClientRect();
+    var travel = track.offsetHeight - window.innerHeight;
+    target.orbit = travel > 0 ? clamp(-rect.top / travel, 0, 1) : 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    target.page = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
+  }
+  window.addEventListener("scroll", measure, { passive: true });
+  window.addEventListener("resize", measure);
+  measure();
+
+  /* Subtle mouse tilt on the panel (desktop pointers only). */
+  if (window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      target.mx = (e.clientX / window.innerWidth - 0.5) * 2;   /* -1..1 */
+      target.my = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+  }
+
+  function frame() {
+    var k = 0.085; /* lerp smoothing */
+    cur.orbit += (target.orbit - cur.orbit) * k;
+    cur.mx += (target.mx - cur.mx) * k;
+    cur.my += (target.my - cur.my) * k;
+    cur.page += (target.page - cur.page) * k;
+
+    var small = window.innerWidth <= 900;
+    var amp = small ? 0.45 : 1;                 /* reduced tilt on mobile */
+    var o = cur.orbit;
+    var ry = (-20 + o * 40) * amp + cur.mx * 5 * amp;
+    var rx = (10 - o * 16) * amp - cur.my * 4 * amp;
+    var scale = 0.96 + Math.sin(o * Math.PI) * 0.07;
+    panel.style.transform =
+      "rotateY(" + ry.toFixed(2) + "deg) rotateX(" + rx.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+    ring.style.transform = "rotate(" + (o * 300).toFixed(1) + "deg) scaleY(.72)";
+    ring2.style.transform = "rotate(" + (-o * 180).toFixed(1) + "deg) scaleY(.72)";
+    copy.style.transform = "translateY(" + (o * -46).toFixed(1) + "px)";
+    copy.style.opacity = String(1 - o * 0.25);
+    readout.textContent = "ORBIT " + String(Math.round(o * 360)).padStart(3, "0") + "°";
+    progress.style.transform = "scaleX(" + cur.page.toFixed(4) + ")";
+
+    /* Industry cards flip/tilt based on their position in the viewport. */
+    var vh = window.innerHeight;
+    cards.forEach(function (c, i) {
+      var r = c.el.getBoundingClientRect();
+      var center = r.top + r.height / 2;
+      var t = clamp(1 - Math.abs(center - vh * 0.55) / (vh * 0.75), 0, 1); /* 1 when centered */
+      var dir = i === 1 ? 0 : (i === 0 ? -1 : 1);
+      var tRx = (1 - t) * 52 * amp;
+      var tRy = (1 - t) * 16 * dir * amp;
+      var tTy = (1 - t) * 90;
+      c.rx += (tRx - c.rx) * k; c.ry += (tRy - c.ry) * k;
+      c.ty += (tTy - c.ty) * k; c.op += (Math.max(t, 0.001) - c.op) * k;
+      c.el.style.transform =
+        "translateY(" + c.ty.toFixed(1) + "px) rotateX(" + c.rx.toFixed(2) + "deg) rotateY(" + c.ry.toFixed(2) + "deg)";
+      c.el.style.opacity = String(clamp(c.op, 0, 1).toFixed(3));
+    });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
