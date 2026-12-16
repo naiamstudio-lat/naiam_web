@@ -18,8 +18,8 @@
     background:#f4f5f7;color:var(--ink);
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  #scroll-space{height:760vh;position:relative}
-  #stage{position:fixed;inset:0;overflow:hidden}
+  #scroll-space{height:760vh;position:relative;pointer-events:none}
+  #stage{position:fixed;inset:0;overflow:hidden;z-index:1}
   #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
   /* soft studio vignette + dark grade, driven by scroll */
   #grade{position:absolute;inset:0;pointer-events:none;opacity:0;
@@ -68,7 +68,7 @@
   #p-close .sub{text-align:left}
   #p-stealth{justify-content:flex-start;padding-top:calc(104px + env(safe-area-inset-top))}
   #p-drive{justify-content:flex-start;padding-top:calc(110px + env(safe-area-inset-top));color:#fff}
-  #p-next{justify-content:center;align-items:flex-start;padding-left:clamp(20px,7vw,110px);color:#fff}
+  #p-next{justify-content:center;align-items:flex-start;padding-left:clamp(20px,7vw,110px);color:#fff;background:linear-gradient(90deg,rgba(3,6,14,.72),rgba(3,6,14,.25) 55%,transparent 80%)}
   #p-next h2{text-align:left}
   #p-next .sub{text-align:left;color:#dbeafe}
   #p-next .book-btn{pointer-events:auto;margin-top:28px;padding:17px 30px;font-size:12px}
@@ -96,7 +96,7 @@
   #loader .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
   #loader p{font-size:10px;letter-spacing:.36em;font-weight:700;opacity:.55;text-transform:uppercase}
 
-  dialog#booking{border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 32px));
+  dialog#booking{margin:auto;border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 32px));
     box-shadow:0 40px 100px rgba(2,6,16,.45);color:var(--ink)}
   dialog#booking::backdrop{background:rgba(4,8,18,.6);backdrop-filter:blur(6px)}
   .sheet{padding:30px 30px 26px;position:relative}
@@ -294,12 +294,12 @@ scene.add(floor);
 /* reflective dark road strip for the tunnel act */
 const roadMat = new THREE.MeshStandardMaterial({ color:0x0a0f18, roughness:.25, metalness:.6, transparent:true, opacity:0 });
 const road = new THREE.Mesh(new THREE.PlaneGeometry(7, 60), roadMat);
-road.rotation.x = -Math.PI/2; road.position.y = 0.005; road.receiveShadow = true;
+road.rotation.set(-Math.PI/2, 0, Math.PI/2); road.position.y = 0.005; road.receiveShadow = true;
 scene.add(road);
 const laneMat = new THREE.MeshBasicMaterial({ color:0x38bdf8, transparent:true, opacity:0 });
-for (const x of [-2.6, 2.6]){
+for (const z of [-2.6, 2.6]){
   const lane = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 60), laneMat);
-  lane.rotation.x = -Math.PI/2; lane.position.set(x, 0.012, 0);
+  lane.rotation.set(-Math.PI/2, 0, Math.PI/2); lane.position.set(0, 0.012, z);
   scene.add(lane);
 }
 
@@ -309,7 +309,7 @@ const ringMat = new THREE.MeshBasicMaterial({ color:0xbfe6ff, transparent:true, 
 const ringGeo = new THREE.TorusGeometry(4.6, 0.035, 8, 72, Math.PI);
 for (let i = 0; i < 16; i++){
   const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.position.z = -i * 3.2 + 6;
+  ring.rotation.y = Math.PI/2; ring.position.x = -i * 3.2 + 6;
   tunnel.add(ring);
 }
 scene.add(tunnel);
@@ -318,9 +318,9 @@ scene.add(tunnel);
 const pGeo = new THREE.BufferGeometry();
 const pCount = 700, pPos = new Float32Array(pCount * 3);
 for (let i = 0; i < pCount; i++){
-  pPos[i*3] = (Math.random()-0.5) * 22;
+  pPos[i*3] = (Math.random()-0.5) * 40;
   pPos[i*3+1] = Math.random() * 6;
-  pPos[i*3+2] = (Math.random()-0.5) * 40;
+  pPos[i*3+2] = (Math.random()-0.5) * 22;
 }
 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
 const pMat = new THREE.PointsMaterial({ color:0x9fd8ff, size:0.035, transparent:true, opacity:0, depthWrite:false });
@@ -382,8 +382,8 @@ loader.load('assets/car.glb',
         blending:THREE.AdditiveBlending, depthWrite:false, fog:false }));
     headlightGlow = new THREE.Group();
     for (const z of [-0.62, 0.62]){
-      const g = mkGlow(0xcfe9ff, 1.5, 0.55);
-      g.position.set(2.32, 0.62, z); g.rotation.y = Math.PI/2;
+      const g = mkGlow(0xcfe9ff, 1.05, 0.42);
+      g.position.set(2.28, 0.58, z * 0.9); g.rotation.y = Math.PI/2;
       headlightGlow.add(g);
       const beam = new THREE.SpotLight(0xd6ecff, 0, 22, 0.42, 0.55, 1.2);
       beam.position.set(2.3, 0.62, z);
@@ -498,13 +498,13 @@ function applyProgress(p, time){
   /* tunnel rush + particles stream past while in the tunnel act */
   const rush = seg(p, 0.62, 0.72) * (1 - seg(p, 0.86, 0.95));
   tunnel.children.forEach((ring, i) => {
-    ring.position.z = 6 - ((i * 3.2 + time * (2 + rush * 14)) % 51.2);
+    ring.position.x = 6 - ((i * 3.2 + time * (2 + rush * 14)) % 51.2);
   });
   const pos = pGeo.attributes.position;
   for (let i = 0; i < pCount; i++){
-    let z = pos.getZ(i) + (0.004 + rush * 0.35);
-    if (z > 20) z = -20;
-    pos.setZ(i, z);
+    let x = pos.getX(i) - (0.004 + rush * 0.35);
+    if (x < -20) x = 20;
+    pos.setX(i, x);
   }
   pos.needsUpdate = true;
 
