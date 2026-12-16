@@ -220,6 +220,15 @@
   </div>
 </dialog>
 
+<script>
+/* loader failsafe: never leave a visitor staring at a spinner */
+setTimeout(function(){
+  var l=document.getElementById('loader');
+  if(l && !l.classList.contains('done')){
+    l.querySelector('p').textContent='Still loading — check your connection and reload';
+  }
+},15000);
+</script>
 <script type="importmap">
 {"imports":{
   "three":"./vendor/three.module.js",
