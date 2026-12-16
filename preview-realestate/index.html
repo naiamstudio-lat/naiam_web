@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUMINA Residences — Interactive 3D Property Tour · Naiam Studio</title>
-<meta name="description" content="Scroll to build an 14-storey waterfront tower, choose a residence and step inside in 360°. Interactive real-estate demo by Naiam Studio.">
+<meta name="description" content="Scroll to build a 14-storey waterfront tower, choose a residence and step inside in 360°. Interactive real-estate demo by Naiam Studio.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LUMINA Residences — Interactive 3D Property Tour · Naiam Studio">
+<meta property="og:description" content="Scroll to build a 14-storey waterfront tower, choose a residence and step inside in 360°.">
+<meta property="og:image" content="https://naiamstudio.com/preview-realestate/assets/og-lumina.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#f5f1ea;--mut:#cbbfa9;--bronze:#c99a5b;--bg:#0c0a08}
@@ -47,7 +54,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(4
 .amen figure:hover img{transform:scale(1.05)}
 .amen figcaption{position:absolute;left:20px;bottom:18px;z-index:2;font-family:Georgia,serif;font-size:24px;text-shadow:0 2px 18px rgba(0,0,0,.8)}
 .amen figcaption span{display:block;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#e6dccb;margin-top:4px}
-@media(max-width:860px){.towerphoto{right:-14vw;max-width:88vw;opacity:.92}.amen{grid-template-columns:1fr}}
+@media(max-width:860px){.towerphoto{right:-4vw;max-width:94vw;opacity:.95}.amen{grid-template-columns:1fr}.hero .inner{padding-bottom:124px}.giant{bottom:104px}.dock{bottom:calc(14px + env(safe-area-inset-bottom))}}
 .build .copy{position:absolute;left:clamp(20px,5vw,72px);top:16vh;z-index:3;max-width:430px}
 .build h2,.sec h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,4.6vw,62px);line-height:1.08;margin:14px 0}
 .build p,.sec p{color:var(--mut);line-height:1.7;font-size:16px}
@@ -106,6 +113,34 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
 .floorpick button.on{border-color:#e8c88f;color:#e8c88f}
 .chaptercap{transition:opacity .35s}
 @media(max-width:860px){.chapters{display:none}.floorpick{top:auto;bottom:24vh}.dock{gap:10px;padding:8px 12px}.cards,.plans{grid-template-columns:1fr}.build .copy{top:12vh;right:20px}header .tag{display:none}.tour{height:74svh}}
+
+/* interactive 3D masterplan */
+.dock,.chapters{transition:opacity .35s,transform .35s}
+.dock-hide{opacity:0!important;pointer-events:none!important}
+.mapsec{position:relative}
+.maphead{padding:11vh clamp(20px,5vw,72px) 4vh;max-width:1280px;margin:auto}
+.mapwrap{position:relative;height:min(94svh,900px);min-height:560px;overflow:hidden;background:#0a1230;border-top:1px solid rgba(46,230,168,.25);border-bottom:1px solid rgba(167,139,250,.25)}
+#mapGl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#mapGl:active{cursor:grabbing}
+#mapPins{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.map-pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;background:rgba(8,10,24,.72);border:1px solid var(--pin);color:#f5f1ea;border-radius:999px;padding:7px 13px 7px 9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 0 18px color-mix(in srgb,var(--pin) 55%,transparent);transition:opacity .25s;will-change:transform}
+.map-pin .dot{width:11px;height:11px;border-radius:50%;background:var(--pin);box-shadow:0 0 12px var(--pin);animation:pinpulse 2s ease-in-out infinite}
+@keyframes pinpulse{50%{transform:scale(1.45)}}
+.map-pin.on{background:var(--pin);color:#0a0d1c}
+.map-pin.on .dot{background:#0a0d1c;box-shadow:none}
+.mapbar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);overflow-x:auto;background:rgba(8,10,24,.68);border:1px solid rgba(245,241,234,.22);border-radius:999px;padding:8px;backdrop-filter:blur(16px);scrollbar-width:none}
+.mapbar::-webkit-scrollbar{display:none}
+.mapbar button{border:0;background:transparent;color:#e6dccb;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mapbar button.on{background:linear-gradient(120deg,#2ee6a8,#a78bfa);color:#0a0d1c}
+.mapbar .sep{width:1px;align-self:stretch;background:rgba(245,241,234,.25);margin:4px 2px}
+.mapcard{position:absolute;left:22px;bottom:96px;z-index:4;width:min(360px,calc(100vw - 44px));background:rgba(8,12,28,.78);border:1px solid rgba(46,230,168,.4);border-radius:24px;padding:22px;backdrop-filter:blur(16px);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s}
+.mapcard.show{opacity:1;transform:none;pointer-events:auto}
+.mapcard h3{font-family:Georgia,serif;font-weight:500;font-size:26px;margin-bottom:8px;padding-right:30px}
+.mapcard p{color:var(--mut);line-height:1.65;font-size:15px}
+.mapcard .meta{margin-top:14px;color:#2ee6a8;font-size:12px;letter-spacing:.14em;font-weight:700}
+.mapcard .close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(245,241,234,.3);background:rgba(8,10,24,.6);color:#f5f1ea;font-size:16px;cursor:pointer}
+.maphint{position:absolute;right:22px;top:20px;z-index:3;background:rgba(8,10,24,.6);border:1px solid rgba(245,241,234,.2);border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:.1em;color:#e6dccb;backdrop-filter:blur(10px)}
+@media(max-width:860px){.mapwrap{height:88svh;min-height:520px}.mapcard{left:14px;bottom:calc(86px + env(safe-area-inset-bottom));width:calc(100vw - 28px)}.maphint{display:none}.mapbar button{padding:9px 12px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -142,6 +177,36 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
     </div>
     <div class="floorcount"><b id="floorNum">0</b><span>OF 14 STOREYS</span></div>
     <div class="progress" id="progress"></div>
+  </div>
+</section>
+
+
+<section class="mapsec" id="masterplan">
+  <div class="maphead">
+    <span class="eyebrow">INTERACTIVE 3D MASTERPLAN</span>
+    <h2 style="font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,4.6vw,62px);line-height:1.08;margin:14px 0">Explore the property.<br>Touch every corner.</h2>
+    <p style="color:var(--mut);line-height:1.7;max-width:620px">Orbit the whole development in real time, tap a pin to fly to the pool, gym, marina or penthouse — or tap any floor of the tower to see what lives there.</p>
+  </div>
+  <div class="mapwrap" id="mapWrap">
+    <canvas id="mapGl" aria-label="Interactive 3D masterplan of LUMINA Residences"></canvas>
+    <div id="mapPins"></div>
+    <div class="maphint">DRAG TO ORBIT · PINCH TO ZOOM · TAP A PIN OR A FLOOR</div>
+    <div class="mapcard" id="mapCard">
+      <button class="close" aria-label="Close">✕</button>
+      <h3>Infinity Pool</h3>
+      <p>A 25-metre edge of water merging with the marina horizon.</p>
+      <div class="meta">25 M · DECK LEVEL · MARINA VIEW</div>
+    </div>
+    <nav class="mapbar" aria-label="Masterplan views and time of day">
+      <button data-view="aerial" class="on">Aerial</button>
+      <button data-view="entrance">Entrance</button>
+      <button data-view="pool">Pool</button>
+      <button data-view="sunset">Sunset</button>
+      <span class="sep"></span>
+      <button data-mode="day">☀ Day</button>
+      <button data-mode="dusk" class="on">◐ Dusk</button>
+      <button data-mode="night">☾ Night</button>
+    </nav>
   </div>
 </section>
 
@@ -229,9 +294,10 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
 <nav class="chapters" id="chapters" aria-label="Chapters">
   <button data-go="#top" class="on">01</button>
   <button data-go="#build">02</button>
-  <button data-go="#residences">03</button>
-  <button data-go="#amenities">04</button>
-  <button data-go="#plans">05</button>
+  <button data-go="#masterplan">03</button>
+  <button data-go="#residences">04</button>
+  <button data-go="#amenities">05</button>
+  <button data-go="#plans">06</button>
 </nav>
 <div class="dock">
   <button id="playTour">▶ Play tour</button>
@@ -239,7 +305,7 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
 </div>
 
 <script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+{"imports":{"three":"./assets/three.module.js","three/addons/":"./assets/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -474,5 +540,6 @@ setInterval(()=>{
 },220);
 
 </script>
+<script type="module" src="assets/masterplan.js"></script>
 </body>
 </html>
