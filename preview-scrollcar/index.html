@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>STEALTH — PPF & Tint Studio</title>
+<meta name="description" content="Scroll-driven 3D concept for a PPF and window tint studio. Gloss or satin, every panel covered.">
+<style>
+  :root{
+    --blue:#2563eb; --cyan:#38bdf8; --ink:#0b0e13;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    background:#f4f5f7;color:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  #scroll-space{height:760vh;position:relative}
+  #stage{position:fixed;inset:0;overflow:hidden}
+  #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* soft studio vignette + dark grade, driven by scroll */
+  #grade{position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(120% 90% at 50% 42%,transparent 40%,rgba(2,6,16,.55) 100%)}
+  #split-line{position:absolute;top:0;bottom:0;width:2px;left:50%;
+    background:linear-gradient(180deg,transparent,rgba(11,14,19,.55) 18%,rgba(11,14,19,.55) 82%,transparent);
+    pointer-events:none;opacity:0}
+  #split-line::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;
+    transform:translate(-50%,-50%);border-radius:50%;background:#fff;
+    box-shadow:0 4px 18px rgba(11,14,19,.25);
+    background-image:linear-gradient(90deg,transparent 46%,#0b0e13 46%,#0b0e13 54%,transparent 54%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:calc(14px + env(safe-area-inset-top)) clamp(18px,4vw,44px) 14px;
+    pointer-events:none}
+  .brand{font-weight:800;letter-spacing:.34em;font-size:15px}
+  .brand small{display:block;letter-spacing:.42em;font-size:8.5px;font-weight:600;opacity:.55;margin-top:3px}
+  nav{display:flex;gap:clamp(14px,3vw,34px);font-size:11px;font-weight:700;letter-spacing:.22em}
+  nav a{color:inherit;text-decoration:none;opacity:.75;pointer-events:auto}
+  nav a:hover{opacity:1}
+  .book-btn{pointer-events:auto;border:0;cursor:pointer;background:var(--blue);color:#fff;
+    font:700 11px/1 inherit;letter-spacing:.22em;padding:13px 20px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(37,99,235,.35);transition:transform .25s var(--ease),background .25s}
+  .book-btn:hover{transform:translateY(-1px);background:#1d4ed8}
+  @media(max-width:640px){nav{display:none}}
+
+  .panel{position:absolute;inset:0;z-index:10;pointer-events:none;
+    display:flex;flex-direction:column;align-items:center;
+    padding:calc(84px + env(safe-area-inset-top)) 20px 40px;opacity:0;will-change:opacity,transform}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;opacity:.6}
+  h1,h2{font-weight:800;letter-spacing:-.02em;line-height:.95;text-transform:uppercase;text-align:center}
+  .huge{font-size:clamp(44px,9.5vw,124px)}
+  .accent{color:var(--blue)}
+  .cyan{color:var(--cyan)}
+  .sub{margin-top:16px;font-size:clamp(13px,1.6vw,17px);font-weight:500;opacity:.72;text-align:center;max-width:560px;line-height:1.55}
+
+  #p-gloss{justify-content:flex-start}
+  #p-gloss .row{display:flex;justify-content:space-between;width:min(1180px,100%);align-items:baseline}
+  #p-gloss h1{font-size:clamp(40px,8vw,104px)}
+  #p-gloss .satin-label{color:#3a4150}
+  #p-satin{justify-content:flex-start;padding-top:calc(110px + env(safe-area-inset-top))}
+  #p-panel{justify-content:flex-start;padding-top:calc(104px + env(safe-area-inset-top))}
+  #p-close{justify-content:center;align-items:flex-start;padding-left:clamp(20px,8vw,120px)}
+  #p-close h2{text-align:left;font-size:clamp(36px,6.5vw,84px);color:var(--ink)}
+  #p-close .sub{text-align:left}
+  #p-stealth{justify-content:flex-start;padding-top:calc(104px + env(safe-area-inset-top))}
+  #p-drive{justify-content:flex-start;padding-top:calc(110px + env(safe-area-inset-top));color:#fff}
+  #p-next{justify-content:center;align-items:flex-start;padding-left:clamp(20px,7vw,110px);color:#fff}
+  #p-next h2{text-align:left}
+  #p-next .sub{text-align:left;color:#dbeafe}
+  #p-next .book-btn{pointer-events:auto;margin-top:28px;padding:17px 30px;font-size:12px}
+  .specs{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;pointer-events:none}
+  .spec{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 15px;
+    font-size:10.5px;font-weight:700;letter-spacing:.18em;background:rgba(8,12,22,.35);backdrop-filter:blur(8px)}
+
+  #hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    z-index:20;font-size:10px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;transition:opacity .4s}
+  #hint .line{width:1px;height:38px;background:currentColor;opacity:.5;overflow:hidden;position:relative}
+  #hint .line::after{content:"";position:absolute;inset:0;background:var(--blue);animation:drip 1.8s var(--ease) infinite}
+  @keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+  #progress{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;
+    width:2px;height:34vh;background:rgba(127,140,160,.35);border-radius:2px;pointer-events:none}
+  #progress i{display:block;width:100%;height:0;background:var(--blue);border-radius:2px}
+  footer{position:fixed;left:clamp(18px,4vw,44px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;
+    font-size:10px;letter-spacing:.14em;opacity:.55;pointer-events:none;font-weight:600}
+
+  #loader{position:fixed;inset:0;z-index:50;background:#f4f5f7;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;transition:opacity .7s var(--ease)}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .brand{font-size:20px}
+  #loader .bar{width:min(280px,70vw);height:2px;background:#dde2ea;overflow:hidden;border-radius:2px}
+  #loader .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+  #loader p{font-size:10px;letter-spacing:.36em;font-weight:700;opacity:.55;text-transform:uppercase}
+
+  dialog#booking{border:0;border-radius:22px;padding:0;width:min(440px,calc(100vw - 32px));
+    box-shadow:0 40px 100px rgba(2,6,16,.45);color:var(--ink)}
+  dialog#booking::backdrop{background:rgba(4,8,18,.6);backdrop-filter:blur(6px)}
+  .sheet{padding:30px 30px 26px;position:relative}
+  .sheet h3{font-size:26px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+  .sheet p{font-size:13.5px;opacity:.7;margin:8px 0 20px;line-height:1.5}
+  .sheet label{display:block;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin:14px 0 6px;opacity:.65}
+  .sheet input,.sheet select{width:100%;padding:13px 14px;border:1.5px solid #d7dde8;border-radius:12px;
+    font:500 15px inherit;background:#fff;color:inherit}
+  .sheet input:focus,.sheet select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+  .sheet .submit{width:100%;margin-top:22px;border:0;cursor:pointer;background:var(--blue);color:#fff;
+    font:800 12px/1 inherit;letter-spacing:.24em;padding:17px;border-radius:999px}
+  .sheet .close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;
+    border:1px solid #d7dde8;background:#fff;font-size:17px;cursor:pointer;line-height:1}
+  .sheet .ok{display:none;text-align:center;padding:26px 0 8px}
+  .sheet .ok .tick{width:62px;height:62px;margin:0 auto 16px;border-radius:50%;background:#e8f5ee;
+    color:#12805c;display:grid;place-items:center;font-size:30px;font-weight:800}
+  @media (prefers-reduced-motion:reduce){#hint .line::after{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-live="polite">
+  <div class="brand">STEALTH<small>PPF · TINT · DETAIL</small></div>
+  <div class="bar"><i id="load-fill"></i></div>
+  <p>Loading the studio</p>
+</div>
+
+<header id="chrome">
+  <div class="brand">STEALTH<small>PPF · TINT · DETAIL</small></div>
+  <nav>
+    <a href="#film">FILM</a><a href="#finish">FINISH</a><a href="#drive">DRIVE</a>
+  </nav>
+  <button class="book-btn" data-book>BOOK NOW</button>
+</header>
+
+<div id="stage">
+  <canvas id="scene"></canvas>
+  <div id="grade"></div>
+  <div id="split-line"></div>
+
+  <section class="panel" id="p-gloss">
+    <div class="row"><h1>Gloss</h1><h1 class="satin-label">Satin</h1></div>
+    <p class="sub">Same car. Two finishes. Scroll and watch the film take over, panel by panel.</p>
+  </section>
+
+  <section class="panel" id="p-satin">
+    <p class="kicker">Nobody sees the film</p>
+    <h2 class="huge" style="margin-top:12px">Satin <span class="accent">finish.</span></h2>
+    <p class="sub">A frozen, factory look that hides swirls and shrugs off stone chips.</p>
+  </section>
+
+  <section class="panel" id="p-panel">
+    <h2 class="huge">Every <span class="accent">panel.</span></h2>
+    <p class="sub">Edges wrapped. Corners tucked. No visible lines, no lifted corners, ever.</p>
+  </section>
+
+  <section class="panel" id="p-close">
+    <p class="kicker">Up close?</p>
+    <h2>Can&rsquo;t tell<br>it&rsquo;s <span class="accent">there.</span></h2>
+    <p class="sub">Self-healing top coat. Light scratches vanish with heat from the sun.</p>
+  </section>
+
+  <section class="panel" id="p-stealth">
+    <h2 class="huge">Stealth mode <span class="accent">on.</span></h2>
+    <p class="sub">Ceramic tint, matched on every window. Privacy outside, clarity inside.</p>
+  </section>
+
+  <section class="panel" id="p-drive">
+    <h2 class="huge">Just drive.</h2>
+    <h2 class="huge cyan" style="font-size:clamp(30px,6vw,76px)">We&rsquo;ve got you covered.</h2>
+    <p class="sub" style="color:#dbeafe">10-year warranty against yellowing, cracking and peeling.</p>
+  </section>
+
+  <section class="panel" id="p-next">
+    <p class="kicker" style="color:#93c5fd;opacity:1">PPF · Tint · Ceramic</p>
+    <h2 class="huge" style="margin-top:12px">Your car<br><span class="cyan">is next.</span></h2>
+    <p class="sub">Tell us what you drive and we&rsquo;ll quote your exact panels, not a guess.</p>
+    <div class="specs">
+      <span class="spec">FULL BODY FROM $2,499</span>
+      <span class="spec">2–3 DAY INSTALL</span>
+      <span class="spec">10-YEAR WARRANTY</span>
+    </div>
+    <button class="book-btn" data-book>GET MY QUOTE</button>
+  </section>
+</div>
+
+<div id="hint"><span>Scroll</span><span class="line"></span></div>
+<div id="progress"><i id="progress-fill"></i></div>
+<footer>CONCEPT BY NAIAM STUDIO · naiamstudio.com</footer>
+
+<div id="scroll-space"></div>
+<span id="film"></span><span id="finish"></span><span id="drive"></span>
+
+<dialog id="booking" aria-labelledby="booking-title">
+  <div class="sheet">
+    <button class="close" id="booking-close" aria-label="Close">×</button>
+    <form id="booking-form" method="dialog">
+      <h3 id="booking-title">Your car is next</h3>
+      <p>Pick a service and a day. We reply with an exact quote for your panels.</p>
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required placeholder="Alex Rivera">
+      <label for="f-car">Car</label>
+      <input id="f-car" name="car" required placeholder="2024 coupe, black">
+      <label for="f-service">Service</label>
+      <select id="f-service" name="service">
+        <option>Full-body satin PPF</option>
+        <option>Full-body gloss PPF</option>
+        <option>Front-end PPF</option>
+        <option>Ceramic window tint</option>
+        <option>PPF + tint package</option>
+      </select>
+      <label for="f-date">Preferred date</label>
+      <input id="f-date" name="date" type="date" required>
+      <button class="submit" type="submit">REQUEST MY QUOTE</button>
+    </form>
+    <div class="ok" id="booking-ok">
+      <div class="tick">✓</div>
+      <h3>Request received</h3>
+      <p id="booking-ok-text">We&rsquo;ll be in touch shortly.</p>
+    </div>
+  </div>
+</dialog>
+
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three.module.js",
+  "three/addons/":"./vendor/addons/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ---------- renderer / scene ---------- */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.localClippingEnabled = true;
+
+const scene = new THREE.Scene();
+const BG_LIGHT = new THREE.Color(0xf2f3f5);
+const BG_DARK  = new THREE.Color(0x05080f);
+scene.background = BG_LIGHT.clone();
+scene.fog = new THREE.Fog(BG_LIGHT.clone(), 11, 27);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+
+/* ---------- lights ---------- */
+const key = new THREE.DirectionalLight(0xffffff, 2.6);
+key.position.set(5, 8, 6);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = key.shadow.camera.bottom = -6;
+key.shadow.camera.right = key.shadow.camera.top = 6;
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fd8ff, 0.0);
+rim.position.set(-6, 3, -7);
+scene.add(rim);
+const fill = new THREE.HemisphereLight(0xffffff, 0x8a93a3, 0.55);
+scene.add(fill);
+
+/* ---------- floor: studio disc + shadow catcher ---------- */
+function radialTexture(inner, outer){
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(256,256,40,256,256,256);
+  grad.addColorStop(0, inner); grad.addColorStop(1, outer);
+  g.fillStyle = grad; g.fillRect(0,0,512,512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const floorMat = new THREE.MeshStandardMaterial({
+  map: radialTexture('#ffffff','#eceef1'), roughness:.55, metalness:0 });
+const floor = new THREE.Mesh(new THREE.CircleGeometry(16, 64), floorMat);
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true;
+scene.add(floor);
+
+/* reflective dark road strip for the tunnel act */
+const roadMat = new THREE.MeshStandardMaterial({ color:0x0a0f18, roughness:.25, metalness:.6, transparent:true, opacity:0 });
+const road = new THREE.Mesh(new THREE.PlaneGeometry(7, 60), roadMat);
+road.rotation.x = -Math.PI/2; road.position.y = 0.005; road.receiveShadow = true;
+scene.add(road);
+const laneMat = new THREE.MeshBasicMaterial({ color:0x38bdf8, transparent:true, opacity:0 });
+for (const x of [-2.6, 2.6]){
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 60), laneMat);
+  lane.rotation.x = -Math.PI/2; lane.position.set(x, 0.012, 0);
+  scene.add(lane);
+}
+
+/* tunnel light rings */
+const tunnel = new THREE.Group();
+const ringMat = new THREE.MeshBasicMaterial({ color:0xbfe6ff, transparent:true, opacity:0, fog:false });
+const ringGeo = new THREE.TorusGeometry(4.6, 0.035, 8, 72, Math.PI);
+for (let i = 0; i < 16; i++){
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.z = -i * 3.2 + 6;
+  tunnel.add(ring);
+}
+scene.add(tunnel);
+
+/* drifting dust / speed particles */
+const pGeo = new THREE.BufferGeometry();
+const pCount = 700, pPos = new Float32Array(pCount * 3);
+for (let i = 0; i < pCount; i++){
+  pPos[i*3] = (Math.random()-0.5) * 22;
+  pPos[i*3+1] = Math.random() * 6;
+  pPos[i*3+2] = (Math.random()-0.5) * 40;
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({ color:0x9fd8ff, size:0.035, transparent:true, opacity:0, depthWrite:false });
+scene.add(new THREE.Points(pGeo, pMat));
+
+/* ---------- car: two finish layers split by a clipping plane ---------- */
+const FRONT = 1;               // model nose direction on +Z (verified on load below)
+const carGroup = new THREE.Group();
+scene.add(carGroup);
+const splitPlane = new THREE.Plane(new THREE.Vector3(0,0,1), 0); // in car-local space via world transform each frame
+let glossMats = [], satinMats = [], carReady = false;
+let headlightGlow, taillightGlow, headBeams = [];
+
+function finishMaterial(src, { roughness, clearcoat }){
+  const m = src.clone();
+  m.roughness = roughness;
+  m.metalness = 0.35;
+  if ('clearcoat' in m) m.clearcoat = clearcoat;
+  if (m.color) m.color.multiplyScalar(0.15);      // deepen the gray paint to near-black
+  m.envMapIntensity = roughness < 0.2 ? 0.95 : 0.55;
+  return m;
+}
+
+const loader = new GLTFLoader();
+const loadFill = document.getElementById('load-fill');
+loader.load('assets/car.glb',
+  gltf => {
+    const model = gltf.scene;
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const scale = 4.7 / Math.max(size.x, size.z);        // 4.7 m long
+    model.scale.setScalar(scale);
+    const center = box.getCenter(new THREE.Vector3()).multiplyScalar(scale);
+    model.position.set(-center.x, -box.min.y * scale, -center.z);
+    model.rotation.y = Math.PI / 2;                      // length along X, nose toward +X
+    const wrap = new THREE.Group(); wrap.add(model);
+
+    const gloss = wrap.clone(true);
+    const satin = wrap.clone(true);
+    gloss.traverse(o => { if (o.isMesh){
+      o.castShadow = true;
+      o.material = finishMaterial(o.material, { roughness:.08, clearcoat:1 });
+      o.material.clippingPlanes = [splitPlane];
+      glossMats.push(o.material);
+    }});
+    satin.traverse(o => { if (o.isMesh){
+      o.castShadow = true;
+      o.material = finishMaterial(o.material, { roughness:.68, clearcoat:.15 });
+      o.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,0,-1), 0)];
+      satinMats.push(o.material);
+    }});
+    carGroup.add(gloss, satin);
+
+    /* headlight / taillight glows (nose = +X after rotation) */
+    const glowTex = radialTexture('rgba(210,235,255,1)','rgba(120,190,255,0)');
+    const mkGlow = (color, w, h) => new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map:glowTex, color, transparent:true, opacity:0,
+        blending:THREE.AdditiveBlending, depthWrite:false, fog:false }));
+    headlightGlow = new THREE.Group();
+    for (const z of [-0.62, 0.62]){
+      const g = mkGlow(0xcfe9ff, 1.5, 0.55);
+      g.position.set(2.32, 0.62, z); g.rotation.y = Math.PI/2;
+      headlightGlow.add(g);
+      const beam = new THREE.SpotLight(0xd6ecff, 0, 22, 0.42, 0.55, 1.2);
+      beam.position.set(2.3, 0.62, z);
+      beam.target.position.set(11, 0, z * 1.5);
+      carGroup.add(beam, beam.target);
+      headBeams.push(beam);
+    }
+    carGroup.add(headlightGlow);
+    taillightGlow = mkGlow(0xff2a3c, 1.9, 0.4);
+    taillightGlow.position.set(-2.34, 0.72, 0); taillightGlow.rotation.y = -Math.PI/2;
+    carGroup.add(taillightGlow);
+
+    carReady = true;
+    document.getElementById('loader').classList.add('done');
+  },
+  e => { if (e.total) loadFill.style.width = Math.round(e.loaded / e.total * 100) + '%'; },
+  err => {
+    document.querySelector('#loader p').textContent = 'Could not load the car model';
+    console.error(err);
+  });
+
+/* ---------- scroll choreography ---------- */
+/* camera keys: [progress, pos, look] — car length runs along X, nose +X */
+const KEYS = [
+  [0.00, [ 0.0, 1.00,  7.3], [0, 0.46, 0]],   // side profile, gloss/satin split
+  [0.16, [ 0.4, 0.95,  7.0], [0, 0.46, 0]],   // satin takes over
+  [0.30, [ 4.9, 1.55,  5.6], [0, 0.50, 0]],   // three-quarter front — every panel
+  [0.44, [ 4.4, 1.05,  2.6], [1.5, 0.55, 0]], // hood / headlight close-up
+  [0.57, [ 7.3, 0.95,  0.0], [0, 0.46, 0]],   // dead front — stealth mode
+  [0.70, [ 6.7, 0.72,  2.5], [0, 0.46, 0]],   // tunnel drive, front three-quarter
+  [0.83, [-6.0, 1.25,  4.6], [0, 0.46, 0]],   // rear three-quarter — just drive
+  [1.00, [ 0.6, 1.05,  7.6], [0, 0.46, 0]],   // side again, dark — your car is next
+];
+const smooth = t => t * t * (3 - 2 * t);
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (p, a, b) => smooth(clamp01((p - a) / (b - a)));
+
+function cameraAt(p, distMul){
+  let i = 0;
+  while (i < KEYS.length - 2 && p > KEYS[i+1][0]) i++;
+  const [p0, pos0, look0] = KEYS[i], [p1, pos1, look1] = KEYS[i+1];
+  const t = smooth(clamp01((p - p0) / (p1 - p0)));
+  camera.position.set(
+    lerp(pos0[0], pos1[0], t) * distMul,
+    lerp(pos0[1], pos1[1], t),
+    lerp(pos0[2], pos1[2], t) * distMul);
+  camera.lookAt(lerp(look0[0],look1[0],t), lerp(look0[1],look1[1],t), lerp(look0[2],look1[2],t));
+}
+
+/* panel windows: [id, fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd] */
+const PANELS = [
+  ['p-gloss',   -0.05, 0.01, 0.10, 0.16],
+  ['p-satin',    0.15, 0.21, 0.26, 0.31],
+  ['p-panel',    0.29, 0.35, 0.40, 0.45],
+  ['p-close',    0.43, 0.48, 0.53, 0.57],
+  ['p-stealth',  0.55, 0.60, 0.64, 0.68],
+  ['p-drive',    0.72, 0.78, 0.85, 0.89],
+  ['p-next',     0.90, 0.96, 1.01, 1.02],
+].map(([id,a,b,c,d]) => ({ el:document.getElementById(id), a,b,c,d }));
+
+const splitLine = document.getElementById('split-line');
+const grade = document.getElementById('grade');
+const chrome = document.getElementById('chrome');
+const hint = document.getElementById('hint');
+const progressFill = document.getElementById('progress-fill');
+const tmpColor = new THREE.Color();
+
+function applyProgress(p, time){
+  const aspect = innerWidth / innerHeight;
+  const distMul = aspect < 0.8 ? 1.55 : aspect < 1.2 ? 1.25 : 1.0;
+  cameraAt(p, distMul);
+  /* gentle idle float so the car feels alive between scrolls */
+  carGroup.position.y = Math.sin(time * 0.9) * 0.012;
+  carGroup.rotation.y = Math.sin(time * 0.35) * 0.01;
+
+  /* gloss -> satin wipe across the car length (world X from -2.35..2.35) */
+  const wipe = seg(p, 0.02, 0.17);                    // 0 = all gloss, 1 = all satin
+  const cutX = lerp(2.6, -2.6, wipe);
+  splitPlane.normal.set(-1, 0, 0); splitPlane.constant = cutX; // gloss keeps x < cutX
+  for (const m of satinMats){ m.clippingPlanes[0].normal.set(1,0,0); m.clippingPlanes[0].constant = -cutX; // satin keeps x > cutX }
+  const splitVisible = wipe > 0.01 && wipe < 0.99;
+  splitLine.style.opacity = splitVisible ? 1 : 0;
+  if (splitVisible){
+    /* project cut point to screen for the divider line */
+    const v = new THREE.Vector3(cutX, 0.6, 0).project(camera);
+    splitLine.style.left = ((v.x * 0.5 + 0.5) * 100) + '%';
+  }
+
+  /* studio -> night */
+  const night = seg(p, 0.58, 0.72);
+  scene.background.copy(tmpColor.copy(BG_LIGHT).lerp(BG_DARK, night));
+  scene.fog.color.copy(scene.background);
+  floorMat.color.setScalar(lerp(1, 0.06, night));
+  key.intensity = lerp(2.6, 1.1, night);
+  fill.intensity = lerp(0.55, 0.12, night);
+  rim.intensity = lerp(0, 2.2, night);
+  grade.style.opacity = night;
+  roadMat.opacity = night; laneMat.opacity = night * 0.85;
+  ringMat.opacity = seg(p, 0.62, 0.72) * (1 - seg(p, 0.86, 0.95)) * 0.55;
+  pMat.opacity = night * 0.8;
+  chrome.style.color = night > 0.5 ? '#fff' : '';
+  document.querySelector('footer').style.color = night > 0.5 ? '#fff' : '';
+  hint.style.color = night > 0.5 ? '#fff' : '';
+
+  /* lights on for stealth + drive acts */
+  const lights = seg(p, 0.55, 0.62);
+  if (headlightGlow) headlightGlow.children.forEach(g => g.material.opacity = lights * 0.6);
+  headBeams.forEach(b => b.intensity = lights * 26);
+  if (taillightGlow) taillightGlow.material.opacity = seg(p, 0.74, 0.82) * 0.9;
+
+  /* tunnel rush + particles stream past while in the tunnel act */
+  const rush = seg(p, 0.62, 0.72) * (1 - seg(p, 0.86, 0.95));
+  tunnel.children.forEach((ring, i) => {
+    ring.position.z = 6 - ((i * 3.2 + time * (2 + rush * 14)) % 51.2);
+  });
+  const pos = pGeo.attributes.position;
+  for (let i = 0; i < pCount; i++){
+    let z = pos.getZ(i) + (0.004 + rush * 0.35);
+    if (z > 20) z = -20;
+    pos.setZ(i, z);
+  }
+  pos.needsUpdate = true;
+
+  /* copy panels */
+  for (const panel of PANELS){
+    const o = seg(p, panel.a, panel.b) * (1 - seg(p, panel.c, panel.d));
+    panel.el.style.opacity = o;
+    panel.el.style.transform = `translateY(${(1 - o) * 26}px)`;
+    panel.el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+  }
+  hint.style.opacity = p > 0.03 ? 0 : 1;
+  progressFill.style.height = (p * 100) + '%';
+}
+
+/* ---------- loop with smoothed scroll ---------- */
+let target = 0, current = 0;
+function readScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  target = max > 0 ? clamp01(scrollY / max) : 0;
+}
+addEventListener('scroll', readScroll, { passive:true });
+function resize(){
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  readScroll();
+}
+addEventListener('resize', resize);
+resize();
+/* deep-link / QA: ?p=0.5 opens mid-story */
+const startP = parseFloat(new URLSearchParams(location.search).get('p'));
+if (Number.isFinite(startP)){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  scrollTo(0, clamp01(startP) * max);
+  current = target = clamp01(startP);
+}
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.elapsedTime;
+  current += (target - current) * (1 - Math.exp(-Math.min(clock.getDelta(),0.05) * 5.5));
+  if (Math.abs(target - current) < 0.00005) current = target;
+  applyProgress(current, t);
+  renderer.render(scene, camera);
+});
+
+/* ---------- booking dialog ---------- */
+const dialog = document.getElementById('booking');
+document.querySelectorAll('[data-book]').forEach(btn =>
+  btn.addEventListener('click', () => {
+    document.getElementById('booking-form').style.display = '';
+    document.getElementById('booking-ok').style.display = 'none';
+    dialog.showModal();
+  }));
+document.getElementById('booking-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+document.getElementById('booking-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  document.getElementById('booking-ok-text').textContent =
+    `Thanks ${String(data.get('name')).split(' ')[0]} — ${data.get('service')} for your ${data.get('car')}, ` +
+    `preferred ${data.get('date')}. We'll reply with your exact quote.`;
+  e.target.style.display = 'none';
+  document.getElementById('booking-ok').style.display = 'block';
+});
+</script>
+</body>
+</html>
