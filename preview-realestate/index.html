@@ -92,7 +92,20 @@ footer{padding:10vh clamp(20px,5vw,72px) 7vh;text-align:center;border-top:1px so
 footer h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,5vw,64px);margin:16px 0 22px}
 footer p{color:var(--mut);max-width:560px;margin:0 auto 30px;line-height:1.7}
 footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
-@media(max-width:860px){.cards,.plans{grid-template-columns:1fr}.build .copy{top:12vh;right:20px}header .tag{display:none}.tour{height:74svh}}
+.giant{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:1;font-family:Georgia,serif;font-size:clamp(90px,19vw,320px);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(245,241,234,.5);white-space:nowrap;pointer-events:none}
+.chapters{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:14px}
+.chapters button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(232,200,143,.4);background:rgba(10,8,6,.55);color:#e6dccb;font-size:11px;cursor:pointer;backdrop-filter:blur(8px)}
+.chapters button.on{border-color:#e8c88f;color:#e8c88f;transform:scale(1.14)}
+.dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:16px;background:rgba(10,8,6,.66);border:1px solid rgba(232,200,143,.35);border-radius:999px;padding:10px 18px;backdrop-filter:blur(14px)}
+.dock button{border:0;background:linear-gradient(120deg,#e8c88f,#c99a5b);color:#1c1206;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.dock span{font-size:15px}
+.dock input{width:min(180px,32vw)}
+.floorpick{position:absolute;right:clamp(20px,5vw,72px);top:15vh;z-index:4;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.floorpick span{letter-spacing:.22em;font-size:11px;color:#e8c88f}
+.floorpick button{border:1px solid rgba(232,200,143,.45);background:rgba(10,8,6,.6);color:var(--ink);border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(10px)}
+.floorpick button.on{border-color:#e8c88f;color:#e8c88f}
+.chaptercap{transition:opacity .35s}
+@media(max-width:860px){.chapters{display:none}.floorpick{top:auto;bottom:24vh}.dock{gap:10px;padding:8px 12px}.cards,.plans{grid-template-columns:1fr}.build .copy{top:12vh;right:20px}header .tag{display:none}.tour{height:74svh}}
 </style>
 </head>
 <body>
@@ -103,8 +116,8 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
   <a class="cta" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20an%20interactive%203D%20property%20tour%20like%20LUMINA." target="_blank" rel="noopener">Start a project ↗</a>
 </header>
 
-<section class="hero">
-  <div class="bg"></div><div class="shade"></div>
+<section class="hero" id="top">
+  <div class="bg"></div><div class="giant" id="giant">LUMINA</div><div class="shade"></div>
   <div class="inner">
     <span class="eyebrow">LUMINA RESIDENCES · WATERFRONT</span>
     <h1>A tower that rises<br>as you scroll.</h1>
@@ -118,8 +131,14 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
     <div class="stage" id="stage"><div class="skyglow"></div><div class="seaglow"></div><div class="towerphoto" id="towerPhoto"></div><div class="lightsweep" id="lightSweep"></div><canvas id="dust"></canvas></div>
     <div class="copy">
       <span class="eyebrow">THE CONSTRUCTION</span>
-      <h2>Every floor,<br>placed by your hand.</h2>
+      <h2 class="chaptercap" id="chapterCap">Every floor,<br>placed by your hand.</h2>
       <p>Keep scrolling. The structure rises storey by storey and the windows light up as the tower completes — the same story your buyers will feel.</p>
+    </div>
+    <div class="floorpick" id="floorPick"><span>PREVIEW A FLOOR</span>
+      <button data-floor="0.32">Marina · 6</button>
+      <button data-floor="0.62">Horizon · 10</button>
+      <button data-floor="0.92">Penthouse · 14</button>
+      <button id="enterSuite">Enter the suite →</button>
     </div>
     <div class="floorcount"><b id="floorNum">0</b><span>OF 14 STOREYS</span></div>
     <div class="progress" id="progress"></div>
@@ -161,7 +180,7 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="amenities">
   <span class="eyebrow">AMENITIES</span>
   <h2>Bronze, travertine<br>and warm light.</h2>
   <div class="amen">
@@ -180,7 +199,7 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="plans">
   <span class="eyebrow">FLOOR PLANS</span>
   <h2>Layouts, at a glance.</h2>
   <div class="plans">
@@ -206,6 +225,18 @@ footer .fine{margin-top:44px;font-size:12px;color:#8d7f68;letter-spacing:.08em}
   <a class="cta" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20an%20interactive%203D%20property%20tour%20like%20LUMINA." target="_blank" rel="noopener">Start a project ↗</a>
   <p class="fine">LUMINA RESIDENCES IS A FICTIONAL DEMO · naiamstudio.com</p>
 </footer>
+
+<nav class="chapters" id="chapters" aria-label="Chapters">
+  <button data-go="#top" class="on">01</button>
+  <button data-go="#build">02</button>
+  <button data-go="#residences">03</button>
+  <button data-go="#amenities">04</button>
+  <button data-go="#plans">05</button>
+</nav>
+<div class="dock">
+  <button id="playTour">▶ Play tour</button>
+  <span>☀</span><input type="range" id="sunGlobal" min="0" max="100" value="55" aria-label="Time of day"><span>☾</span>
+</div>
 
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
@@ -365,6 +396,83 @@ function applySun(){
   sunImg.style.filter=`brightness(${bright}) saturate(${sat}) hue-rotate(${hue}deg) sepia(${warm})`;
 }
 sunRange.addEventListener('input',applySun); applySun();
+/* ---------- chapters, guided tour, global sun ---------- */
+const chapterBtns=[...document.querySelectorAll('#chapters button')];
+chapterBtns.forEach(b=>b.onclick=()=>{
+  document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth'});
+});
+const chapterSecs=chapterBtns.map(b=>document.querySelector(b.dataset.go));
+addEventListener('scroll',()=>{
+  const y=scrollY+innerHeight*.45; let idx=0;
+  chapterSecs.forEach((s,i)=>{if(s&&s.offsetTop<=y)idx=i;});
+  chapterBtns.forEach((b,i)=>b.classList.toggle('on',i===idx));
+  const g=document.getElementById('giant');
+  const p=Math.min(1,scrollY/innerHeight);
+  g.style.transform=`translateX(-50%) scale(${1+p*2.6})`;
+  g.style.opacity=1-p*1.15;
+},{passive:true});
+
+let playing=false,playRaf=null,lastTs=0;
+const playBtn=document.getElementById('playTour');
+function playStep(ts){
+  if(!playing)return;
+  const dt=Math.min(50,ts-lastTs||16); lastTs=ts;
+  scrollBy(0,dt*.42);
+  if(scrollY+innerHeight>=document.body.scrollHeight-4){stopPlay();return;}
+  playRaf=requestAnimationFrame(playStep);
+}
+function stopPlay(){playing=false;playBtn.textContent='▶ Play tour';cancelAnimationFrame(playRaf);}
+playBtn.onclick=()=>{
+  if(playing){stopPlay();return;}
+  playing=true;playBtn.textContent='❚❚ Pause';lastTs=0;
+  playRaf=requestAnimationFrame(playStep);
+};
+addEventListener('wheel',()=>{if(playing)stopPlay();},{passive:true});
+addEventListener('touchmove',()=>{if(playing)stopPlay();},{passive:true});
+
+const sunGlobal=document.getElementById('sunGlobal');
+function applyGlobalSun(){
+  const v=sunGlobal.value/100;
+  const f=`brightness(${1.14-v*.46}) saturate(${.94+v*.42}) sepia(${v*.32}) hue-rotate(${v*-12}deg)`;
+  document.querySelector('.hero .bg').style.filter=f;
+  document.getElementById('towerPhoto').style.filter=f;
+  const sr=document.getElementById('sun');
+  sr.value=sunGlobal.value; sr.dispatchEvent(new Event('input'));
+}
+sunGlobal.addEventListener('input',applyGlobalSun); applyGlobalSun();
+
+/* floor picker: scroll the build timeline to that floor */
+document.querySelectorAll('#floorPick button[data-floor]').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#floorPick button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const total=buildSec.offsetHeight-innerHeight;
+    scrollTo({top:buildSec.offsetTop+total*parseFloat(b.dataset.floor),behavior:'smooth'});
+  };
+});
+document.getElementById('enterSuite').onclick=()=>{
+  const tour=document.querySelector('.tour');
+  tour.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>{ if(tour.requestFullscreen) tour.requestFullscreen().catch(()=>{}); },900);
+};
+
+/* chapter captions while building */
+const captions=[
+  'Every floor,<br>placed by your hand.',
+  'Bronze fins,<br>travertine, glass.',
+  'Terraces that<br>face the water.',
+  'The penthouse<br>crowns it all.'
+];
+const capEl=document.getElementById('chapterCap'); let capIdx=-1;
+setInterval(()=>{
+  const r=buildSec.getBoundingClientRect();
+  const total=buildSec.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  const i=Math.min(3,Math.floor(p*4));
+  if(i!==capIdx){capIdx=i;capEl.style.opacity=0;
+    setTimeout(()=>{capEl.innerHTML=captions[i];capEl.style.opacity=1;},180);}
+},220);
+
 </script>
 </body>
 </html>
