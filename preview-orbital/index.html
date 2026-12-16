@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naiam Studio — Immersive 3D experiences that sell</title>
+<meta name="description" content="Naiam Studio builds immersive 3D experiences for real estate, automotive, marine, culture and architecture.">
+<link rel="icon" href="../assets/favicon.png">
+<style>
+:root{
+  --bg:#04070f; --ink:#f4f7fb; --muted:#a9b6c9; --line:rgba(190,214,255,.18);
+  --accent:#9fd8ff; --accent2:#8b7cff; --mint:#5eead4;
+  --card:rgba(10,16,30,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;z-index:0}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 10%,transparent 40%,rgba(2,4,10,.72) 100%)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,56px);backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(4,7,15,.72),rgba(4,7,15,0))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo img{height:42px;width:auto}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.cta{margin-left:8px;background:linear-gradient(120deg,#eef4ff,#c9d9f2);color:#0a1224;border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+main{position:relative;z-index:2}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px clamp(20px,5vw,72px) 70px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.22em;color:var(--muted);width:max-content;background:rgba(8,13,26,.45)}
+h1{font-size:clamp(44px,6.2vw,96px);line-height:1.02;letter-spacing:-.02em;font-weight:800;max-width:11ch;margin:26px 0 20px}
+h1 .grad{background:linear-gradient(95deg,#dbeafe,var(--accent) 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(16px,1.4vw,20px);line-height:1.6;max-width:52ch}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{border-radius:999px;padding:16px 30px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:linear-gradient(120deg,#eef4ff,#c9d9f2);color:#0a1224}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(8,13,26,.4)}
+.hero-grid{display:grid;grid-template-columns:minmax(340px,1fr) 1.35fr;gap:40px;align-items:center}
+.stage{position:relative;height:min(62vh,560px);perspective:1400px;touch-action:pan-y}
+.orbit{position:absolute;inset:0;transform-style:preserve-3d}
+.panel{position:absolute;left:50%;top:50%;width:min(240px,24vw);aspect-ratio:3/4.1;margin-left:calc(min(240px,24vw)/-2);margin-top:calc(min(240px,24vw)*4.1/3/-2);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);cursor:pointer;backface-visibility:hidden;background:#0a1120}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(180deg,transparent,rgba(3,6,14,.88));font-weight:700}
+.panel figcaption small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.hint{color:var(--muted);font-size:13px;letter-spacing:.14em;text-align:center;margin-top:8px}
+.work-strip{margin-top:26px;border:1px solid var(--line);border-radius:26px;background:var(--card);backdrop-filter:blur(16px);padding:20px;display:grid;grid-template-columns:auto repeat(5,1fr) auto;gap:16px;align-items:stretch}
+.work-strip .tag{align-self:center;font-size:12px;letter-spacing:.24em;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}
+.mini{border-radius:16px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:rgba(6,10,20,.6)}
+.mini img{width:100%;height:104px;object-fit:cover;display:block}
+.mini div{padding:12px 14px}
+.mini b{display:block;font-size:15px}
+.mini span{color:var(--muted);font-size:13px}
+.domain{align-self:center;color:var(--muted);font-size:14px;white-space:nowrap}
+.domain i{color:var(--mint);font-style:normal}
+.world{min-height:110svh}
+.world .card{max-width:560px;border:1px solid var(--line);border-radius:28px;background:var(--card);backdrop-filter:blur(18px);padding:clamp(26px,4vw,48px)}
+.world.right{align-items:flex-end}
+.world h2{font-size:clamp(38px,4.6vw,68px);letter-spacing:-.02em;line-height:1.05;margin:18px 0 16px}
+.world p{color:var(--muted);line-height:1.65;font-size:17px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.2em;color:var(--accent)}
+.enter{display:inline-flex;margin-top:28px;background:linear-gradient(120deg,#eef4ff,#c9d9f2);color:#0a1224;border-radius:999px;padding:15px 28px;font-weight:700;text-decoration:none}
+.soon{color:var(--muted);border:1px dashed var(--line);background:transparent}
+.final{align-items:center;text-align:center}
+.final h2{font-size:clamp(42px,6vw,88px);letter-spacing:-.02em;line-height:1.04;max-width:14ch}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px clamp(20px,5vw,72px) 40px;color:var(--muted);font-size:14px}
+.progress{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
+.progress button{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;padding:0}
+.progress button.on{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+@media (max-width:900px){
+  nav{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  section{padding-top:104px}
+  .stage{height:52svh}
+  .panel{width:min(210px,58vw);margin-left:calc(min(210px,58vw)/-2);margin-top:calc(min(210px,58vw)*4.1/3/-2)}
+  .work-strip{grid-template-columns:1fr 1fr}
+  .work-strip .tag,.domain{display:none}
+  .progress{display:none}
+  .cta{margin-left:auto;padding:11px 18px}
+  .logo img{height:36px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="vignette"></div>
+
+<header>
+  <a class="logo" href="#top" aria-label="Naiam Studio"><img src="../assets/logo-naiam-studio.png" alt="Naiam Studio"></a>
+  <nav>
+    <a href="#work">Work</a><a href="#real-estate">Real Estate</a><a href="#democar">Automotive</a>
+    <a href="#demo-ocean">Marine</a><a href="#vanguardiart">Culture</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="cta" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20to%20start%20a%203D%20project." target="_blank" rel="noopener">Start a project ↗</a>
+</header>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main id="top">
+  <section data-theme="home">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">IMMERSIVE 3D SOFTWARE FACTORY</span>
+        <h1>Immersive 3D <span class="grad">experiences</span> that sell.</h1>
+        <p class="lead">We build real-time 3D, virtual tours and interactive experiences for Real Estate, Automotive, Marine &amp; Culture — crafted to engage, educate and convert.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore our work →</a>
+          <a class="btn ghost" href="#vanguardiart">Enter a world</a>
+        </div>
+      </div>
+      <div>
+        <div class="stage" id="stage"><div class="orbit" id="orbit"></div></div>
+        <p class="hint">DRAG · SCROLL · TAP A WORLD</p>
+      </div>
+    </div>
+    <div class="work-strip" id="work">
+      <span class="tag">SELECTED WORK</span>
+      <!-- mini cards injected from WORLDS -->
+      <span class="domain"><i>●</i> naiamstudio.com</span>
+    </div>
+  </section>
+
+  <div id="world-sections"></div>
+
+  <section class="final" id="contact" data-theme="home">
+    <span class="eyebrow">NAIAM STUDIO</span>
+    <h2>Your world, in immersive 3D.</h2>
+    <p class="lead" style="margin-top:20px">Real estate, automotive, marine, culture and architecture — one studio, live demos you can enter today.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn primary" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20to%20start%20a%203D%20project." target="_blank" rel="noopener">Start a project ↗</a>
+      <a class="btn ghost" href="mailto:naiam.founders@gmail.com">naiam.founders@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Naiam Studio — Immersive 3D Experiences</span>
+  <span>naiamstudio.com</span>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ============ DATA: add a world here and the whole site grows ============ */
+const WORLDS = [
+  { id:'vanguardiart', name:'Vanguardiart', cat:'Culture / Virtual Museum', img:'assets/vanguardiart.jpg',
+    url:'https://vanguardiart.com/', live:true,
+    desc:'A 3D virtual art museum where every artist gets their own room. Walk in from the browser, no app, no downloads.',
+    theme:{ bg:0x0a0714, fog:0x140b26, ring:0xb79cff, particle:0xd9c9ff, accent:'#b79cff' } },
+  { id:'demo-ocean', name:'Demo Ocean', cat:'Marine / Yacht Experience', img:'assets/demo-ocean.jpg',
+    url:'https://ocean.naiamstudio.com/', live:true,
+    desc:'A navigable 3D ocean with a sailboat, a motor yacht with full interior and free camera. Built with MiradorTec.',
+    theme:{ bg:0x02121c, fog:0x06304a, ring:0x38e1ff, particle:0x9beaff, accent:'#38e1ff' } },
+  { id:'democar', name:'Democar', cat:'Automotive / Configurator', img:'assets/democar.jpg',
+    url:'https://democar.naiamstudio.com/', live:true,
+    desc:'A real-time 3D car configurator: colors, wheels and aero parts, rendered live in the browser.',
+    theme:{ bg:0x070512, fog:0x1b1040, ring:0x8b7cff, particle:0xc4b5fd, accent:'#8b7cff' } },
+  { id:'real-estate', name:'Real Estate', cat:'Interactive Virtual Tour', img:'assets/real-estate.jpg',
+    url:null, live:false,
+    desc:'Immersive property tours that let buyers walk the home before it is built. Next world in the portfolio.',
+    theme:{ bg:0x120b06, fog:0x33200f, ring:0xffb86b, particle:0xffd9a8, accent:'#ffb86b' } },
+  { id:'architecture', name:'Architecture', cat:'3D Model & Visualization', img:'assets/architecture.jpg',
+    url:null, live:false,
+    desc:'Interactive scale models and architectural visualization for studios and developers. Coming soon.',
+    theme:{ bg:0x0a0d12, fog:0x1c2733, ring:0xcfe6ff, particle:0xe6f2ff, accent:'#cfe6ff' } },
+];
+const HOME_THEME = { bg:0x04070f, fog:0x0a1428, ring:0x9fd8ff, particle:0xbfe3ff, accent:'#9fd8ff' };
+
+/* ============ DOM: orbit panels, mini cards, world sections ============ */
+const orbit = document.getElementById('orbit');
+const panels = WORLDS.map((w,i)=>{
+  const f = document.createElement('figure');
+  f.className = 'panel';
+  f.innerHTML = `<img src="${w.img}" alt="${w.name}"><figcaption>${w.name}<small>${w.cat}</small></figcaption>`;
+  f.addEventListener('click', ()=>{ targetAngle = -i * STEP; document.getElementById(w.id)?.scrollIntoView({behavior:'smooth'}); });
+  orbit.appendChild(f);
+  return f;
+});
+const strip = document.getElementById('work');
+WORLDS.forEach(w=>{
+  const a = document.createElement('a');
+  a.className = 'mini'; a.href = '#'+w.id;
+  a.innerHTML = `<img src="${w.img}" alt="${w.name}"><div><b>${w.name}</b><span>${w.cat}</span></div>`;
+  strip.insertBefore(a, strip.lastElementChild);
+});
+const wrap = document.getElementById('world-sections');
+WORLDS.forEach((w,i)=>{
+  const s = document.createElement('section');
+  s.className = 'world' + (i%2 ? ' right' : '');
+  s.id = w.id; s.dataset.theme = w.id;
+  s.innerHTML = `<div class="card">
+      <span class="chip">${w.cat.toUpperCase()}</span>
+      <h2>${w.name}</h2><p>${w.desc}</p>
+      ${w.live
+        ? `<a class="enter" href="${w.url}" target="_blank" rel="noopener">Enter live demo ↗</a>`
+        : `<span class="enter soon">Coming soon</span>`}
+    </div>`;
+  wrap.appendChild(s);
+});
+
+/* ============ THREE.JS BACKGROUND ============ */
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(HOME_THEME.bg);
+scene.fog = new THREE.FogExp2(HOME_THEME.fog, 0.028);
+const camera = new THREE.PerspectiveCamera(58, 1, .1, 200);
+camera.position.set(0, 2.2, 15);
+
+function resize(){
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+/* starfield / dust particles */
+const COUNT = 2600;
+const pos = new Float32Array(COUNT*3);
+for(let i=0;i<COUNT;i++){
+  const r = 14 + Math.random()*46, t = Math.random()*Math.PI*2, y = (Math.random()-.5)*34;
+  pos.set([Math.cos(t)*r, y, Math.sin(t)*r - 10], i*3);
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+const pMat = new THREE.PointsMaterial({ color:HOME_THEME.particle, size:.09, transparent:true, opacity:.85, depthWrite:false });
+const points = new THREE.Points(pGeo, pMat);
+scene.add(points);
+
+/* orbital rings + glowing platform discs */
+const ringMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.55 });
+const rings = new THREE.Group();
+[[7.6,.012,Math.PI/2.25,0],[9.4,.009,Math.PI/2.05,.5],[11.4,.007,Math.PI/1.9,-.4]].forEach(([r,tube,rx,rz])=>{
+  const m = new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,220), ringMat);
+  m.rotation.set(rx,0,rz); rings.add(m);
+});
+rings.position.set(3.4,-1.6,-6);
+scene.add(rings);
+
+const discMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.16, side:THREE.DoubleSide });
+[3.2,4.6,6.1].forEach((r,i)=>{
+  const d = new THREE.Mesh(new THREE.RingGeometry(r-.05,r,128), discMat);
+  d.rotation.x = -Math.PI/2; d.position.set(3.4,-4.4-i*.12,-6); scene.add(d);
+});
+
+/* floating glass shards */
+const shardMat = new THREE.MeshPhysicalMaterial({ color:0xbfd9ff, transparent:true, opacity:.14, roughness:.1, metalness:.1 });
+const shards = [];
+for(let i=0;i<26;i++){
+  const s = new THREE.Mesh(new THREE.IcosahedronGeometry(.16+Math.random()*.5,0), shardMat);
+  s.position.set((Math.random()-.5)*30,(Math.random()-.5)*16,-4-Math.random()*18);
+  s.userData = { sp:.2+Math.random()*.7, ph:Math.random()*Math.PI*2 };
+  scene.add(s); shards.push(s);
+}
+scene.add(new THREE.AmbientLight(0xffffff,.7));
+const glow = new THREE.PointLight(0x9fd8ff, 60, 60); glow.position.set(4,4,4); scene.add(glow);
+
+/* theme morphing */
+const cur = { bg:new THREE.Color(HOME_THEME.bg), fog:new THREE.Color(HOME_THEME.fog),
+              ring:new THREE.Color(HOME_THEME.ring), particle:new THREE.Color(HOME_THEME.particle) };
+let goal = { bg:new THREE.Color(HOME_THEME.bg), fog:new THREE.Color(HOME_THEME.fog),
+             ring:new THREE.Color(HOME_THEME.ring), particle:new THREE.Color(HOME_THEME.particle) };
+function setTheme(t){
+  goal = { bg:new THREE.Color(t.bg), fog:new THREE.Color(t.fog),
+           ring:new THREE.Color(t.ring), particle:new THREE.Color(t.particle) };
+  document.documentElement.style.setProperty('--accent', t.accent);
+}
+const themes = { home:HOME_THEME, ...Object.fromEntries(WORLDS.map(w=>[w.id,w.theme])) };
+const sections = [...document.querySelectorAll('section[data-theme]')];
+const progress = document.getElementById('progress');
+sections.forEach(s=>{
+  const b = document.createElement('button');
+  b.addEventListener('click', ()=>s.scrollIntoView({behavior:'smooth'}));
+  progress.appendChild(b);
+});
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      setTheme(themes[e.target.dataset.theme]);
+      [...progress.children].forEach((b,i)=>b.classList.toggle('on', sections[i]===e.target));
+    }
+  });
+},{ threshold:.45 });
+sections.forEach(s=>io.observe(s));
+
+/* ============ ORBIT CAROUSEL ============ */
+const STEP = Math.PI*2/WORLDS.length;
+let angle = 0, targetAngle = 0, dragging = false, lastX = 0, velocity = 0;
+const stage = document.getElementById('stage');
+stage.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; velocity=0; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  const dx = e.clientX-lastX; lastX = e.clientX;
+  targetAngle += dx*.006; velocity = dx*.006;
+});
+addEventListener('pointerup', ()=>{ dragging=false; });
+let mouseX = 0, mouseY = 0;
+addEventListener('pointermove', e=>{ mouseX = e.clientX/innerWidth-.5; mouseY = e.clientY/innerHeight-.5; });
+
+const clock = new THREE.Clock();
+let scrollYPos = 0;
+function tick(){
+  requestAnimationFrame(tick);
+  const t = clock.getElapsedTime();
+  const sy = scrollY;
+  const scrollDelta = sy - scrollYPos; scrollYPos = sy;
+
+  /* carousel: inertia + scroll spin + idle drift */
+  if(!dragging){ targetAngle += velocity; velocity *= .94; targetAngle += scrollDelta*.00045 + .0006; }
+  angle += (targetAngle-angle)*.07;
+  const R = Math.min(innerWidth*.21, 330);
+  panels.forEach((p,i)=>{
+    const a = angle + i*STEP;
+    const x = Math.sin(a)*R, z = Math.cos(a)*R - R;
+    const s = .72 + (Math.cos(a)+1)/2*.38;
+    p.style.transform = `translate3d(${x}px,${Math.sin(t*1.1+i)*8}px,${z}px) rotateY(${-a*.55}rad) scale(${s})`;
+    p.style.zIndex = String(100+Math.round(Math.cos(a)*50));
+    p.style.opacity = String(.45 + (Math.cos(a)+1)/2*.55);
+  });
+
+  /* background life */
+  points.rotation.y = t*.016 + sy*.00012;
+  rings.rotation.y = t*.05 + sy*.0006;
+  rings.rotation.z = Math.sin(t*.18)*.06;
+  rings.position.y = -1.6 + Math.sin(t*.6)*.25;
+  shards.forEach(s=>{
+    s.rotation.x += .003*s.userData.sp; s.rotation.y += .004*s.userData.sp;
+    s.position.y += Math.sin(t*s.userData.sp + s.userData.ph)*.0035;
+  });
+  camera.position.x += ((mouseX*2.4) - camera.position.x)*.04;
+  camera.position.y += ((2.2 - mouseY*1.6 - sy*.0012) - camera.position.y)*.04;
+  camera.lookAt(1.2,0,-6);
+
+  /* color morph toward active world */
+  const k = .035;
+  cur.bg.lerp(goal.bg,k); cur.fog.lerp(goal.fog,k);
+  cur.ring.lerp(goal.ring,k); cur.particle.lerp(goal.particle,k);
+  scene.background.copy(cur.bg); scene.fog.color.copy(cur.fog);
+  ringMat.color.copy(cur.ring); discMat.color.copy(cur.ring);
+  pMat.color.copy(cur.particle); glow.color.copy(cur.ring);
+
+  renderer.render(scene,camera);
+}
+tick();
+</script>
+</body>
+</html>
