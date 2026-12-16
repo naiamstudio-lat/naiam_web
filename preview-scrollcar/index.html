@@ -455,7 +455,7 @@ function applyProgress(p, time){
   const wipe = seg(p, 0.02, 0.17);                    // 0 = all gloss, 1 = all satin
   const cutX = lerp(2.6, -2.6, wipe);
   splitPlane.normal.set(-1, 0, 0); splitPlane.constant = cutX; // gloss keeps x < cutX
-  for (const m of satinMats){ m.clippingPlanes[0].normal.set(1,0,0); m.clippingPlanes[0].constant = -cutX; // satin keeps x > cutX }
+  for (const m of satinMats){ m.clippingPlanes[0].normal.set(1,0,0); m.clippingPlanes[0].constant = -cutX; } // satin keeps x > cutX
   const splitVisible = wipe > 0.01 && wipe < 0.99;
   splitLine.style.opacity = splitVisible ? 1 : 0;
   if (splitVisible){
