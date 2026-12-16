@@ -34,7 +34,13 @@ nav a:hover{color:var(--ink)}
 .cta{margin-left:8px;background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;box-shadow:0 8px 30px rgba(140,190,255,.35)}
 main{position:relative;z-index:2}
 section{padding:clamp(70px,9vh,110px) clamp(20px,5vw,72px);position:relative}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:118px;padding-bottom:34px}
+.hero-pin{height:360vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:104px;padding-bottom:26px;overflow:hidden}
+.orbit-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.orbit-ui .now{font-weight:800;letter-spacing:.14em;font-size:13px;min-width:190px;text-align:center}
+.orbit-track{width:min(300px,44vw);height:3px;border-radius:99px;background:rgba(170,205,255,.18);overflow:hidden}
+.orbit-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.strip-wrap{padding-top:10px;padding-bottom:34px}
 .bigword{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-size:clamp(120px,19vw,300px);font-weight:900;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(170,205,255,.13);pointer-events:none;white-space:nowrap;z-index:-1}
 .eyebrow{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.22em;color:var(--muted);background:rgba(8,13,30,.5);width:max-content}
 h1{font-size:clamp(46px,6.4vw,100px);line-height:1.0;letter-spacing:-.025em;font-weight:850;max-width:11ch;margin:24px 0 18px;text-shadow:0 10px 50px rgba(0,0,0,.5)}
@@ -135,7 +141,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;ga
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <main id="top">
-  <section class="hero" data-theme="home">
+  <div class="hero-pin" id="heroPin"><section class="hero" data-theme="home">
     <div class="bigword">NAIAM</div>
     <div class="hero-grid">
       <div>
@@ -149,10 +155,12 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;ga
       </div>
       <div>
         <div class="stage" id="stage"><div class="orbit" id="orbit"></div></div>
-        <p class="hint">DRAG · SCROLL · TAP A WORLD</p>
+        <div class="orbit-ui"><span class="now" id="orbitNow">VANGUARDIART</span><span class="orbit-track"><i id="orbitBar"></i></span><span class="hint">SCROLL TO ORBIT ↓</span></div>
       </div>
     </div>
-    <div class="work-strip" id="work">
+  </section></div>
+  <section class="strip-wrap" data-theme="home">
+    <div class="work-strip" id="work" style="margin-top:0">
       <span class="tag">SELECTED WORK</span>
       <span class="domain"><i>●</i> naiamstudio.com</span>
     </div>
@@ -232,7 +240,7 @@ const panels = WORLDS.map((w,i)=>{
   b.innerHTML = `<img src="${w.img}" alt="${w.name}">
     <span class="live">${w.live ? '<i>●</i> LIVE DEMO' : 'COMING SOON'}</span>
     <figcaption>${w.name}<small>${w.cat}</small></figcaption>`;
-  b.addEventListener('click', ()=>{ window.__orbitTarget = -i*(Math.PI*2/WORLDS.length);
+  b.addEventListener('click', ()=>{
     document.getElementById(w.id)?.scrollIntoView({behavior:'smooth'}); });
   orbit.appendChild(b);
   return b;
@@ -303,17 +311,30 @@ stage.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; veloc
 stage.addEventListener('pointermove', e=>{
   if(!dragging) return;
   const dx = e.clientX-lastX; lastX = e.clientX;
-  window.__orbitTarget += dx*.006; velocity = dx*.006;
+  dragOffset += dx*.006; velocity = dx*.006;
 });
 addEventListener('pointerup', ()=>{ dragging=false; });
-let lastScroll = scrollY;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pin = document.getElementById('heroPin');
+const orbitNow = document.getElementById('orbitNow');
+const orbitBar = document.getElementById('orbitBar');
+let dragOffset = 0;
 (function spin(){
   requestAnimationFrame(spin);
-  const delta = scrollY - lastScroll; lastScroll = scrollY;
-  if(!dragging){ window.__orbitTarget += velocity; velocity *= .94;
-    if(!reduced) window.__orbitTarget += delta*.00045 + .0011; }
-  angle += (window.__orbitTarget-angle)*.07;
+  /* pinned hero: page scroll is captured by the orbit until it completes a full turn */
+  const rect = pin.getBoundingClientRect();
+  const total = pin.offsetHeight - innerHeight;
+  const prog = Math.min(1, Math.max(0, -rect.top/total));
+  if(!dragging){ dragOffset += velocity; velocity *= .94; }
+  const scrollAngle = -prog * STEP * WORLDS.length;
+  window.__orbitTarget = scrollAngle + dragOffset;
+  angle += (window.__orbitTarget-angle)*.09;
+  const active = ((Math.round(-angle/STEP) % WORLDS.length) + WORLDS.length) % WORLDS.length;
+  if(orbitNow.textContent !== WORLDS[active].name.toUpperCase()){
+    orbitNow.textContent = WORLDS[active].name.toUpperCase();
+    if(prog>0 && prog<1) window.__setTheme(WORLDS[active].theme);
+  }
+  orbitBar.style.width = (prog*100)+'%';
   const R = Math.min(innerWidth*.23, 360);
   const t = performance.now()*.001;
   panels.forEach((p,i)=>{
