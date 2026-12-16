@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo Architecture — Naiam Studio</title>
+<meta name="description" content="Interactive 3D architecture concept by Naiam Studio: furnished cutaway model, CAD plans, elevations, section and exact area schedule from one design model.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--bg:#05080f;--ink:#f4f7fb;--muted:#a9b6c9;--line:rgba(190,214,255,.18);--accent:#cfe6ff;--mint:#5eead4;--card:rgba(10,16,30,.66)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(60% 50% at 80% 0%,rgba(139,124,255,.18),transparent 70%),radial-gradient(50% 40% at 10% 20%,rgba(56,225,255,.12),transparent 70%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:14px clamp(18px,4vw,52px);backdrop-filter:blur(16px);background:rgba(5,8,15,.72);border-bottom:1px solid var(--line)}
+header img{height:40px}
+header .tag{color:var(--muted);letter-spacing:.2em;font-size:12px}
+.cta{margin-left:auto;background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;white-space:nowrap}
+main{max-width:1380px;margin:0 auto;padding:clamp(28px,5vh,56px) clamp(18px,4vw,52px) 70px}
+.eyebrow{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.22em;color:var(--muted)}
+h1{font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 16px;max-width:15ch}
+h1 .grad{background:linear-gradient(95deg,#e3f0ff,var(--accent),#8b7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;line-height:1.65;max-width:68ch}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.stats div{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 22px}
+.stats b{font-size:26px;display:block}
+.stats span{color:var(--muted);font-size:13px}
+.viewer{border:1px solid rgba(200,225,255,.3);border-radius:28px;overflow:hidden;box-shadow:0 36px 100px rgba(0,0,0,.6);background:#0a1120}
+.viewer iframe{width:100%;height:min(78svh,760px);border:0;display:block}
+.views{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.views button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+.views button:hover,.views button.on{border-color:var(--accent);color:var(--accent)}
+h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.02em;margin:64px 0 14px}
+.sub{color:var(--muted);line-height:1.65;max-width:70ch}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.sheet{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#12203a}
+.sheet img{width:100%;display:block}
+.sheet div{padding:14px 18px;background:var(--card);color:var(--ink)}
+.sheet b{display:block}
+.sheet span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:24px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13px;letter-spacing:.12em}
+td:last-child,th:last-child{text-align:right}
+tr.total td{font-weight:800;background:rgba(160,200,255,.07)}
+.final{text-align:center;margin-top:80px;border:1px solid var(--line);border-radius:30px;background:var(--card);padding:clamp(34px,6vw,64px)}
+.final h2{margin-top:0}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:24px clamp(18px,4vw,52px) 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:700px){header .tag{display:none}.viewer iframe{height:64svh}}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://naiamstudio.com/" aria-label="Naiam Studio"><img src="assets/logo-naiam-studio.png" alt="Naiam Studio"></a>
+  <span class="tag">DEMO ARCHITECTURE</span>
+  <a class="cta" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20a%203D%20architecture%20concept%20for%20my%20project." target="_blank" rel="noopener">Start a project ↗</a>
+</header>
+<main>
+  <span class="eyebrow">ARCHITECTURE / CONCEPT DESIGN IN 3D</span>
+  <h1>From brief to <span class="grad">checked 3D concept.</span></h1>
+  <p class="lead">A two-storey family house generated from one design model: furnished 3D cutaway, CAD plans, elevations, section and an exact area schedule — every output agrees, because every output comes from the same source. Orbit it, open it floor by floor, then read the drawings below.</p>
+  <div class="stats">
+    <div><b>164.16 m²</b><span>Total built area</span></div>
+    <div><b>2 levels</b><span>82.08 m² each</span></div>
+    <div><b>38</b><span>Furniture items in 3D</span></div>
+    <div><b>7 sheets</b><span>Plans · elevations · section</span></div>
+    <div><b>0 errors</b><span>Design-rule check</span></div>
+  </div>
+
+  <div class="viewer"><iframe id="model" src="model/index.html#house" title="Interactive 3D architecture model" loading="eager"></iframe></div>
+  <div class="views" id="views">
+    <button data-hash="#house" class="on">Whole house</button>
+    <button data-hash="#level-G">Ground floor</button>
+    <button data-hash="#level-G-rear">Ground floor · rear</button>
+    <button data-hash="#level-F">First floor</button>
+    <button data-hash="#level-F-rear">First floor · rear</button>
+  </div>
+  <p class="sub">Drag to orbit, scroll to zoom. Cutaway levels drop the walls facing you so the furnished interior reads like a scale model.</p>
+
+  <h2>The drawing set</h2>
+  <p class="sub">The same model, drawn: cover with area schedule, site plan, a plan per level, four elevations and section A-A. Tap any sheet to open it full size.</p>
+  <div class="sheets" id="sheets"></div>
+
+  <h2>Exact area schedule</h2>
+  <p class="sub">Areas are measured from the geometry, never typed in — rooms, stairs, circulation and walls add up to the built area on each level.</p>
+  <table>
+    <tr><th>LEVEL</th><th>SPACE</th><th>AREA</th></tr>
+    <tr><td>Ground floor</td><td>Living room</td><td>26.40 m²</td></tr>
+    <tr><td>Ground floor</td><td>Kitchen + dining</td><td>29.70 m²</td></tr>
+    <tr><td>Ground floor</td><td>Hall · WC · Stairs · Walls</td><td>25.98 m²</td></tr>
+    <tr class="total"><td>Ground floor</td><td>Built area (limit 85.00)</td><td>82.08 m²</td></tr>
+    <tr><td>First floor</td><td>Main bedroom + en-suite</td><td>20.02 m²</td></tr>
+    <tr><td>First floor</td><td>Bedroom 2 · Bedroom 3</td><td>29.25 m²</td></tr>
+    <tr><td>First floor</td><td>Bathroom · Landing · Stairs · Walls</td><td>32.81 m²</td></tr>
+    <tr class="total"><td>First floor</td><td>Built area (limit 85.00)</td><td>82.08 m²</td></tr>
+    <tr class="total"><td>All levels</td><td>Total built area</td><td>164.16 m²</td></tr>
+  </table>
+
+  <div class="final">
+    <h2>Your project, presented like this.</h2>
+    <p class="lead" style="margin:0 auto">Studios and developers: send us a brief and a plot, get back an interactive 3D concept with drawings your clients can actually read.</p>
+    <p style="margin-top:28px"><a class="cta" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20a%203D%20architecture%20concept%20for%20my%20project." target="_blank" rel="noopener">Start a project ↗</a></p>
+  </div>
+</main>
+<footer>
+  <span>© Naiam Studio — Immersive 3D Experiences</span>
+  <span>Concept engine: architectural-concept-design (MIT) by Mehran Gharooni</span>
+  <span>naiamstudio.com</span>
+</footer>
+<script>
+const SHEETS=[
+ ['A-000_cover-and-area-schedule','A-000 · Cover + area schedule','Project summary and exact areas'],
+ ['A-100_site-plan','A-100 · Site plan','Plot, setbacks and footprint'],
+ ['A-101_ground-floor-plan','A-101 · Ground floor plan','Living, kitchen + dining, WC'],
+ ['A-102_first-floor-plan','A-102 · First floor plan','Three bedrooms, two bathrooms'],
+ ['A-201_elevations-south-and-north','A-201 · Elevations S / N','Street and garden facades'],
+ ['A-202_elevations-east-and-west','A-202 · Elevations E / W','Side facades'],
+ ['A-301_section-a-a','A-301 · Section A-A','Cut through stairs and levels'],
+];
+document.getElementById('sheets').innerHTML=SHEETS.map(([f,t,s])=>
+ `<a class="sheet" href="assets/${f}.jpg" target="_blank" rel="noopener"><img src="assets/${f}.jpg" alt="${t}" loading="lazy"><div><b>${t}</b><span>${s}</span></div></a>`).join('');
+const frame=document.getElementById('model');
+document.getElementById('views').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b));
+  frame.src='model/index.html'+b.dataset.hash;
+});
+</script>
+</body>
+</html>
