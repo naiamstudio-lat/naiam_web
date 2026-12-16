@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Naiam Studio — Immersive 3D Experiences That Sell</title>
+<title>Naiam Studio — Immersive 3D experiences that sell</title>
 <meta name="description" content="Naiam Studio is a software factory building immersive 3D experiences: interactive configurators, virtual tours and real-time 3D for real estate, automotive dealerships, yachts and beyond.">
 <meta name="author" content="Naiam Studio">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#050708">
 <link rel="canonical" href="https://naiamstudio.com/">
-<!-- Icons: transparent isotipo with a fine gradient stroke -->
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<!-- Open Graph / link preview (WhatsApp, LinkedIn, Facebook, Slack…) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Naiam Studio">
 <meta property="og:locale" content="en_US">
@@ -29,7 +27,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Naiam Studio dark showroom with a sports car and a yacht — We build immersive 3D experiences that sell.">
-<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Naiam Studio — Immersive 3D Experiences That Sell">
 <meta name="twitter:description" content="Interactive 3D configurators, virtual tours and real-time product experiences for real estate, automotive and yachts.">
@@ -38,478 +35,472 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Naiam Studio","url":"https://naiamstudio.com/","logo":"https://naiamstudio.com/assets/icon-512.png","description":"Software factory building immersive 3D experiences for real estate, automotive dealerships, yachts and other interactive product experiences.","email":"naiam.founders@gmail.com","contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+54-9-351-787-3780","availableLanguage":["en","es"]}}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050708;
-  --line:rgba(148,233,216,.18);
-  --text:#f4f8f7;
-  --muted:#b3c4c0;
-  --mint:#7fe7cf;
-  --teal:#22b8a6;
-  --violet:#9a7bff;
-  --grad:linear-gradient(92deg,#8ff0d2 0%,#2ec4b6 38%,#7c6cf0 78%,#a78bfa 100%);
+  --bg:#030612; --ink:#f5f8ff; --muted:#aebdd4; --line:rgba(176,205,255,.20);
+  --accent:#9fd8ff; --accent2:#8b7cff; --mint:#5eead4; --card:rgba(9,15,32,.66);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;z-index:0}
+.aurora{position:fixed;inset:-20%;z-index:1;pointer-events:none;opacity:.85;
+  background:
+   radial-gradient(38% 30% at 18% 22%, color-mix(in srgb,var(--accent) 26%,transparent), transparent 70%),
+   radial-gradient(34% 28% at 84% 16%, color-mix(in srgb,var(--accent2) 30%,transparent), transparent 70%),
+   radial-gradient(46% 36% at 55% 88%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 72%);
+  filter:blur(30px);transition:background 1s}
+.gridlines{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+  background:linear-gradient(rgba(160,195,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,195,255,.05) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(90% 80% at 50% 40%,#000 30%,transparent 100%)}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(125% 95% at 50% 8%,transparent 42%,rgba(1,3,9,.78) 100%)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:28px;padding:16px clamp(20px,4vw,56px);backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(3,6,18,.78),rgba(3,6,18,0))}
+.logo img{height:42px;display:block}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.cta{margin-left:8px;background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;box-shadow:0 8px 30px rgba(140,190,255,.35)}
+main{position:relative;z-index:2}
+section{padding:clamp(70px,9vh,110px) clamp(20px,5vw,72px);position:relative}
+.hero-pin{height:360vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:104px;padding-bottom:26px;overflow:hidden}
+.orbit-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.orbit-ui .now{font-weight:800;letter-spacing:.14em;font-size:13px;min-width:190px;text-align:center}
+.orbit-track{width:min(300px,44vw);height:3px;border-radius:99px;background:rgba(170,205,255,.18);overflow:hidden}
+.orbit-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.strip-wrap{padding-top:10px;padding-bottom:34px}
+.bigword{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-size:clamp(120px,19vw,300px);font-weight:900;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(170,205,255,.13);pointer-events:none;white-space:nowrap;z-index:-1}
+.eyebrow{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.22em;color:var(--muted);background:rgba(8,13,30,.5);width:max-content}
+h1{font-size:clamp(46px,6.4vw,100px);line-height:1.0;letter-spacing:-.025em;font-weight:850;max-width:11ch;margin:24px 0 18px;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+h1 .grad{background:linear-gradient(95deg,#e3f0ff,var(--accent) 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(16px,1.35vw,20px);line-height:1.6;max-width:52ch}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{border-radius:999px;padding:16px 30px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.primary{background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;box-shadow:0 10px 36px rgba(140,190,255,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(8,13,30,.45);backdrop-filter:blur(10px)}
+.hero-grid{display:grid;grid-template-columns:minmax(350px,.92fr) 1.45fr;gap:26px;align-items:center}
+.stage{position:relative;height:min(66vh,600px);perspective:1500px;touch-action:pan-y}
+.stage::before{content:"";position:absolute;left:50%;bottom:2%;width:78%;height:70px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%);filter:blur(18px)}
+.orbit{position:absolute;inset:0;transform-style:preserve-3d}
+.panel{position:absolute;left:50%;top:50%;width:min(270px,25vw);aspect-ratio:3/4.15;margin-left:calc(min(270px,25vw)/-2);margin-top:calc(min(270px,25vw)*4.15/3/-2);border-radius:24px;overflow:hidden;border:1px solid rgba(200,225,255,.35);box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 44px color-mix(in srgb,var(--accent) 22%,transparent);cursor:pointer;backface-visibility:hidden;background:#0a1124;padding:0;text-align:left;color:var(--ink);font:inherit}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(180deg,transparent,rgba(2,5,14,.92));font-weight:800;font-size:18px}
+.panel figcaption small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
+.panel .live{position:absolute;top:14px;left:14px;background:rgba(4,10,24,.72);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11px;letter-spacing:.16em}
+.panel .live i{color:var(--mint);font-style:normal}
+.hint{color:var(--muted);font-size:12px;letter-spacing:.2em;text-align:center}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(6,11,26,.55);backdrop-filter:blur(12px);padding:16px 0;position:relative;z-index:2}
+.marquee div{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite;font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--muted)}
+.marquee b{color:var(--ink)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.work-strip{margin-top:22px;border:1px solid var(--line);border-radius:26px;background:var(--card);backdrop-filter:blur(18px);padding:18px;display:grid;grid-template-columns:auto repeat(5,1fr) auto;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.work-strip .tag{align-self:center;font-size:12px;letter-spacing:.24em;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}
+.mini{border-radius:16px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:rgba(6,10,22,.65);transition:transform .25s,border-color .25s}
+.mini:hover{transform:translateY(-5px);border-color:var(--accent)}
+.mini img{width:100%;height:112px;object-fit:cover;display:block}
+.mini div{padding:12px 14px}
+.mini b{display:block;font-size:15px}
+.mini span{color:var(--muted);font-size:13px}
+.domain{align-self:center;color:var(--muted);font-size:14px;white-space:nowrap}
+.domain i{color:var(--mint);font-style:normal}
+.world{padding-block:clamp(46px,7vh,84px)}
+.world-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch;max-width:1380px;margin:0 auto}
+.world.flip .world-inner{grid-template-columns:.85fr 1.15fr}
+.world.flip .visual{order:2}
+.visual{position:relative;display:block;color:var(--ink);text-decoration:none;cursor:pointer;border-radius:30px;overflow:hidden;border:1px solid rgba(200,225,255,.3);min-height:440px;box-shadow:0 36px 100px rgba(0,0,0,.6)}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(2,5,14,.75))}
+.visual .num{position:absolute;top:20px;left:24px;z-index:2;font-size:15px;letter-spacing:.3em;color:#fff;opacity:.9}
+.visual .cap{position:absolute;left:24px;bottom:20px;z-index:2;font-weight:800;font-size:22px}
+.visual .cap small{display:block;color:var(--muted);font-weight:500;font-size:14px;margin-top:4px}
+.card{border:1px solid var(--line);border-radius:30px;background:var(--card);backdrop-filter:blur(20px);padding:clamp(28px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.2em;color:var(--accent);width:max-content}
+.world h2{font-size:clamp(40px,4.6vw,70px);letter-spacing:-.02em;line-height:1.03;margin:18px 0 16px}
+.world p{color:var(--muted);line-height:1.68;font-size:17px}
+.feats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.feats span{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13px;color:var(--ink);background:rgba(10,17,36,.55)}
+.enter{display:inline-flex;width:max-content;margin-top:30px;background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;border-radius:999px;padding:16px 30px;font-weight:800;text-decoration:none;box-shadow:0 10px 36px rgba(140,190,255,.3)}
+.soon{color:var(--muted);border:1px dashed var(--line);background:transparent;box-shadow:none}
+.services{max-width:1380px;margin:0 auto}
+.services h2{font-size:clamp(36px,4.4vw,64px);letter-spacing:-.02em;margin:16px 0 30px;max-width:16ch}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);padding:28px}
+.svc b{font-size:20px;display:block;margin-bottom:10px}
+.svc p{color:var(--muted);line-height:1.6;font-size:15px}
+.svc .n{color:var(--accent);font-weight:800;letter-spacing:.2em;font-size:13px;display:block;margin-bottom:16px}
+.final{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:clamp(80px,12vh,140px)}
+.final h2{font-size:clamp(44px,6.4vw,96px);letter-spacing:-.025em;line-height:1.02;max-width:14ch;margin-top:22px}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px clamp(20px,5vw,72px) 42px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);background:rgba(4,7,18,.6);backdrop-filter:blur(12px)}
+.progress{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:12px}
+.progress button{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;padding:0}
+.progress button.on{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+@media (max-width:980px){
+  nav{display:none}
+  .hero-grid,.world-inner,.world.flip .world-inner{grid-template-columns:1fr}
+  .world.flip .visual{order:0}
+  .visual{min-height:320px}
+  .stage{height:54svh}
+  .panel{width:min(225px,60vw);margin-left:calc(min(225px,60vw)/-2);margin-top:calc(min(225px,60vw)*4.15/3/-2)}
+  .work-strip{grid-template-columns:1fr 1fr}
+  .work-strip .mini:last-of-type{grid-column:1/-1}
+  .work-strip .tag,.domain{display:none}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .progress{display:none}
+  .cta{margin-left:auto;padding:11px 18px}
+  .logo img{height:36px}
+  .bigword{top:7%}
 }
-h1,h2{font-family:"Sora","Manrope",sans-serif;line-height:1.07;margin:0 0 .45em;letter-spacing:-.015em;font-weight:800}
-h1{font-size:clamp(2.5rem,6.2vw,5rem)}
-h2{font-size:clamp(2.1rem,5vw,4rem)}
-p{margin:0}
-a{color:var(--mint)}
-img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
-.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.container{width:min(1220px,100% - 3rem);margin-inline:auto}
-
-/* Scroll progress */
-.progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:80;background:rgba(255,255,255,.06)}
-.progress-bar{height:100%;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
-
-/* Nav */
-.site-header{position:fixed;inset:0 0 auto;z-index:70;background:linear-gradient(180deg,rgba(5,7,8,.78),rgba(5,7,8,0))}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.85rem 0}
-.brand{display:inline-flex;align-items:center;text-decoration:none;flex:none}
-.brand img{height:38px;width:auto} /* logo chico en nav */
-.nav-links{display:flex;align-items:center;gap:1.6rem}
-.nav-demo{color:var(--text);text-decoration:none;font-weight:700;opacity:.9;transition:opacity .2s,color .2s}
-.nav-demo:hover{opacity:1;color:var(--mint)}
-.btn{
-  display:inline-flex;align-items:center;gap:.55rem;justify-content:center;
-  padding:.85rem 1.6rem;border-radius:999px;font-weight:800;font-size:1rem;
-  text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
-  transition:transform .2s,box-shadow .2s,border-color .2s,color .2s;font-family:inherit;
-}
-.btn:hover{transform:translateY(-2px)}
-.btn-gradient{background:var(--grad);color:#06231f;box-shadow:0 10px 30px rgba(46,196,182,.30)}
-.btn-gradient:hover{box-shadow:0 14px 36px rgba(124,108,240,.42)}
-.btn-ghost{background:rgba(5,10,11,.45);color:var(--text);border-color:rgba(148,233,216,.4);backdrop-filter:blur(8px)}
-.btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
-.btn-small{padding:.55rem 1.25rem;font-size:.95rem}
-.play{font-size:.75em}
-
-/* Pinned stage journey */
-.journey{position:relative;height:480svh}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
-.stage-bg{position:absolute;inset:-6% 0;z-index:-3;will-change:transform}
-.stage-bg img{width:100%;height:100%;object-fit:cover}
-.glow{position:absolute;inset:0;z-index:-2;pointer-events:none;will-change:opacity}
-.glow-mint{background:radial-gradient(760px 460px at 16% 30%,rgba(46,196,182,.34),transparent 65%),radial-gradient(620px 420px at 85% 90%,rgba(127,231,207,.16),transparent 65%)}
-.glow-violet{background:radial-gradient(780px 480px at 86% 24%,rgba(124,108,240,.40),transparent 65%),radial-gradient(640px 440px at 12% 92%,rgba(154,123,255,.20),transparent 65%);opacity:0}
-.vignette{position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,7,8,.55) 0%,rgba(5,7,8,.12) 30%,rgba(5,7,8,.28) 62%,rgba(5,7,8,.92) 100%),
-             linear-gradient(90deg,rgba(5,7,8,.72) 0%,rgba(5,7,8,.18) 55%,rgba(5,7,8,.05) 100%);
-}
-
-/* Panels crossfading over the stage */
-.panel{
-  position:absolute;inset:0;display:flex;align-items:center;
-  padding:6.5rem 0 5.5rem;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;
-}
-.panel-inner{width:min(1220px,100% - 3rem);margin-inline:auto;position:relative}
-.panel-copy{max-width:40rem;position:relative;z-index:2}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:.55rem;text-transform:uppercase;
-  letter-spacing:.16em;font-size:.78rem;font-weight:800;color:var(--mint);margin-bottom:1.05rem;
-}
-.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(127,231,207,.9);flex:none}
-.lead{font-size:clamp(1.05rem,1.6vw,1.28rem);color:var(--muted);max-width:35rem;text-shadow:0 2px 18px rgba(0,0,0,.65)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.9rem}
-.hero-tags{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;margin:1.7rem 0 0;padding:0}
-.hero-tags li{padding:.4rem .95rem;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.9rem;background:rgba(5,10,11,.5);backdrop-filter:blur(8px)}
-.hero-tags .tag-more{color:var(--mint)}
-
-/* Headline word reveal */
-.word{display:inline-block;opacity:0;transform:translateY(.55em) rotate(1.5deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-body.loaded .word{opacity:1;transform:none}
-
-/* Industry moments */
-.numeral{
-  position:absolute;z-index:1;right:-.04em;top:50%;transform:translateY(-54%);
-  font-family:"Sora",sans-serif;font-weight:800;line-height:.85;pointer-events:none;user-select:none;
-  font-size:clamp(11rem,30vw,26rem);color:transparent;
-  -webkit-text-stroke:2px rgba(127,231,207,.35);
-  text-shadow:0 0 90px rgba(46,196,182,.18);
-}
-.industry-kicker{font-family:"Sora",sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--mint);margin-bottom:1rem}
-.mini-list{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.55rem;color:var(--text);font-weight:600}
-.mini-list li{padding-left:1.25rem;position:relative;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.mini-list li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
-
-/* Final CTA */
-.cta-card{
-  max-width:44rem;padding:clamp(1.8rem,4vw,3rem);border-radius:28px;
-  border:1px solid var(--line);background:rgba(7,12,13,.68);backdrop-filter:blur(16px);
-  box-shadow:0 30px 80px rgba(0,0,0,.55);
-}
-.cta-mail{margin-top:1.6rem;color:var(--muted)}
-.cta-mail a{font-weight:800;text-decoration:none}
-.cta-mail a:hover{text-decoration:underline}
-.copyright{margin-top:2.2rem;color:var(--muted);font-size:.9rem}
-
-/* Stage chrome: dots + scroll hint */
-.dots{position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:.7rem}
-.dot{width:9px;height:9px;border-radius:50%;border:1px solid rgba(244,248,247,.55);background:transparent;padding:0;cursor:pointer;transition:transform .3s,background .3s,border-color .3s}
-.dot.active{background:var(--grad);border-color:transparent;transform:scale(1.45)}
-.scroll-hint{
-  position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:20;
-  display:grid;justify-items:center;gap:.45rem;color:var(--muted);
-  font-size:.75rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;pointer-events:none;
-}
-.scroll-hint .mouse{width:24px;height:38px;border:2px solid rgba(244,248,247,.5);border-radius:14px;position:relative}
-.scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--mint);animation:wheel 1.8s ease-in-out infinite}
-@keyframes wheel{0%{transform:translateY(0);opacity:1}60%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
-.chapter{
-  position:absolute;left:1.4rem;bottom:1.6rem;z-index:20;color:var(--muted);
-  font-family:"Sora",sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.14em;pointer-events:none;
-}
-.chapter strong{color:var(--text)}
-
-/* Mobile: stable viewport units (no jump when browser chrome hides),
-   lighter paint (no backdrop blur), shorter/cleaner crossfades. */
-@media (max-width:860px){
-  html{overscroll-behavior-y:none}
-  body{touch-action:pan-y}
-  .container,.panel-inner{width:calc(100% - 2.2rem)}
-  .brand img{height:34px}
-  .journey{height:520svh}
-  .stage{height:100svh}
-  .stage-bg{inset:-3% 0}
-  h1{font-size:clamp(2.15rem,10.5vw,2.9rem)}
-  h2{font-size:clamp(1.85rem,9vw,2.5rem)}
-  .lead{font-size:1rem;line-height:1.5}
-  .eyebrow{font-size:.72rem;margin-bottom:.8rem}
-  .panel{align-items:flex-end;padding:5.2rem 0 calc(4.6rem + env(safe-area-inset-bottom));will-change:auto}
-  .hero-actions{gap:.65rem;margin-top:1.35rem}
-  .hero-tags{margin-top:1.15rem}
-  .mini-list{margin-top:1.1rem;gap:.45rem}
-  .btn-ghost,.hero-tags li{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,10,11,.72)}
-  .cta-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,12,13,.92);padding:1.5rem 1.35rem;border-radius:22px}
-  .copyright{margin-top:1.4rem}
-  .numeral{font-size:clamp(7.5rem,44vw,11rem);top:21%;right:0;opacity:.42}
-  .dots{right:auto;left:50%;top:auto;bottom:calc(1.15rem + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:.55rem}
-  .dot{width:8px;height:8px}
-  .chapter{display:block;left:1.1rem;bottom:calc(1.05rem + env(safe-area-inset-bottom));font-size:.78rem}
-  .scroll-hint{display:none}
-  .vignette{background:linear-gradient(180deg,rgba(5,7,8,.55) 0%,rgba(5,7,8,.10) 30%,rgba(5,7,8,.62) 60%,rgba(5,7,8,.96) 100%)}
-}
-@media (max-width:420px){
-  .nav-demo{display:none}
-  .hero-actions .btn{flex:1 1 100%;padding:.82rem 1rem;font-size:.95rem}
-  .hero-tags li{padding:.34rem .8rem;font-size:.85rem}
-}
-/* Short phones: keep every panel inside the stage */
-@media (max-width:860px) and (max-height:680px){
-  h1{font-size:2rem}
-  h2{font-size:1.75rem}
-  .lead{font-size:.95rem}
-  .panel{padding-top:4.6rem;padding-bottom:calc(3.9rem + env(safe-area-inset-bottom))}
-  .hero-tags{display:none}
-  .mini-list li:nth-child(3){display:none}
-  .cta-mail{display:none}
-}
-
-/* Reduced motion: static stacked story, no pinning */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .progress,.dots,.scroll-hint,.chapter{display:none}
-  .journey{height:auto}
-  .stage{position:relative;height:auto;overflow:visible;padding-top:5.5rem}
-  .stage-bg{position:absolute;inset:0;height:100dvh}
-  .glow-violet{opacity:.5}
-  .panel{position:relative;inset:auto;min-height:0;padding:3.2rem 0;opacity:1;visibility:visible;pointer-events:auto}
-  .word{opacity:1;transform:none;transition:none}
-  .scroll-hint .mouse::after{animation:none}
-  .btn{transition:none}
-}
+@media (prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<canvas id="gl"></canvas>
+<div class="aurora"></div><div class="gridlines"></div><div class="vignette"></div>
 
-<div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
-
-<header class="site-header">
-  <nav class="nav container" aria-label="Primary">
-    <a class="brand" href="./" aria-label="Naiam Studio home">
-      <img src="assets/logo-naiam-studio.png" alt="Naiam Studio" width="989" height="395">
-    </a>
-    <div class="nav-links">
-      <a class="nav-demo" href="https://democar.naiamstudio.com" target="_blank" rel="noopener">Live demo</a>
-      <a class="btn btn-gradient btn-small" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%21%20I%27d%20like%20to%20talk%20about%20an%20immersive%203D%20project." target="_blank" rel="noopener">Contact</a>
-    </div>
+<header>
+  <a class="logo" href="#top" aria-label="Naiam Studio"><img src="assets/logo-naiam-studio.png" alt="Naiam Studio"></a>
+  <nav>
+    <a href="#work">Work</a><a href="#real-estate">Real Estate</a><a href="#democar">Automotive</a>
+    <a href="#demo-ocean">Marine</a><a href="#vanguardiart">Culture</a><a href="#contact">Contact</a>
   </nav>
+  <a class="cta" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20to%20start%20a%203D%20project." target="_blank" rel="noopener">Start a project ↗</a>
 </header>
 
-<main class="journey" id="journey" aria-label="Naiam Studio immersive 3D story">
-  <div class="stage" id="stage">
-    <div class="stage-bg" id="stageBg" aria-hidden="true">
-      <img src="assets/hero-showroom.webp" alt="" width="1800" height="1013" fetchpriority="high">
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main id="top">
+  <div class="hero-pin" id="heroPin"><section class="hero" data-theme="home">
+    <div class="bigword">NAIAM</div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">IMMERSIVE 3D SOFTWARE FACTORY</span>
+        <h1>Immersive 3D <span class="grad">experiences</span> that sell.</h1>
+        <p class="lead">We build real-time 3D, virtual tours and interactive experiences for Real Estate, Automotive, Marine &amp; Culture — crafted to engage, educate and convert.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore our work →</a>
+          <a class="btn ghost" href="#vanguardiart">Enter a world</a>
+        </div>
+      </div>
+      <div>
+        <div class="stage" id="stage"><div class="orbit" id="orbit"></div></div>
+        <div class="orbit-ui"><span class="now" id="orbitNow">VANGUARDIART</span><span class="orbit-track"><i id="orbitBar"></i></span><span class="hint">SCROLL TO ORBIT ↓</span></div>
+      </div>
     </div>
-    <div class="glow glow-mint" id="glowMint" aria-hidden="true"></div>
-    <div class="glow glow-violet" id="glowViolet" aria-hidden="true"></div>
-    <div class="vignette" aria-hidden="true"></div>
-
-    <!-- 0 · Hero -->
-    <section class="panel" data-panel aria-labelledby="hero-title">
-      <div class="panel-inner">
-        <div class="panel-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Software factory · Immersive 3D</p>
-          <h1 id="hero-title">We build immersive 3D experiences <span class="grad-text">that sell.</span></h1>
-          <p class="lead">Interactive configurators, virtual tours and real-time product experiences — designed, engineered and shipped for the web. Keep scrolling: this is the showroom.</p>
-          <div class="hero-actions">
-            <a class="btn btn-gradient" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%21%20I%27d%20like%20to%20talk%20about%20an%20immersive%203D%20project." target="_blank" rel="noopener">Start a project</a>
-            <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> See the car demo</a>
-          </div>
-          <ul class="hero-tags" aria-label="Industries we serve">
-            <li>Real Estate</li><li>Automotive</li><li>Yachts</li><li class="tag-more">+ more</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1 · Real Estate -->
-    <section class="panel" data-panel aria-labelledby="re-title">
-      <div class="panel-inner">
-        <div class="numeral" data-numeral aria-hidden="true">01</div>
-        <div class="panel-copy">
-          <p class="industry-kicker">01 — Real Estate</p>
-          <h2 id="re-title">Walk the home <span class="grad-text">before it exists.</span></h2>
-          <p class="lead">Off-plan developments, model units and masterplans people can explore from anywhere — with availability and finishes one click away.</p>
-          <ul class="mini-list">
-            <li>Virtual model-unit tours</li>
-            <li>Finish &amp; layout configurators</li>
-            <li>Interactive masterplans</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2 · Automotive -->
-    <section class="panel" data-panel aria-labelledby="auto-title">
-      <div class="panel-inner">
-        <div class="numeral" data-numeral aria-hidden="true">02</div>
-        <div class="panel-copy">
-          <p class="industry-kicker">02 — Automotive &amp; Dealerships</p>
-          <h2 id="auto-title">A showroom that <span class="grad-text">never closes.</span></h2>
-          <p class="lead">Paint, wheels, spoilers, interiors and trim — configured in real time on your website or in-store screens.</p>
-          <ul class="mini-list">
-            <li>Exterior &amp; interior configurators</li>
-            <li>Accessory and tuning visualizers</li>
-            <li>Digital showroom experiences</li>
-          </ul>
-          <div class="hero-actions">
-            <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> Open the live car demo</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 · Yachts -->
-    <section class="panel" data-panel aria-labelledby="yacht-title">
-      <div class="panel-inner">
-        <div class="numeral" data-numeral aria-hidden="true">03</div>
-        <div class="panel-copy">
-          <p class="industry-kicker">03 — Marine &amp; Yachts</p>
-          <h2 id="yacht-title">Feel the deck <span class="grad-text">before boarding.</span></h2>
-          <p class="lead">Deck-by-deck tours and cabin configurators that let buyers feel the space, the light and the materials — from anywhere in the world.</p>
-          <ul class="mini-list">
-            <li>Deck &amp; cabin virtual tours</li>
-            <li>Materials and layout options</li>
-            <li>Charter and sales presentations</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 · Final CTA -->
-    <section class="panel" data-panel aria-labelledby="cta-title">
-      <div class="panel-inner">
-        <div class="cta-card">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Your product, in 3D</p>
-          <h2 id="cta-title">What would you like people to <span class="grad-text">experience?</span></h2>
-          <p class="lead">Furniture, industrial equipment, retail, events — if it can be modeled, it can be experienced. Tell us what you sell and we will reply with honest first thoughts and a path to a prototype.</p>
-          <div class="hero-actions">
-            <a class="btn btn-gradient" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%21%20I%27d%20like%20to%20talk%20about%20an%20immersive%203D%20project." target="_blank" rel="noopener">Start a project</a>
-            <a class="btn btn-ghost" href="https://democar.naiamstudio.com" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span> See the car demo</a>
-          </div>
-          <p class="cta-mail">Prefer email? <a href="mailto:naiam.founders@gmail.com">naiam.founders@gmail.com</a></p>
-          <p class="copyright">© <span id="year">2026</span> Naiam Studio · Immersive 3D experiences, built for the web.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="chapter" aria-hidden="true"><strong id="chapterNow">01</strong> / 05</div>
-    <nav class="dots" id="dots" aria-label="Story chapters"></nav>
-    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
-      <span class="mouse"></span><span>Scroll</span>
+  </section></div>
+  <section class="strip-wrap" data-theme="home">
+    <div class="work-strip" id="work" style="margin-top:0">
+      <span class="tag">SELECTED WORK</span>
+      <span class="domain"><i>●</i> naiamstudio.com</span>
     </div>
-  </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+  <div id="world-sections"></div>
+
+  <section data-theme="home">
+    <div class="services">
+      <span class="eyebrow">WHAT WE BUILD</span>
+      <h2>One studio. Every immersive format.</h2>
+      <div class="svc-grid">
+        <div class="svc"><span class="n">01</span><b>3D Configurators</b><p>Cars, yachts and products your clients customize live in the browser — colors, parts, options, price.</p></div>
+        <div class="svc"><span class="n">02</span><b>Virtual Tours</b><p>Walkable homes, showrooms and venues. Buyers explore before they visit, from any phone.</p></div>
+        <div class="svc"><span class="n">03</span><b>Virtual Museums</b><p>Artist rooms, catalogues and exhibitions in 3D, with a panel each artist manages alone.</p></div>
+        <div class="svc"><span class="n">04</span><b>Interactive Worlds</b><p>Navigable oceans, shops and brand worlds that turn a link into an experience people share.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="contact" data-theme="home">
+    <span class="eyebrow">NAIAM STUDIO</span>
+    <h2>Your world, in immersive 3D.</h2>
+    <p class="lead" style="margin-top:20px;text-align:center">Real estate, automotive, marine, culture and architecture — live demos you can enter today.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn primary" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20to%20start%20a%203D%20project." target="_blank" rel="noopener">Start a project ↗</a>
+      <a class="btn ghost" href="mailto:naiam.founders@gmail.com">naiam.founders@gmail.com</a>
+    </div>
+  </section>
 </main>
 
+<footer>
+  <span>© Naiam Studio — Immersive 3D Experiences</span>
+  <span>Real Estate · Automotive · Marine · Culture · Architecture</span>
+  <span>naiamstudio.com</span>
+</footer>
+
 <script>
-(function () {
-  "use strict";
+/* ===== DATA: add a world here and the whole site grows ===== */
+const WORLDS = [
+  { id:'vanguardiart', name:'Vanguardiart', cat:'Culture / Virtual Museum', img:'assets/world-vanguardiart.jpg',
+    url:'https://vanguardiart.com/', live:true,
+    desc:'A 3D virtual art museum where every artist gets their own room. Visitors walk in straight from the browser — no app, no downloads — and each artist manages their room, works and catalogue from their own panel.',
+    feats:['Artist rooms','Live catalogue','ES / EN','In-person exhibitions'],
+    theme:{ bg:0x0a0618, fog:0x1a0f38, ring:0xb79cff, particle:0xd9c9ff, accent:'#b79cff', accent2:'#5eead4' } },
+  { id:'demo-ocean', name:'Demo Ocean', cat:'Marine / Yacht Experience', img:'assets/world-demo-ocean.jpg',
+    url:'https://ocean.naiamstudio.com/', live:true,
+    desc:'A navigable 3D ocean built with MiradorTec: sailboat, motor yacht with full interior and a small boat, free camera, turbo and collectible rings — on desktop and phone.',
+    feats:['3 vessels','Free camera','Mobile joystick','Full yacht interior'],
+    theme:{ bg:0x02141f, fog:0x073a56, ring:0x38e1ff, particle:0x9beaff, accent:'#38e1ff', accent2:'#2dd4bf' } },
+  { id:'democar', name:'Democar', cat:'Automotive / Configurator', img:'assets/world-democar.jpg',
+    url:'https://democar.naiamstudio.com/', live:true,
+    desc:'A real-time 3D car configurator in the browser: paint, wheels and aero parts change live while the car turns under showroom light. The format dealerships use to sell before the visit.',
+    feats:['Live paint & wheels','Aero packs','Showroom lighting','Shareable builds'],
+    theme:{ bg:0x080614, fog:0x22124e, ring:0x8b7cff, particle:0xc4b5fd, accent:'#8b7cff', accent2:'#38e1ff' } },
+  { id:'real-estate', name:'Real Estate', cat:'Interactive Virtual Tour', img:'assets/world-real-estate.jpg',
+    url:null, live:false,
+    desc:'Immersive property tours that let buyers walk the home before it is built — layout, light and finishes, from a single link. The next world joining the portfolio.',
+    feats:['Walkable layouts','Day / dusk light','Finish options','Lead capture'],
+    theme:{ bg:0x140c05, fog:0x3d2410, ring:0xffb86b, particle:0xffd9a8, accent:'#ffb86b', accent2:'#f472b6' } },
+  { id:'architecture', name:'Architecture', cat:'3D Model & Visualization', img:'assets/world-architecture.jpg',
+    url:null, live:false,
+    desc:'Interactive scale models and architectural visualization for studios and developers: orbit the project, cut sections and present it like a product.',
+    feats:['Interactive models','Section cuts','Presentation mode','Web delivery'],
+    theme:{ bg:0x0a0e14, fog:0x22303f, ring:0xcfe6ff, particle:0xe6f2ff, accent:'#cfe6ff', accent2:'#8b7cff' } },
+];
+const HOME_THEME = { bg:0x030612, fog:0x0b1730, ring:0x9fd8ff, particle:0xbfe3ff, accent:'#9fd8ff', accent2:'#8b7cff' };
+window.__NAIAM__ = { WORLDS, HOME_THEME };
 
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
+/* ===== DOM first: content never depends on the 3D layer ===== */
+const orbit = document.getElementById('orbit');
+const panels = WORLDS.map((w,i)=>{
+  const b = document.createElement('button');
+  b.className = 'panel'; b.setAttribute('aria-label', w.name);
+  b.innerHTML = `<img src="${w.img}" alt="${w.name}">
+    <span class="live">${w.live ? '<i>●</i> LIVE DEMO' : 'COMING SOON'}</span>
+    <figcaption>${w.name}<small>${w.cat}</small></figcaption>`;
+  b.addEventListener('click', ()=>{
+    if(window.__dragMoved > 6) return;
+    if(w.live) window.open(w.url,'_blank','noopener');
+    else document.getElementById(w.id)?.scrollIntoView({behavior:'smooth'}); });
+  orbit.appendChild(b);
+  return b;
+});
+window.__panels = panels;
 
-  // Split the headline into words for the staggered reveal.
-  var title = document.getElementById("hero-title");
-  if (title) {
-    var delay = 0;
-    function wrapWords(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-        if (child.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-            var span = document.createElement("span");
-            span.className = "word";
-            span.style.transitionDelay = (delay += 70) + "ms";
-            span.textContent = part;
-            frag.appendChild(span);
-          });
-          node.replaceChild(frag, child);
-        } else if (child.nodeType === 1) {
-          wrapWords(child);
-        }
-      });
+const strip = document.getElementById('work');
+WORLDS.forEach(w=>{
+  const a = document.createElement('a');
+  a.className = 'mini';
+  if(w.live){ a.href = w.url; a.target = '_blank'; a.rel = 'noopener'; } else a.href = '#'+w.id;
+  a.innerHTML = `<img src="${w.img}" alt="${w.name}"><div><b>${w.name}</b><span>${w.cat}</span></div>`;
+  strip.insertBefore(a, strip.lastElementChild);
+});
+
+document.getElementById('marquee').innerHTML =
+  Array(2).fill(WORLDS.map(w=>`<span><b>${w.name.toUpperCase()}</b> — ${w.cat.toUpperCase()}</span>`).join('<span>✦</span>')+'<span>✦</span>').join('');
+
+const wrap = document.getElementById('world-sections');
+WORLDS.forEach((w,i)=>{
+  const s = document.createElement('section');
+  s.className = 'world' + (i%2 ? ' flip' : '');
+  s.id = w.id; s.dataset.theme = w.id;
+  s.innerHTML = `<div class="world-inner">
+    <${'a'} class="visual" ${'${w.live ? `href="${w.url}" target="_blank" rel="noopener" aria-label="Open ${w.name} live demo"` : `href="#${w.id}"`}'}><img src="${w.img}" alt="${w.name}">
+      <span class="num">0${i+1} / 0${WORLDS.length}</span>
+      <span class="cap">${w.name}<small>${w.cat}${w.live ? ' · Open live demo ↗' : ''}</small></span></a>
+    <div class="card">
+      <span class="chip">${w.cat.toUpperCase()}</span>
+      <h2>${w.name}</h2><p>${w.desc}</p>
+      <div class="feats">${w.feats.map(f=>`<span>${f}</span>`).join('')}</div>
+      ${w.live
+        ? `<a class="enter" href="${w.url}" target="_blank" rel="noopener">Enter live demo ↗</a>`
+        : `<span class="enter soon">Coming soon — ask us about it</span>`}
+    </div></div>`;
+  wrap.appendChild(s);
+});
+
+/* theme switching (CSS vars work even without WebGL) */
+const themes = { home:HOME_THEME, ...Object.fromEntries(WORLDS.map(w=>[w.id,w.theme])) };
+const sections = [...document.querySelectorAll('section[data-theme]')];
+const progress = document.getElementById('progress');
+sections.forEach(s=>{
+  const b = document.createElement('button');
+  b.addEventListener('click', ()=>s.scrollIntoView({behavior:'smooth'}));
+  progress.appendChild(b);
+});
+window.__setTheme = t=>{
+  document.documentElement.style.setProperty('--accent', t.accent);
+  document.documentElement.style.setProperty('--accent2', t.accent2);
+  window.__goalTheme = t;
+};
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      window.__setTheme(themes[e.target.dataset.theme]);
+      [...progress.children].forEach((b,i)=>b.classList.toggle('on', sections[i]===e.target));
     }
-    wrapWords(title);
+  });
+},{ threshold:.35 });
+sections.forEach(s=>io.observe(s));
+
+/* orbit carousel (pure DOM/CSS 3D) */
+const STEP = Math.PI*2/WORLDS.length;
+let angle = 0, dragging = false, lastX = 0, velocity = 0;
+window.__orbitTarget = 0;
+const stage = document.getElementById('stage');
+stage.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; velocity=0; window.__dragMoved=0; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  const dx = e.clientX-lastX; lastX = e.clientX; window.__dragMoved=(window.__dragMoved||0)+Math.abs(dx);
+  dragOffset += dx*.006; velocity = dx*.006;
+});
+addEventListener('pointerup', ()=>{ dragging=false; });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pin = document.getElementById('heroPin');
+const orbitNow = document.getElementById('orbitNow');
+const orbitBar = document.getElementById('orbitBar');
+let dragOffset = 0;
+(function spin(){
+  requestAnimationFrame(spin);
+  /* pinned hero: page scroll is captured by the orbit until it completes a full turn */
+  const rect = pin.getBoundingClientRect();
+  const total = pin.offsetHeight - innerHeight;
+  const prog = Math.min(1, Math.max(0, -rect.top/total));
+  if(!dragging){ dragOffset += velocity; velocity *= .94; }
+  const scrollAngle = -prog * STEP * WORLDS.length;
+  window.__orbitTarget = scrollAngle + dragOffset;
+  angle += (window.__orbitTarget-angle)*.09;
+  const active = ((Math.round(-angle/STEP) % WORLDS.length) + WORLDS.length) % WORLDS.length;
+  if(orbitNow.textContent !== WORLDS[active].name.toUpperCase()){
+    orbitNow.textContent = WORLDS[active].name.toUpperCase();
+    if(prog>0 && prog<1) window.__setTheme(WORLDS[active].theme);
   }
-  requestAnimationFrame(function () { document.body.classList.add("loaded"); });
+  orbitBar.style.width = (prog*100)+'%';
+  const R = Math.min(innerWidth*.23, 360);
+  const t = performance.now()*.001;
+  panels.forEach((p,i)=>{
+    const a = angle + i*STEP;
+    const x = Math.sin(a)*R, z = Math.cos(a)*R - R;
+    const s = .7 + (Math.cos(a)+1)/2*.42;
+    p.style.transform = `translate3d(${x}px,${Math.sin(t*1.15+i*1.3)*10}px,${z}px) rotateY(${-a*.55}rad) scale(${s})`;
+    p.style.zIndex = String(100+Math.round(Math.cos(a)*50));
+    p.style.opacity = String(.4 + (Math.cos(a)+1)/2*.6);
+  });
+})();
+</script>
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var journey = document.getElementById("journey");
-  var panels = Array.prototype.slice.call(document.querySelectorAll("[data-panel]"));
-  var numerals = panels.map(function (p) { return p.querySelector("[data-numeral]"); });
-  var stage = document.getElementById("stage");
-  var stageBg = document.getElementById("stageBg");
-  var mobile = window.matchMedia("(max-width: 860px)");
-  var glowMint = document.getElementById("glowMint");
-  var glowViolet = document.getElementById("glowViolet");
-  var progressBar = document.getElementById("progressBar");
-  var scrollHint = document.getElementById("scrollHint");
-  var chapterNow = document.getElementById("chapterNow");
-  var dotsNav = document.getElementById("dots");
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+/* ===== THREE.JS LAYER (optional enhancement) ===== */
+try{
+  const THREE = await import('three');
+  const { HOME_THEME } = window.__NAIAM__;
+  const canvas = document.getElementById('gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<900 ? 1.5 : 2));
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(HOME_THEME.bg);
+  scene.fog = new THREE.FogExp2(HOME_THEME.fog, .026);
+  const camera = new THREE.PerspectiveCamera(58, 1, .1, 220);
+  camera.position.set(0, 2.4, 15);
+  const resize = ()=>{ renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); };
+  addEventListener('resize', resize); resize();
 
-  // Panel centers along the 0..1 scroll timeline.
-  var CENTERS = [0, 0.27, 0.51, 0.75, 1];
-  var LABELS = ["Intro", "Real Estate", "Automotive", "Yachts", "Start a project"];
+  /* dense particle field */
+  const COUNT = 3400, pos = new Float32Array(COUNT*3);
+  for(let i=0;i<COUNT;i++){
+    const r = 12+Math.random()*52, t = Math.random()*Math.PI*2;
+    pos.set([Math.cos(t)*r,(Math.random()-.5)*36,Math.sin(t)*r-12], i*3);
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const pMat = new THREE.PointsMaterial({ color:HOME_THEME.particle, size:.1, transparent:true, opacity:.9, depthWrite:false });
+  const points = new THREE.Points(pGeo,pMat); scene.add(points);
 
-  var dots = CENTERS.map(function (center, i) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "dot";
-    b.setAttribute("aria-label", "Go to " + LABELS[i]);
-    b.addEventListener("click", function () {
-      var total = journey.offsetHeight - stage.offsetHeight;
-      window.scrollTo({ top: journey.offsetTop + center * total, behavior: reduced.matches ? "auto" : "smooth" });
+  /* wireframe planet + atmosphere */
+  const planetMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, wireframe:true, transparent:true, opacity:.16 });
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(6.4,42,30), planetMat);
+  planet.position.set(6.5,-2.4,-14); scene.add(planet);
+  const atmoMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.05, side:THREE.BackSide });
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(7.6,42,30), atmoMat);
+  atmo.position.copy(planet.position); scene.add(atmo);
+
+  /* orbital rings + platform discs */
+  const ringMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.6 });
+  const rings = new THREE.Group();
+  [[8.2,.014,Math.PI/2.25,0],[10.2,.01,Math.PI/2.05,.5],[12.4,.008,Math.PI/1.9,-.4],[14.6,.006,Math.PI/2.1,.9]]
+    .forEach(([r,tube,rx,rz])=>{
+      const m = new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,240), ringMat);
+      m.rotation.set(rx,0,rz); rings.add(m);
     });
-    dotsNav.appendChild(b);
-    return b;
+  rings.position.set(3.6,-1.8,-7); scene.add(rings);
+  const discMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.18, side:THREE.DoubleSide });
+  [3.4,5,6.7,8.5].forEach((r,i)=>{
+    const d = new THREE.Mesh(new THREE.RingGeometry(r-.06,r,140), discMat);
+    d.rotation.x = -Math.PI/2; d.position.set(3.6,-4.8-i*.14,-7); scene.add(d);
   });
 
-  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
-
-  var target = 0, current = 0, rafId = null;
-
-  function readProgress() {
-    var total = journey.offsetHeight - stage.offsetHeight;
-    if (total <= 0) return 0;
-    return clamp(-journey.getBoundingClientRect().top / total, 0, 1);
+  /* tunnel of rings you fly through while scrolling */
+  const tunnel = new THREE.Group();
+  for(let i=0;i<14;i++){
+    const m = new THREE.Mesh(new THREE.TorusGeometry(9.5,.02,8,120),
+      new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.14 }));
+    m.position.z = -i*7; tunnel.add(m);
   }
+  tunnel.position.set(0,1,-16); scene.add(tunnel);
 
-  function render(p) {
-    progressBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  /* floating glass shards */
+  const shardMat = new THREE.MeshPhysicalMaterial({ color:0xbfd9ff, transparent:true, opacity:.16, roughness:.1, metalness:.1 });
+  const shards = [];
+  for(let i=0;i<34;i++){
+    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(.16+Math.random()*.55,0), shardMat);
+    s.position.set((Math.random()-.5)*34,(Math.random()-.5)*18,-4-Math.random()*20);
+    s.userData = { sp:.2+Math.random()*.8, ph:Math.random()*Math.PI*2 };
+    scene.add(s); shards.push(s);
+  }
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  const glow = new THREE.PointLight(HOME_THEME.ring, 70, 70);
+  glow.position.set(5,5,5); scene.add(glow);
 
-    // Cinematic background: slow push-in + parallax drift (gentler on mobile).
-    var m = mobile.matches;
-    var scale = m ? 1.04 + p * 0.10 : 1.06 + p * 0.22;
-    var drift = (0.5 - p) * (m ? 22 : 56);
-    stageBg.style.transform = "translate3d(0," + drift.toFixed(1) + "px,0) scale(" + scale.toFixed(4) + ")";
+  const cur = { bg:new THREE.Color(HOME_THEME.bg), fog:new THREE.Color(HOME_THEME.fog),
+                ring:new THREE.Color(HOME_THEME.ring), particle:new THREE.Color(HOME_THEME.particle) };
+  let mouseX=0, mouseY=0, visible=true;
+  addEventListener('pointermove', e=>{ mouseX=e.clientX/innerWidth-.5; mouseY=e.clientY/innerHeight-.5; });
+  document.addEventListener('visibilitychange', ()=>{ visible=!document.hidden; });
+  const clock = new THREE.Clock();
 
-    // Glow crossfades mint -> violet across the journey.
-    glowMint.style.opacity = String(1 - p * 0.85);
-    glowViolet.style.opacity = String(clamp(p * 1.15, 0, 1));
+  (function tick(){
+    requestAnimationFrame(tick);
+    if(!visible) return;
+    const t = clock.getElapsedTime(), sy = scrollY;
+    const page = Math.max(1, document.body.scrollHeight-innerHeight);
+    const prog = sy/page;
 
-    scrollHint.style.opacity = String(clamp(1 - p / 0.035, 0, 1));
-
-    var nearest = 0, nearestDist = Infinity;
-    panels.forEach(function (panel, i) {
-      var d = p - CENTERS[i];
-      var ad = Math.abs(d);
-      // Plateau near the center, then fade/slide out. On mobile the plateau
-      // is wider and the fade shorter, so two panels rarely overlap as text.
-      var raw = m
-        ? clamp(1 - Math.max(0, ad - 0.085) / 0.045, 0, 1)
-        : clamp(1 - Math.max(0, ad - 0.070) / 0.070, 0, 1);
-      // Power curve: mid-transition both panels drop low instead of
-      // sitting at ~50% each as unreadable overlapping text.
-      var opacity = Math.pow(raw, 1.6);
-      var y = d * (m ? -180 : -300);
-      var s = m ? 0.988 + opacity * 0.012 : 0.965 + opacity * 0.035;
-      panel.style.opacity = opacity.toFixed(3);
-      panel.style.transform = "translate3d(0," + y.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
-      panel.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
-      panel.style.pointerEvents = opacity > 0.6 ? "auto" : "none";
-      panel.setAttribute("aria-hidden", opacity <= 0.01 ? "true" : "false");
-      if (numerals[i]) {
-        numerals[i].style.transform = "translate3d(" + (d * (m ? 90 : 340)).toFixed(1) + "px,-54%,0)";
-      }
-      if (ad < nearestDist) { nearestDist = ad; nearest = i; }
+    points.rotation.y = t*.018 + sy*.00014;
+    rings.rotation.y = t*.055 + sy*.0007;
+    rings.rotation.z = Math.sin(t*.18)*.07;
+    rings.position.y = -1.8 + Math.sin(t*.6)*.28;
+    planet.rotation.y = t*.05 + prog*2.4;
+    planet.position.x = 6.5 - prog*13;            /* planet travels across as you scroll */
+    planet.position.y = -2.4 + prog*5.2;
+    atmo.position.copy(planet.position);
+    tunnel.position.z = -16 + (sy*.012 % 7);      /* fly-through loop */
+    tunnel.rotation.z = t*.03;
+    shards.forEach(s=>{
+      s.rotation.x += .003*s.userData.sp; s.rotation.y += .004*s.userData.sp;
+      s.position.y += Math.sin(t*s.userData.sp+s.userData.ph)*.004;
     });
+    camera.position.x += ((mouseX*2.6)-camera.position.x)*.04;
+    camera.position.y += ((2.4-mouseY*1.7)-camera.position.y)*.04;
+    camera.position.z = 15 - prog*3.2;            /* dolly in while navigating */
+    camera.lookAt(1.2,0,-7);
 
-    dots.forEach(function (dot, i) { dot.classList.toggle("active", i === nearest); });
-    chapterNow.textContent = "0" + (nearest + 1);
-  }
-
-  function loop() {
-    current += (target - current) * (mobile.matches ? 0.17 : 0.085); // lerp smoothing, snappier on touch
-    if (Math.abs(target - current) < 0.00012) current = target;
-    render(current);
-    rafId = current !== target ? requestAnimationFrame(loop) : null;
-  }
-  function kick() {
-    target = readProgress();
-    if (rafId === null) rafId = requestAnimationFrame(loop);
-  }
-
-  function enable() {
-    current = target = readProgress();
-    render(current);
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick);
-  }
-  function disable() {
-    window.removeEventListener("scroll", kick);
-    window.removeEventListener("resize", kick);
-    if (rafId !== null) cancelAnimationFrame(rafId);
-    rafId = null;
-    // CSS (reduced-motion block) shows every panel stacked; clear inline styles.
-    panels.forEach(function (panel) {
-      panel.removeAttribute("style");
-      panel.removeAttribute("aria-hidden");
-    });
-    numerals.forEach(function (n) { if (n) n.removeAttribute("style"); });
-    [stageBg, glowMint, glowViolet, progressBar, scrollHint].forEach(function (el) {
-      if (el) el.removeAttribute("style");
-    });
-  }
-
-  if (reduced.matches) { disable(); } else { enable(); }
-  if (typeof reduced.addEventListener === "function") {
-    reduced.addEventListener("change", function (e) { e.matches ? disable() : enable(); });
-  }
-})();
+    const goal = window.__goalTheme || HOME_THEME, k = .04;
+    cur.bg.lerp(new THREE.Color(goal.bg),k);
+    cur.fog.lerp(new THREE.Color(goal.fog),k);
+    cur.ring.lerp(new THREE.Color(goal.ring),k);
+    cur.particle.lerp(new THREE.Color(goal.particle),k);
+    scene.background.copy(cur.bg); scene.fog.color.copy(cur.fog);
+    ringMat.color.copy(cur.ring); discMat.color.copy(cur.ring);
+    planetMat.color.copy(cur.ring); atmoMat.color.copy(cur.ring);
+    tunnel.children.forEach(m=>m.material.color.copy(cur.ring));
+    pMat.color.copy(cur.particle); glow.color.copy(cur.ring);
+    renderer.render(scene,camera);
+  })();
+}catch(e){ /* WebGL/CDN unavailable: CSS aurora + content carry the page */ }
 </script>
 </body>
 </html>
