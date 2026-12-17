@@ -93,6 +93,13 @@
     font-size:10px;letter-spacing:.14em;opacity:.55;pointer-events:none;font-weight:600}
   footer a{color:inherit;text-decoration:underline}
 
+  #record-btn{position:fixed;left:clamp(18px,4vw,44px);bottom:calc(44px + env(safe-area-inset-bottom));z-index:21;
+    display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(94,234,212,.5);cursor:pointer;
+    background:rgba(5,10,14,.85);color:#fff;border-radius:999px;padding:9px 16px;
+    font:700 12px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(8px)}
+  #record-btn span{width:9px;height:9px;border-radius:50%;background:#ff4d4d}
+  #record-btn.recording span{animation:recpulse 1s infinite}
+  @keyframes recpulse{50%{opacity:.25}}
   #loader{position:fixed;inset:0;z-index:50;background:#f4f5f7;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:18px;transition:opacity .7s var(--ease)}
   #loader.done{opacity:0;pointer-events:none}
@@ -194,6 +201,7 @@
 
 <div id="hint"><span>Scroll</span><span class="line"></span></div>
 <div id="progress"><i id="progress-fill"></i></div>
+<button id="record-btn" type="button" aria-label="Record the scroll experience as video"><span></span>Record</button>
 <footer>Car model: "Mid-Engine Sports Coupe" by <a href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener">vinish.dev</a>, CC BY 4.0, recoloured</footer>
 
 <div id="scroll-space"></div>
@@ -569,6 +577,80 @@ renderer.setAnimationLoop(() => {
   applyProgress(current, t);
   renderer.render(scene, camera);
 });
+
+
+/* ---------- record mode: deterministic capture + in-page video ---------- */
+const HEADLINES = [
+  [0.00, 'GLOSS / SATIN'], [0.16, 'SATIN FINISH.'], [0.34, 'EVERY PANEL.'],
+  [0.48, "CAN'T TELL IT'S THERE."], [0.60, 'STEALTH MODE ON.'],
+  [0.76, "JUST DRIVE."], [0.92, 'YOUR CAR IS NEXT.'],
+];
+let recording = false;
+function setProgress(p){
+  current = target = clamp01(p);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  scrollTo(0, current * max);
+  applyProgress(current, performance.now() / 1000);
+  renderer.render(scene, camera);
+}
+async function recordReel(seconds = 16){
+  if (recording) return;
+  recording = true;
+  const btn = document.getElementById('record-btn');
+  btn.classList.add('recording'); btn.lastChild.textContent = 'Recording';
+  const W = 720, H = 1280;
+  const comp = document.createElement('canvas'); comp.width = W; comp.height = H;
+  const ctx = comp.getContext('2d');
+  const logo = new Image(); logo.src = 'assets/naiam-logo.png';
+  await logo.decode().catch(() => {});
+  const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']
+    .find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  const rec = new MediaRecorder(comp.captureStream(30), mime ? { mimeType: mime, videoBitsPerSecond: 8_000_000 } : undefined);
+  const chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  setProgress(0);
+  await new Promise(r => setTimeout(r, 350));
+  rec.start(200);
+  const t0 = performance.now();
+  await new Promise(resolve => {
+    const tick = () => {
+      const t = Math.min(1, (performance.now() - t0) / (seconds * 1000));
+      /* ease in/out at the ends, steady scroll through the story */
+      const p = t < 0.08 ? (t / 0.08) ** 2 * 0.04 : t > 0.94 ? 0.97 + (t - 0.94) / 0.06 * 0.03
+        : 0.04 + (t - 0.08) / 0.86 * 0.93;
+      setProgress(p);
+      /* composite: scene cover-cropped to 9:16 + logo + headline */
+      const sc = Math.max(W / canvas.width, H / canvas.height);
+      ctx.fillStyle = '#050a0e'; ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(canvas, (W - canvas.width * sc) / 2, (H - canvas.height * sc) / 2,
+        canvas.width * sc, canvas.height * sc);
+      const grad = ctx.createLinearGradient(0, H - 340, 0, H);
+      grad.addColorStop(0, 'rgba(3,6,10,0)'); grad.addColorStop(1, 'rgba(3,6,10,.88)');
+      ctx.fillStyle = grad; ctx.fillRect(0, H - 340, W, 340);
+      if (logo.width) ctx.drawImage(logo, 36, 34, 190, 190 * logo.height / logo.width);
+      const head = [...HEADLINES].reverse().find(([at]) => p >= at)[1];
+      ctx.fillStyle = '#fff'; ctx.font = '800 54px system-ui, sans-serif';
+      ctx.fillText(head, 40, H - 120, W - 80);
+      ctx.fillStyle = '#5eead4'; ctx.font = '700 26px system-ui, sans-serif';
+      ctx.fillText('scrollcar.naiamstudio.com', 40, H - 64);
+      if (t < 1) requestAnimationFrame(tick); else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
+  rec.stop(); await done;
+  const type = rec.mimeType || 'video/webm';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(chunks, { type }));
+  a.download = 'scrollcar-reel.' + (type.includes('mp4') ? 'mp4' : 'webm');
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  btn.classList.remove('recording'); btn.lastChild.textContent = 'Record';
+  recording = false;
+}
+document.getElementById('record-btn').addEventListener('click', () => recordReel());
+window.__scrollcar = { setProgress, recordReel, get progress(){ return current; } };
+if (new URLSearchParams(location.search).has('record'))
+  addEventListener('load', () => setTimeout(() => recordReel(), 1200));
 
 /* ---------- booking dialog ---------- */
 const dialog = document.getElementById('booking');
