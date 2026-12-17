@@ -464,7 +464,7 @@ const tmpColor = new THREE.Color();
 
 function applyProgress(p, time){
   const aspect = innerWidth / innerHeight;
-  const distMul = aspect < 0.8 ? 1.55 : aspect < 1.2 ? 1.25 : 1.0;
+  const distMul = aspect < 0.8 ? 2.05 : aspect < 1.2 ? 1.4 : 1.0;
   cameraAt(p, distMul);
   /* gentle idle float so the car feels alive between scrolls */
   carGroup.position.y = Math.sin(time * 0.9) * 0.012;
