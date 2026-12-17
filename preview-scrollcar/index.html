@@ -590,7 +590,7 @@ function setProgress(p){
   current = target = clamp01(p);
   const max = document.documentElement.scrollHeight - innerHeight;
   scrollTo(0, current * max);
-  applyProgress(current, performance.now() / 1000);
+  applyProgress(current, current * 16); /* deterministic time: no idle-float tremble in captures */
   renderer.render(scene, camera);
 }
 async function recordReel(seconds = 16){
