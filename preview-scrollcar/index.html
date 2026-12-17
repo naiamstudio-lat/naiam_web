@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Naiam Studio — Scroll Car Demo</title>
+<title>ScrollCar — Naiam Studio Demo</title>
 <meta name="description" content="Naiam Studio demo: a scroll-driven 3D PPF and tint experience. Gloss or satin, every panel covered.">
 <style>
   :root{
@@ -91,7 +91,10 @@
   #loader{position:fixed;inset:0;z-index:50;background:#f4f5f7;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:18px;transition:opacity .7s var(--ease)}
   #loader.done{opacity:0;pointer-events:none}
-  #loader .brand img{height:56px}
+  #loader .brand img{height:44px}
+  .loader-title{font-size:clamp(44px,9vw,84px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#0b0e13}
+  .loader-title span{color:var(--blue)}
+  .loader-sub{letter-spacing:.34em;text-transform:uppercase;font-size:11px;font-weight:700;opacity:.55}
   #loader .bar{width:min(280px,70vw);height:2px;background:#dde2ea;overflow:hidden;border-radius:2px}
   #loader .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
   #loader p{font-size:10px;letter-spacing:.36em;font-weight:700;opacity:.55;text-transform:uppercase}
@@ -119,9 +122,10 @@
 <body>
 
 <div id="loader" aria-live="polite">
+  <h1 class="loader-title">Scroll<span>Car</span></h1>
+  <p class="loader-sub">Loading the experience</p>
   <div class="brand"><img src="assets/naiam-logo.png" alt="Naiam Studio"></div>
   <div class="bar"><i id="load-fill"></i></div>
-  <p>Loading the studio</p>
 </div>
 
 <header id="chrome">
