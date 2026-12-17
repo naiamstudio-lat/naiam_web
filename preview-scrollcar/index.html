@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>STEALTH — PPF & Tint Studio</title>
-<meta name="description" content="Scroll-driven 3D concept for a PPF and window tint studio. Gloss or satin, every panel covered.">
+<title>Naiam Studio — Scroll Car Demo</title>
+<meta name="description" content="Naiam Studio demo: a scroll-driven 3D PPF and tint experience. Gloss or satin, every panel covered.">
 <style>
   :root{
-    --blue:#2563eb; --cyan:#38bdf8; --ink:#0b0e13;
+    --blue:#0d9488; --cyan:#2ee6c8; --mint:#2ee6c8; --ink:#0b0e13;
     --ease:cubic-bezier(.22,1,.36,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -27,24 +27,24 @@
   #split-line{position:absolute;top:0;bottom:0;width:2px;left:50%;
     background:linear-gradient(180deg,transparent,rgba(11,14,19,.55) 18%,rgba(11,14,19,.55) 82%,transparent);
     pointer-events:none;opacity:0}
-  #split-line::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;
-    transform:translate(-50%,-50%);border-radius:50%;background:#fff;
-    box-shadow:0 4px 18px rgba(11,14,19,.25);
-    background-image:linear-gradient(90deg,transparent 46%,#0b0e13 46%,#0b0e13 54%,transparent 54%)}
+  #split-line::after{content:"9A";position:absolute;top:50%;left:50%;width:38px;height:38px;border-radius:50%;background:rgba(5,10,14,.92);border:2px solid var(--mint);color:var(--mint);display:grid;place-items:center;font-size:16px;font-weight:800;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgba(2,10,12,.35)}
 
   header{position:fixed;top:0;left:0;right:0;z-index:20;
     display:flex;align-items:center;justify-content:space-between;
     padding:calc(14px + env(safe-area-inset-top)) clamp(18px,4vw,44px) 14px;
     pointer-events:none}
-  .brand{font-weight:800;letter-spacing:.34em;font-size:15px}
-  .brand small{display:block;letter-spacing:.42em;font-size:8.5px;font-weight:600;opacity:.55;margin-top:3px}
+  .brand{display:inline-flex;align-items:center;background:rgba(5,10,14,.92);
+    border:1px solid rgba(94,234,212,.35);border-radius:14px;padding:7px 14px 7px 10px;
+    box-shadow:0 12px 34px rgba(2,10,12,.28);backdrop-filter:blur(10px)}
+  .brand img{height:34px;width:auto;display:block}
+  @media(max-width:640px){.brand img{height:28px}}
   nav{display:flex;gap:clamp(14px,3vw,34px);font-size:11px;font-weight:700;letter-spacing:.22em}
   nav a{color:inherit;text-decoration:none;opacity:.75;pointer-events:auto}
   nav a:hover{opacity:1}
   .book-btn{pointer-events:auto;border:0;cursor:pointer;background:var(--blue);color:#fff;
     font:700 11px/1 inherit;letter-spacing:.22em;padding:13px 20px;border-radius:999px;
-    box-shadow:0 10px 30px rgba(37,99,235,.35);transition:transform .25s var(--ease),background .25s}
-  .book-btn:hover{transform:translateY(-1px);background:#1d4ed8}
+    box-shadow:0 10px 30px rgba(13,148,136,.35);transition:transform .25s var(--ease),background .25s}
+  .book-btn:hover{transform:translateY(-1px);background:#0f766e}
   @media(max-width:640px){nav{display:none}}
 
   .panel{position:absolute;inset:0;z-index:10;pointer-events:none;
@@ -70,7 +70,7 @@
   #p-drive{justify-content:flex-start;padding-top:calc(110px + env(safe-area-inset-top));color:#fff}
   #p-next{justify-content:center;align-items:flex-start;padding-left:clamp(20px,7vw,110px);color:#fff;background:linear-gradient(90deg,rgba(3,6,14,.72),rgba(3,6,14,.25) 55%,transparent 80%)}
   #p-next h2{text-align:left}
-  #p-next .sub{text-align:left;color:#dbeafe}
+  #p-next .sub{text-align:left;color:#ccfbf1}
   #p-next .book-btn{pointer-events:auto;margin-top:28px;padding:17px 30px;font-size:12px}
   .specs{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;pointer-events:none}
   .spec{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 15px;
@@ -91,7 +91,7 @@
   #loader{position:fixed;inset:0;z-index:50;background:#f4f5f7;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:18px;transition:opacity .7s var(--ease)}
   #loader.done{opacity:0;pointer-events:none}
-  #loader .brand{font-size:20px}
+  #loader .brand img{height:56px}
   #loader .bar{width:min(280px,70vw);height:2px;background:#dde2ea;overflow:hidden;border-radius:2px}
   #loader .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
   #loader p{font-size:10px;letter-spacing:.36em;font-weight:700;opacity:.55;text-transform:uppercase}
@@ -119,13 +119,13 @@
 <body>
 
 <div id="loader" aria-live="polite">
-  <div class="brand">STEALTH<small>PPF · TINT · DETAIL</small></div>
+  <div class="brand"><img src="assets/naiam-logo.png" alt="Naiam Studio"></div>
   <div class="bar"><i id="load-fill"></i></div>
   <p>Loading the studio</p>
 </div>
 
 <header id="chrome">
-  <div class="brand">STEALTH<small>PPF · TINT · DETAIL</small></div>
+  <div class="brand"><img src="assets/naiam-logo.png" alt="Naiam Studio"></div>
   <nav>
     <a href="#film">FILM</a><a href="#finish">FINISH</a><a href="#drive">DRIVE</a>
   </nav>
@@ -167,11 +167,11 @@
   <section class="panel" id="p-drive">
     <h2 class="huge">Just drive.</h2>
     <h2 class="huge cyan" style="font-size:clamp(30px,6vw,76px)">We&rsquo;ve got you covered.</h2>
-    <p class="sub" style="color:#dbeafe">10-year warranty against yellowing, cracking and peeling.</p>
+    <p class="sub" style="color:#ccfbf1">10-year warranty against yellowing, cracking and peeling.</p>
   </section>
 
   <section class="panel" id="p-next">
-    <p class="kicker" style="color:#93c5fd;opacity:1">PPF · Tint · Ceramic</p>
+    <p class="kicker" style="color:#5eead4;opacity:1">PPF · Tint · Ceramic</p>
     <h2 class="huge" style="margin-top:12px">Your car<br><span class="cyan">is next.</span></h2>
     <p class="sub">Tell us what you drive and we&rsquo;ll quote your exact panels, not a guess.</p>
     <div class="specs">
@@ -185,7 +185,7 @@
 
 <div id="hint"><span>Scroll</span><span class="line"></span></div>
 <div id="progress"><i id="progress-fill"></i></div>
-<footer>CONCEPT BY NAIAM STUDIO · naiamstudio.com</footer>
+<footer>DEMO BY NAIAM STUDIO · naiamstudio.com · Car model: "Mid-Engine Sports Coupe" by <a href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener">vinish.dev</a>, CC BY 4.0, recoloured</footer>
 
 <div id="scroll-space"></div>
 <span id="film"></span><span id="finish"></span><span id="drive"></span>
@@ -270,7 +270,7 @@ key.shadow.camera.left = key.shadow.camera.bottom = -6;
 key.shadow.camera.right = key.shadow.camera.top = 6;
 key.shadow.bias = -0.0004;
 scene.add(key);
-const rim = new THREE.DirectionalLight(0x9fd8ff, 0.0);
+const rim = new THREE.DirectionalLight(0x5eead4, 0.0);
 rim.position.set(-6, 3, -7);
 scene.add(rim);
 const fill = new THREE.HemisphereLight(0xffffff, 0x8a93a3, 0.55);
@@ -296,7 +296,7 @@ const roadMat = new THREE.MeshStandardMaterial({ color:0x0a0f18, roughness:.25, 
 const road = new THREE.Mesh(new THREE.PlaneGeometry(7, 60), roadMat);
 road.rotation.set(-Math.PI/2, 0, Math.PI/2); road.position.y = 0.005; road.receiveShadow = true;
 scene.add(road);
-const laneMat = new THREE.MeshBasicMaterial({ color:0x38bdf8, transparent:true, opacity:0 });
+const laneMat = new THREE.MeshBasicMaterial({ color:0x2ee6c8, transparent:true, opacity:0 });
 for (const z of [-2.6, 2.6]){
   const lane = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 60), laneMat);
   lane.rotation.set(-Math.PI/2, 0, Math.PI/2); lane.position.set(0, 0.012, z);
@@ -305,7 +305,7 @@ for (const z of [-2.6, 2.6]){
 
 /* tunnel light rings */
 const tunnel = new THREE.Group();
-const ringMat = new THREE.MeshBasicMaterial({ color:0xbfe6ff, transparent:true, opacity:0, fog:false });
+const ringMat = new THREE.MeshBasicMaterial({ color:0x99f6e4, transparent:true, opacity:0, fog:false });
 const ringGeo = new THREE.TorusGeometry(4.6, 0.035, 8, 72, Math.PI);
 for (let i = 0; i < 16; i++){
   const ring = new THREE.Mesh(ringGeo, ringMat);
@@ -323,7 +323,7 @@ for (let i = 0; i < pCount; i++){
   pPos[i*3+2] = (Math.random()-0.5) * 22;
 }
 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-const pMat = new THREE.PointsMaterial({ color:0x9fd8ff, size:0.035, transparent:true, opacity:0, depthWrite:false });
+const pMat = new THREE.PointsMaterial({ color:0x5eead4, size:0.035, transparent:true, opacity:0, depthWrite:false });
 scene.add(new THREE.Points(pGeo, pMat));
 
 /* ---------- car: two finish layers split by a clipping plane ---------- */
@@ -336,17 +336,27 @@ let headlightGlow, taillightGlow, headBeams = [];
 
 function finishMaterial(src, { roughness, clearcoat }){
   const m = src.clone();
-  m.roughness = roughness;
-  m.metalness = 0.35;
-  if ('clearcoat' in m) m.clearcoat = clearcoat;
-  if (m.color) m.color.multiplyScalar(0.15);      // deepen the gray paint to near-black
-  m.envMapIntensity = roughness < 0.2 ? 0.95 : 0.55;
+  const isPaint = /paint/i.test(src.name || '') || !src.name;
+  if (isPaint){
+    /* clean studio paint: solid near-black, no blotchy texture/normal maps,
+       so gloss reads as glass and satin as frozen film, never wrinkled */
+    m.map = null; m.normalMap = null; m.roughnessMap = null; m.metalnessMap = null;
+    if (m.color) m.color.set(0x0b0d10);
+    m.roughness = roughness;
+    m.metalness = 0.25;
+    if ('clearcoat' in m){ m.clearcoat = clearcoat; m.clearcoatRoughness = roughness * 0.6; }
+    m.envMapIntensity = roughness < 0.2 ? 1.25 : 0.8;
+  } else {
+    /* glass, tyres, carbon, interior keep their own materials on both layers */
+    m.envMapIntensity = 1.0;
+  }
   return m;
 }
 
 const loader = new GLTFLoader();
 const loadFill = document.getElementById('load-fill');
-loader.load('assets/car.glb',
+const modelFile = new URLSearchParams(location.search).get('model');
+loader.load(modelFile && /^[a-z0-9-]+\.glb$/.test(modelFile) ? 'assets/' + modelFile : 'assets/car.glb',
   gltf => {
     const model = gltf.scene;
     const box = new THREE.Box3().setFromObject(model);
@@ -368,7 +378,7 @@ loader.load('assets/car.glb',
     }});
     satin.traverse(o => { if (o.isMesh){
       o.castShadow = true;
-      o.material = finishMaterial(o.material, { roughness:.68, clearcoat:.15 });
+      o.material = finishMaterial(o.material, { roughness:.46, clearcoat:.15 });
       o.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,0,-1), 0)];
       satinMats.push(o.material);
     }});
