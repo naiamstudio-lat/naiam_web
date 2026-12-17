@@ -351,6 +351,24 @@ const splitPlane = new THREE.Plane(new THREE.Vector3(0,0,1), 0); // in car-local
 let glossMats = [], satinMats = [], carReady = false;
 let headlightGlow, taillightGlow, headBeams = [];
 
+
+/* Naiam license plate texture (dark plate, official logo) */
+const plateCanvas = document.createElement('canvas');
+plateCanvas.width = 512; plateCanvas.height = 128;
+const plateCtx = plateCanvas.getContext('2d');
+plateCtx.fillStyle = '#050a0e'; plateCtx.fillRect(0, 0, 512, 128);
+plateCtx.strokeStyle = 'rgba(94,234,212,.65)'; plateCtx.lineWidth = 4;
+plateCtx.strokeRect(6, 6, 500, 116);
+const plateTex = new THREE.CanvasTexture(plateCanvas);
+plateTex.colorSpace = THREE.SRGBColorSpace; plateTex.anisotropy = 8;
+const plateLogo = new Image();
+plateLogo.onload = () => {
+  const h = 92, w = h * plateLogo.width / plateLogo.height;
+  plateCtx.drawImage(plateLogo, (512 - w) / 2, (128 - h) / 2, w, h);
+  plateTex.needsUpdate = true;
+};
+plateLogo.src = 'assets/naiam-logo.png';
+
 function finishMaterial(src, { roughness, clearcoat }){
   const m = src.clone();
   const isPaint = /paint/i.test(src.name || '') || !src.name;
@@ -363,6 +381,10 @@ function finishMaterial(src, { roughness, clearcoat }){
     m.metalness = 0.25;
     if ('clearcoat' in m){ m.clearcoat = clearcoat; m.clearcoatRoughness = roughness * 0.6; }
     m.envMapIntensity = roughness < 0.2 ? 1.25 : 0.8;
+  } else if (/^plate$/i.test(src.name || '')) {
+    m.map = plateTex; m.normalMap = null; m.roughnessMap = null; m.metalnessMap = null;
+    if (m.color) m.color.set(0xffffff);
+    m.roughness = 0.35; m.metalness = 0.1; m.envMapIntensity = 1.0;
   } else {
     /* glass, tyres, carbon, interior keep their own materials on both layers */
     m.envMapIntensity = 1.0;
