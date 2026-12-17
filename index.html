@@ -417,11 +417,13 @@ let dragOffset = 0;
   /* pinned hero: page scroll is captured by the orbit until it completes a full turn */
   const rect = pin.getBoundingClientRect();
   const total = pin.offsetHeight - innerHeight;
-  const prog = Math.min(1, Math.max(0, -rect.top/total));
+  /* deterministic capture: window.__captureProg pins progress + time */
+  const cap = window.__captureProg;
+  const prog = cap != null ? cap : Math.min(1, Math.max(0, -rect.top/total));
   if(!dragging){ dragOffset += velocity; velocity *= .94; }
   const scrollAngle = -prog * STEP * WORLDS.length;
   window.__orbitTarget = scrollAngle + dragOffset;
-  angle += (window.__orbitTarget-angle)*.09;
+  angle = cap != null ? window.__orbitTarget : angle + (window.__orbitTarget-angle)*.09;
   const active = ((Math.round(-angle/STEP) % WORLDS.length) + WORLDS.length) % WORLDS.length;
   if(orbitNow.textContent !== WORLDS[active].name.toUpperCase()){
     orbitNow.textContent = WORLDS[active].name.toUpperCase();
@@ -429,7 +431,7 @@ let dragOffset = 0;
   }
   orbitBar.style.width = (prog*100)+'%';
   const R = Math.min(innerWidth*.23, 360);
-  const t = performance.now()*.001;
+  const t = cap != null ? cap*20 : performance.now()*.001;
   panels.forEach((p,i)=>{
     const a = angle + i*STEP;
     const x = Math.sin(a)*R, z = Math.cos(a)*R - R;
