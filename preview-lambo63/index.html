@@ -31,7 +31,7 @@ h1{font-size:clamp(44px,8vw,118px);line-height:.98;letter-spacing:-.015em;font-w
 .sec{padding:12vh clamp(20px,5vw,72px);max-width:1280px;margin:auto}
 .sec h2{font-size:clamp(34px,5vw,66px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;margin:14px 0 12px}
 .sec>p{color:var(--mut);line-height:1.7;max-width:640px;font-size:16px}
-.stage{position:relative;height:82svh;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.16);margin-top:38px;background:radial-gradient(120% 100% at 50% 0%,#12314d,#050b14 70%)}
+.stage{position:relative;height:82svh;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.16);margin-top:38px;background:linear-gradient(180deg,#a8cbe8 0%,#6f9fc6 42%,#123a5c 72%,#0a2c48 100%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #gl:active{cursor:grabbing}
 .hud{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 18px;backdrop-filter:blur(10px)}
@@ -196,9 +196,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+renderer.toneMappingExposure=1.32;
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0x08182b,70,190);
+scene.fog=new THREE.Fog(0x9fc4e4,90,240);
+scene.background=new THREE.Color(0x8fb8dd);
 const camera=new THREE.PerspectiveCamera(42,1,.1,400);
 camera.position.set(24,10,26);
 const controls=new OrbitControls(camera,canvas);
@@ -223,7 +224,7 @@ const white=new THREE.MeshStandardMaterial({color:0xe9ebee,roughness:.55});
 const grey=new THREE.MeshStandardMaterial({color:0x9aa0a8,roughness:.6});
 const teak=new THREE.MeshStandardMaterial({color:0xb98a5a,roughness:.8});
 
-const yacht=new THREE.Group();scene.add(yacht);
+const yacht=new THREE.Group();yacht.scale.set(1.22,.92,.94);scene.add(yacht);
 
 /* hull from lofted cross-sections: sleek, sharp bow */
 function hullGeometry(){
@@ -233,9 +234,9 @@ function hullGeometry(){
   for(let i=0;i<=N;i++){
     const t=i/N; /* 0 stern -> 1 bow */
     const x=-L/2+t*L;
-    const taper=Math.pow(1-Math.pow(Math.max(0,t-.52)/.48,2.1),.62);
+    const taper=Math.pow(1-Math.pow(Math.max(0,t-.46)/.54,2.4),.55);
     const half=Math.max(.06,(B/2)*Math.min(1,taper*1.12));
-    const sheer=1.55+Math.pow(t,3)*.95;          /* deck height rises to bow */
+    const sheer=1.28+Math.pow(t,3)*.72;          /* deck height rises to bow */
     const keel=-1.05+Math.pow(Math.max(0,t-.6)/.4,2)*1.5;
     sections.push({x,half,sheer,keel});
   }
@@ -284,13 +285,13 @@ function deckShape(scale=1){
   m.scale.set(scale,1,scale);m.castShadow=true;m.receiveShadow=true;
   return m;
 }
-const deck=deckShape(.985);deck.position.y=1.72;yacht.add(deck);
+const deck=deckShape(.985);deck.position.y=1.42;yacht.add(deck);
 /* foredeck sunpad */
 const forePad=new THREE.Mesh(new THREE.BoxGeometry(4.6,.22,2.7),white);
-forePad.position.set(6.4,2.18,0);forePad.rotation.z=.045;forePad.castShadow=true;yacht.add(forePad);
+forePad.position.set(6.4,1.86,0);forePad.rotation.z=.045;forePad.castShadow=true;yacht.add(forePad);
 [-0.9,0,0.9].forEach(z=>{
   const stripe=new THREE.Mesh(new THREE.BoxGeometry(3.9,.05,.12),red);
-  stripe.position.set(6.4,2.32,z);stripe.rotation.z=.045;yacht.add(stripe);
+  stripe.position.set(6.4,2.0,z);stripe.rotation.z=.045;yacht.add(stripe);
 });
 /* aft sundeck tiers */
 [[3.6,2.0,-7.6],[3.0,2.28,-7.9],[2.4,2.52,-8.15]].forEach(([w,y,x],i)=>{
@@ -313,16 +314,21 @@ forePad.position.set(6.4,2.18,0);forePad.rotation.z=.045;forePad.castShadow=true
 /* hardtop canopy: swept black shell */
 const canopyGeo=new THREE.SphereGeometry(6.4,40,20,0,Math.PI*2,0,Math.PI*.42);
 const canopy=new THREE.Mesh(canopyGeo,glass);
-canopy.scale.set(1.05,.42,.46);
-canopy.position.set(.4,2.55,0);
+canopy.scale.set(1.28,.30,.42);
+canopy.position.set(.2,2.35,0);
 canopy.rotation.z=-.06;
 canopy.castShadow=true;yacht.add(canopy);
 const roof=new THREE.Mesh(new THREE.SphereGeometry(6.45,40,12,0,Math.PI*2,0,Math.PI*.2),black);
-roof.scale.set(1.05,.42,.46);roof.position.set(.4,2.62,0);roof.rotation.z=-.06;yacht.add(roof);
+roof.scale.set(1.28,.30,.42);roof.position.set(.2,2.42,0);roof.rotation.z=-.06;yacht.add(roof);
 /* windshield frame pillars */
-[-1.9,1.9].forEach(z=>{
-  const pillar=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,.18),black);
-  pillar.position.set(3.6,3.15,z);pillar.rotation.z=-.5;yacht.add(pillar);
+/* side windows + air intakes */
+[-1,1].forEach(side=>{
+  const win=new THREE.Mesh(new THREE.BoxGeometry(5.6,.62,.08),glass);
+  win.position.set(2.6,1.28,side*2.42);win.rotation.y=side*.06;yacht.add(win);
+  const intake=new THREE.Mesh(new THREE.BoxGeometry(2.6,.5,.1),black);
+  intake.position.set(-4.6,1.35,side*2.5);intake.rotation.z=.12;yacht.add(intake);
+  const slash=new THREE.Mesh(new THREE.BoxGeometry(3.4,.14,.06),white);
+  slash.position.set(-.6,.72,side*2.56);slash.rotation.z=.1;yacht.add(slash);
 });
 /* swim platform teak */
 const platform=new THREE.Mesh(new THREE.BoxGeometry(1.7,.18,4.4),teak);
@@ -354,12 +360,12 @@ flagStripe2.position.x=-2.32;yacht.add(flagStripe2);
 /* water */
 const waterGeo=new THREE.PlaneGeometry(260,260,110,110);
 const water=new THREE.Mesh(waterGeo,new THREE.MeshPhysicalMaterial({
-  color:0x0a3a5c,roughness:.16,metalness:.1,transparent:true,opacity:.94,envMapIntensity:1.2}));
+  color:0x14608f,roughness:.12,metalness:.1,transparent:true,opacity:.94,envMapIntensity:1.2}));
 water.rotation.x=-Math.PI/2;water.position.y=-.55;water.receiveShadow=true;scene.add(water);
 const waterBase=waterGeo.attributes.position.array.slice();
 /* foam wake ring */
 const foam=new THREE.Mesh(new THREE.RingGeometry(7,13.5,48),
-  new THREE.MeshBasicMaterial({color:0xdff2ff,transparent:true,opacity:.16,side:THREE.DoubleSide}));
+  new THREE.MeshBasicMaterial({color:0xdff2ff,transparent:true,opacity:.07,side:THREE.DoubleSide}));
 foam.rotation.x=-Math.PI/2;foam.scale.set(1.55,1,1);foam.position.y=-.42;scene.add(foam);
 
 const VIEWS={
@@ -394,7 +400,7 @@ function tick(){
     pa.setZ(i,Math.sin(x*.32+t*1.5)*.16+Math.cos(y*.27+t*1.15)*.14);
   }
   pa.needsUpdate=true;
-  foam.material.opacity=.12+Math.sin(t*1.8)*.045;
+  foam.material.opacity=.055+Math.sin(t*1.8)*.02;
   foam.scale.set(1.55+Math.sin(t*.9)*.03,1+Math.sin(t*.9)*.02,1);
   if(camGoal){
     camera.position.lerp(camGoal,.055);
