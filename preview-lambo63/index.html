@@ -732,7 +732,7 @@ tick();
 (function(){
   const TOTAL=64, cv=document.getElementById('rotCanvas'), ctx=cv.getContext('2d');
   const frames=new Array(TOTAL), loaded=new Array(TOTAL).fill(false);
-  let angle=0, vel=0, dragging=false, interacted=false, lastX=0, lastT=0, shown=-1, idleSince=0;
+  let angle=0, vel=0, snap=false, dragging=false, interacted=false, lastX=0, lastT=0, shown=-1, idleSince=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function src(i){return 'rot/f'+String(i).padStart(3,'0')+'.webp';}
   /* load order: keyframes first, then stride fill */
@@ -779,40 +779,50 @@ tick();
   }
   /* hotspot anchors % of frame at keyframes 0 side / 24 bow / 48 opposite / 72 aerial */
   const ANCH={
-    helm:   [[66,34],[48,32],[40,62],[58,50]],
-    cabin:  [[74,47],[60,45],[58,60],[69,42]],
-    guest:  [[38,47],[34,43],[27,71],[42,59]],
-    sundeck:[[29,35],[25,39],[13,77],[29,65]]
+    helm:   [[47,38],[56,30],[34,38],[68,38]],
+    cabin:  [[66,45],[62,42],[58,52],[78,48]],
+    guest:  [[32,48],[40,40],[25,58],[48,62]],
+    sundeck:[[22,42],[35,36],[18,52],[32,58]]
   };
   window.__rotPlace=function(els){
     const r=cv.getBoundingClientRect(), portrait=r.width/r.height<.75;
-    const fh=portrait?r.width*9/16:r.height, fy=portrait?r.height*.34-fh/2:0;
+    /* drawn frame rect, accounting for cover crop so anchors stay on the yacht */
+    let fx,fy,fw,fh;
+    if(portrait){fw=r.width;fh=r.width*9/16;fx=0;fy=r.height*.34-fh/2;}
+    else{const s=Math.max(r.width/(16/9),r.height);fh=s;fw=s*16/9;fx=(r.width-fw)/2;fy=(r.height-fh)/2;}
     const t=((angle%TOTAL)+TOTAL)%TOTAL/16, seg=Math.floor(t)%4, f=t-Math.floor(t);
     els.forEach(el=>{
       const a=ANCH[el.dataset.anchor]; if(!a)return;
       const p=a[seg], q=a[(seg+1)%4];
       const x=p[0]+(q[0]-p[0])*f, y=p[1]+(q[1]-p[1])*f;
-      el.style.left=(x/100*r.width)+'px';
+      el.style.left=(fx+x/100*fw)+'px';
       el.style.top=(fy+y/100*fh)+'px';
       el.style.transform='translate(-50%,-50%)';
       el.style.visibility='visible'; el.style.pointerEvents='auto';
     });
   };
   window.__rotTo=function(target){interacted=true;
-    let d=((target-angle)%TOTAL+TOTAL)%TOTAL; if(d>TOTAL/2)d-=TOTAL; vel=d/28;};
-  cv.addEventListener('pointerdown',e=>{dragging=true;interacted=true;idleSince=0;lastX=e.clientX;lastT=performance.now();vel=0;cv.setPointerCapture(e.pointerId);});
+    let d=((target-angle)%TOTAL+TOTAL)%TOTAL; if(d>TOTAL/2)d-=TOTAL; snap=false;vel=Math.sign(d)*Math.max(.9,Math.abs(d)/14);};
+  cv.addEventListener('pointerdown',e=>{dragging=true;snap=false;interacted=true;idleSince=0;lastX=e.clientX;lastT=performance.now();vel=0;cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointermove',e=>{if(!dragging)return;
     const now=performance.now(), dx=e.clientX-lastX;
     angle-=dx*(TOTAL/Math.max(320,cv.clientWidth));
     vel=-dx*(TOTAL/Math.max(320,cv.clientWidth))/Math.max(8,now-lastT)*16;
     lastX=e.clientX;lastT=now;});
-  const end=()=>{dragging=false;idleSince=performance.now();};
+  const end=()=>{dragging=false;snap=true;vel=Math.max(-2.4,Math.min(2.4,vel));idleSince=performance.now();};
   cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
   (function loop(){
     requestAnimationFrame(loop);
     if(document.body.classList.contains('inside'))return;
     if(!dragging){
-      if(Math.abs(vel)>.02){angle+=vel;vel*=.92;if(Math.abs(vel)<=.02){vel=0;angle=Math.round(angle);}}
+      if(Math.abs(vel)>.45){angle+=vel;vel*=.78;}
+      else if(vel!==0&&snap){ /* snap fast to a sharp hold frame (transition frames are 11-15 of each 16) */
+        const seg=Math.floor(angle/16)*16, off=angle-seg;
+        const target=seg+(off>10?16:Math.round(off));
+        angle+=(target-angle)*.4;
+        if(Math.abs(target-angle)<.05){angle=target;vel=0;snap=false;}
+      }
+      else if(vel!==0){angle+=vel;vel*=.9;if(Math.abs(vel)<.05)vel=0;}
       else if(!reduced&&(!interacted||performance.now()-idleSince>4000))angle+=TOTAL/(36*60);
     }
     draw(false);
