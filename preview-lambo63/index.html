@@ -31,7 +31,7 @@ h1{font-size:clamp(44px,8vw,118px);line-height:.98;letter-spacing:-.015em;font-w
 .sec{padding:12vh clamp(20px,5vw,72px);max-width:1280px;margin:auto}
 .sec h2{font-size:clamp(34px,5vw,66px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;margin:14px 0 12px}
 .sec>p{color:var(--mut);line-height:1.7;max-width:640px;font-size:16px}
-.stage{position:relative;height:82svh;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.16);margin-top:38px;background:linear-gradient(180deg,#a8cbe8 0%,#6f9fc6 42%,#123a5c 72%,#0a2c48 100%)}
+.stage{position:relative;height:min(68svh,720px);min-height:420px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.16);margin-top:38px;background:linear-gradient(180deg,#a8cbe8 0%,#6f9fc6 42%,#123a5c 72%,#0a2c48 100%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #gl:active{cursor:grabbing}
 .hud{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 18px;backdrop-filter:blur(10px)}
@@ -92,7 +92,7 @@ footer img{height:28px}
   </div>
 </section>
 
-<section class="sec" id="tour3d">
+<section class="sec" id="tour3d" style="padding-top:7vh;padding-bottom:7vh">
   <div class="rule"></div>
   <span class="eyebrow">INTERACTIVE 3D</span>
   <h2>Walk around her.</h2>
@@ -109,6 +109,7 @@ footer img{height:28px}
       <button data-view="guest">Guest cabin</button>
       <button id="spinBtn" class="on">⟳ Auto rotate</button>
     </div>
+    <div id="fade" style="position:absolute;inset:0;background:#05070a;opacity:0;pointer-events:none;transition:opacity .24s;z-index:5"></div>
     <div class="hud"><b>Tecnomar for Lamborghini 63</b><span>Loading 3D yacht…</span></div>
     <div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15);z-index:4;transition:opacity .5s"><div id="loadbar" style="height:100%;width:0;background:#e10600;transition:width .3s"></div></div>
   </div>
@@ -206,9 +207,9 @@ renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
-scene.fog=new THREE.Fog(0x9fc4e4,90,260);
+scene.fog=new THREE.Fog(0xa9c8e2,55,210);
 const camera=new THREE.PerspectiveCamera(42,1,.05,500);
-camera.position.set(23,11,25);
+camera.position.set(15.5,7.5,17);
 const controls=new OrbitControls(camera,canvas);
 controls.target.set(0,1.5,0);
 controls.enableDamping=true;controls.dampingFactor=.06;
@@ -223,18 +224,18 @@ sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;sun.shadow.bias=-.0004;
 scene.add(sun);
 scene.add(new THREE.HemisphereLight(0xbfe0ff,0x0a2438,.75));
 /* warm interior practicals */
-[[5.1,1.1,0,14],[-6.3,1.1,0,11],[-.5,3.3,0,7]].forEach(([x,y,z,i])=>{
+[[5.1,.95,0,22],[-6.3,.95,0,18],[-.5,3.25,0,9]].forEach(([x,y,z,i])=>{
   const p=new THREE.PointLight(0xffc98a,i,9,1.8);
   p.position.set(x,y,z);scene.add(p);
 });
 
 /* animated water + wake + spray */
-const waterGeo=new THREE.PlaneGeometry(300,300,110,110);
+const waterGeo=new THREE.PlaneGeometry(700,700,120,120);
 const water=new THREE.Mesh(waterGeo,new THREE.MeshPhysicalMaterial({
-  color:0x0d4d78,roughness:.14,metalness:.05,transparent:true,opacity:.95,envMapIntensity:1.15}));
+  color:0x0e4a6e,roughness:.24,metalness:.02,transparent:true,opacity:.97,envMapIntensity:.75}));
 water.rotation.x=-Math.PI/2;water.position.y=-.58;water.receiveShadow=true;scene.add(water);
 const waterBase=waterGeo.attributes.position.array.slice();
-const wakeMat=new THREE.MeshBasicMaterial({color:0xeaf6ff,transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false});
+const wakeMat=new THREE.MeshBasicMaterial({color:0xeaf6ff,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false});
 [-1,1].forEach(side=>{
   const wake=new THREE.Mesh(new THREE.PlaneGeometry(34,2.8),wakeMat);
   wake.rotation.x=-Math.PI/2;wake.rotation.z=side*.2;
@@ -243,8 +244,8 @@ const wakeMat=new THREE.MeshBasicMaterial({color:0xeaf6ff,transparent:true,opaci
 const sprayGeo=new THREE.BufferGeometry();
 const sprayPos=new Float32Array(260*3);
 for(let i=0;i<260;i++){
-  sprayPos[i*3]=9+Math.random()*3.4;
-  sprayPos[i*3+1]=Math.random()*1.5;
+  sprayPos[i*3]=10.2+Math.random()*2.2;
+  sprayPos[i*3+1]=Math.random()*.8;
   sprayPos[i*3+2]=(Math.random()-.5)*4.8;
 }
 sprayGeo.setAttribute('position',new THREE.BufferAttribute(sprayPos,3));
@@ -261,8 +262,36 @@ function loadYacht(){
   loader.load('assets/lambo63.glb',
     gltf=>{
       yacht=gltf.scene;
+      /* racing seats: deep red backs, black bases/bolsters (by node name) */
+      const seatRed=new THREE.MeshStandardMaterial({color:0x8f0600,roughness:.62});
+      const seatBlack=new THREE.MeshStandardMaterial({color:0x111114,roughness:.7});
+      /* dash screens: canvas gauge UI, controlled emissive (no blowout) */
+      const sc=document.createElement('canvas');sc.width=512;sc.height=256;
+      const g=sc.getContext('2d');
+      g.fillStyle='#06121f';g.fillRect(0,0,512,256);
+      g.strokeStyle='#1d5f8a';g.lineWidth=3;g.strokeRect(10,10,492,236);
+      const gauge=(cx,cy,r,val,label)=>{
+        g.beginPath();g.arc(cx,cy,r,Math.PI*.75,Math.PI*2.25);g.strokeStyle='#274b66';g.lineWidth=12;g.stroke();
+        g.beginPath();g.arc(cx,cy,r,Math.PI*.75,Math.PI*(.75+1.5*val));g.strokeStyle='#e10600';g.stroke();
+        g.fillStyle='#eaf4ff';g.font='bold 44px system-ui';g.textAlign='center';
+        g.fillText(label,cx,cy+14);
+      };
+      gauge(120,128,78,.82,'62');gauge(392,128,78,.64,'4000');
+      g.fillStyle='#9fd0f2';g.font='600 25px system-ui';g.textAlign='center';
+      g.fillText('kn',120,196);g.fillText('hp',392,196);
+      g.fillStyle='#e10600';g.fillRect(226,58,60,8);
+      g.fillStyle='#cfe7fa';g.font='700 27px system-ui';g.fillText('63',256,128);
+      const screenTex=new THREE.CanvasTexture(sc);
+      screenTex.colorSpace=THREE.SRGBColorSpace;
+      const screenMat=new THREE.MeshStandardMaterial({map:screenTex,emissive:0xffffff,
+        emissiveMap:screenTex,emissiveIntensity:.55,roughness:.35});
       yacht.traverse(o=>{
         if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+        if(!o.isMesh)return;
+        if(o.name.startsWith('SeatBack'))o.material=seatRed;
+        else if(o.name.startsWith('SeatBase')||o.name.startsWith('SeatBolster'))o.material=seatBlack;
+        else if(o.name.startsWith('SeatInsert'))o.material=seatBlack;
+        else if(o.name.startsWith('DashScreen'))o.material=screenMat;
       });
       scene.add(yacht);
       if(bar)bar.style.width='100%';
@@ -281,24 +310,41 @@ new IntersectionObserver((es,obs)=>{
 },{rootMargin:'600px'}).observe(document.getElementById('tour3d'));
 
 /* camera presets: exterior orbit + interior entry */
+/* coords verified against GLB bounds: hull x[-10,11.35] z[-2.72,2.72];
+   seats x[-4.3,-2.62] top y3.31; console x[.63,1.87]; wheel x[.26,.58] z[.5,1.26];
+   owner cabin x[2.3,7.9] y[-.55,1.45] z[-1.85,1.85], bed x[4.3,6.8];
+   guest cabin x[-8.5,-4.1] y[-.55,1.45] z[-1.75,1.75], bed x[-7.2,-4.7] */
 const VIEWS={
-  orbit:{pos:[23,11,25],tgt:[0,1.5,0]},
-  bow:{pos:[29,5,9],tgt:[1,1.6,0]},
-  stern:{pos:[-28,9,-13],tgt:[-2,1.8,0]},
-  top:{pos:[.01,46,.01],tgt:[0,0,0]},
-  helm:{pos:[-4.9,3.35,1.0],tgt:[1.2,2.3,-.7]},
-  cabin:{pos:[2.7,1.25,1.45],tgt:[6.4,-.15,-.2]},
-  guest:{pos:[-8.5,1.25,1.4],tgt:[-5.0,-.15,-.2]}
+  orbit:{pos:[15.5,7.5,17],tgt:[0,1.5,0]},
+  bow:{pos:[21,4.5,8],tgt:[1,1.6,0]},
+  stern:{pos:[-20,7,-11],tgt:[-2,1.8,0]},
+  top:{pos:[.01,34,.01],tgt:[0,0,0]},
+  helm:{pos:[-5.35,3.45,2.5],tgt:[.8,2.3,.2],inside:true},
+  cabin:{pos:[2.85,.95,0],tgt:[6.2,.1,0],inside:true},
+  guest:{pos:[-8.05,.95,0],tgt:[-5.6,.05,0],inside:true}
 };
-let camGoal=null,tgtGoal=null;
+let camGoal=null,tgtGoal=null,currentInside=false;
 document.querySelectorAll('[data-view]').forEach(b=>{
   b.onclick=()=>{
     document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
     const v=VIEWS[b.dataset.view];
-    camGoal=new THREE.Vector3(...v.pos);
-    tgtGoal=new THREE.Vector3(...v.tgt);
-    const inside=['helm','cabin','guest'].includes(b.dataset.view);
+    const inside=!!v.inside;
+    const fade=document.getElementById('fade');
+    if(inside||currentInside){
+      /* fade instead of flying through glass/roof/seatbacks */
+      fade.style.opacity=1;
+      setTimeout(()=>{
+        camera.position.set(...v.pos);
+        controls.target.set(...v.tgt);
+        camGoal=null;tgtGoal=null;
+        fade.style.opacity=0;
+      },260);
+    }else{
+      camGoal=new THREE.Vector3(...v.pos);
+      tgtGoal=new THREE.Vector3(...v.tgt);
+    }
+    currentInside=inside;
     controls.autoRotate=false;
     document.getElementById('spinBtn').classList.remove('on');
     controls.maxDistance=inside?14:75;
@@ -326,15 +372,15 @@ function tick(){
   const pa=waterGeo.attributes.position;
   for(let i=0;i<pa.count;i++){
     const x=waterBase[i*3],y=waterBase[i*3+1];
-    pa.setZ(i,Math.sin(x*.3+t*1.45)*.15+Math.cos(y*.26+t*1.12)*.13);
+    pa.setZ(i,Math.sin(x*.3+t*1.45)*.07+Math.cos(y*.26+t*1.12)*.06);
   }
   pa.needsUpdate=true;
   spray.position.y=Math.sin(t*2.6)*.11;
-  spray.material.opacity=.5+Math.sin(t*3.1)*.2;
-  wakeMat.opacity=.2+Math.sin(t*1.7)*.055;
+  spray.material.opacity=.3+Math.sin(t*3.1)*.1;
+  wakeMat.opacity=.085+Math.sin(t*1.7)*.025;
   if(camGoal){
-    camera.position.lerp(camGoal,.06);
-    controls.target.lerp(tgtGoal,.06);
+    camera.position.lerp(camGoal,.1);
+    controls.target.lerp(tgtGoal,.1);
     if(camera.position.distanceTo(camGoal)<.08){camGoal=null;tgtGoal=null;}
   }
   const w=canvas.clientWidth,h=canvas.clientHeight;
