@@ -17,7 +17,7 @@ a{color:inherit}
 /* ---------- fullscreen 3D stage ---------- */
 .stage{position:relative;height:100svh;min-height:560px;overflow:hidden;
 background:linear-gradient(180deg,#2b3a4d 0%,#7d8ea3 26%,#c9a582 38%,#274b66 46%,#0a2c48 72%,#061c30 100%)}
-#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 #gl:active{cursor:grabbing}
 .vignette{position:absolute;inset:0;pointer-events:none;z-index:2;
 background:linear-gradient(180deg,rgba(3,6,10,.55),transparent 22%,transparent 72%,rgba(3,6,10,.55)),
@@ -55,8 +55,10 @@ box-shadow:0 0 12px var(--cyan);flex:none}
 .spaces button b{color:var(--cyan);font-weight:700}
 .spaces button:hover,.spaces button.on{border-color:var(--cyan);background:rgba(10,26,40,.78)}
 /* hotspots */
-.hotspot{position:absolute;z-index:12;transform:translate(-50%,-50%);display:flex;align-items:center;gap:0;
+.hotspot{position:absolute;z-index:12;transform:translate(-50%,-50%);display:none;align-items:center;gap:0;
 transition:opacity .3s}
+body.ready .hotspot{display:flex}
+body.inside .hotspot{display:none}
 .hotspot i{width:13px;height:13px;border-radius:50%;background:var(--cyan);flex:none;
 box-shadow:0 0 0 6px rgba(84,224,255,.22),0 0 22px var(--cyan);animation:pulse 2.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 11px rgba(84,224,255,.1),0 0 26px var(--cyan)}}
@@ -99,8 +101,17 @@ body.inside .hotspot{opacity:0;pointer-events:none}
 .loadwrap{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14);z-index:30;transition:opacity .5s}
 #loadbar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--red));transition:width .3s}
 #fade{position:absolute;inset:0;background:#04070b;opacity:0;pointer-events:none;transition:opacity .26s;z-index:25}
-.loadmsg{position:absolute;left:50%;top:56%;transform:translateX(-50%);z-index:14;font-size:12px;
-letter-spacing:.3em;color:#e8f4fc;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.loadmsg{font-size:12px;letter-spacing:.3em;color:#e8f4fc}
+#loadOverlay{position:absolute;inset:0;z-index:40;background:linear-gradient(180deg,#0a1420,#05090f 60%,#04070c);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
+padding:24px;transition:opacity .6s}
+#loadOverlay.gone{opacity:0;pointer-events:none}
+#loadOverlay .brandline{letter-spacing:.34em;font-weight:800;font-size:15px}
+#loadOverlay .brandline span{display:block;letter-spacing:.42em;font-size:10px;color:var(--mut);margin-top:6px;font-weight:700}
+#loadOverlay .rule{width:52px;height:4px;background:var(--red);transform:skewX(-24deg);margin:0}
+#retryBtn{display:none;background:linear-gradient(120deg,#f0140a,#c10500);color:#fff;border-radius:10px;
+padding:13px 28px;font-weight:800;letter-spacing:.12em;font-size:13px;min-height:44px}
+.corner-br i.loading{background:#ffb020;box-shadow:0 0 16px #ffb020}
 /* ---------- below sections ---------- */
 .sec{padding:12vh clamp(20px,5vw,72px);max-width:1280px;margin:auto}
 .rule{width:64px;height:6px;background:var(--red);margin-bottom:20px;transform:skewX(-24deg)}
@@ -133,6 +144,7 @@ letter-spacing:.3em;color:#e8f4fc;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .phone{color:#ff2b1f;font-size:26px;font-weight:900;text-decoration:none}
 .btn{background:var(--red);color:#fff;border-radius:999px;padding:16px 30px;font-weight:800;text-decoration:none;display:inline-block}
 .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4)}
+.sec.tight-b{padding-bottom:4vh}.sec.tight-t{padding-top:4vh}
 footer{padding:7vh clamp(20px,5vw,72px);border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:#9aa3ae;font-size:13px}
 footer .credit{margin-left:auto;letter-spacing:.08em}
 
@@ -142,11 +154,11 @@ footer .credit{margin-left:auto;letter-spacing:.08em}
 #seqCanvas{position:absolute;inset:0;width:100%;height:100%}
 .seq .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 62%,rgba(0,0,0,.78));pointer-events:none}
 .seq .cap{position:absolute;left:clamp(20px,5vw,72px);bottom:11vh;z-index:3;max-width:560px;transition:opacity .3s}
-.seq .cap .eyebrow{color:#ffd9a0}
+.seq .cap .eyebrow{color:#ffd9a0;display:inline-block;background:rgba(4,8,14,.74);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;backdrop-filter:blur(8px)}
 .seq .cap h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(38px,5.6vw,76px);line-height:1.04;margin:12px 0;text-shadow:0 3px 30px rgba(0,0,0,.8)}
 .seq .cap p{color:#e8edf2;line-height:1.65;text-shadow:0 2px 16px rgba(0,0,0,.9)}
 .seq .seqbar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff2b1f,#ffd9a0);width:0;z-index:4}
-.seq .seqload{position:absolute;right:22px;bottom:24px;z-index:3;font-size:11px;letter-spacing:.22em;color:#dbe7f5;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.seq .seqload{position:absolute;right:22px;bottom:24px;z-index:3;font-size:11px;letter-spacing:.22em;color:#dbe7f5;background:rgba(4,8,14,.74);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;backdrop-filter:blur(8px)}
 .seq .stages{position:absolute;right:clamp(20px,5vw,72px);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:12px}
 .seq .stages i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:block;transition:all .3s}
 .seq .stages i.on{background:#ff2b1f;border-color:#ff2b1f;transform:scale(1.5)}
@@ -187,7 +199,12 @@ footer .credit img{height:30px;width:auto;display:block}
   <canvas id="gl"></canvas>
   <div class="vignette"></div>
   <div id="fade"></div>
-  <p class="loadmsg" id="loadmsg">LOADING THE 63…</p>
+  <div id="loadOverlay" role="status" aria-live="polite">
+    <p class="brandline">TIM RASCH<span>YACHT BROKER</span></p>
+    <span class="rule"></span>
+    <p class="loadmsg" id="loadmsg">LOADING THE 63…</p>
+    <button id="retryBtn" type="button">RETRY</button>
+  </div>
 
   <div class="topbar">
     <div class="brand">
@@ -222,6 +239,7 @@ footer .credit img{height:30px;width:auto;display:block}
 
   <button class="hotspot" data-view="helm" data-anchor="helm"><i></i><span>HELM</span></button>
   <button class="hotspot" data-view="cabin" data-anchor="cabin"><i></i><span>OWNER CABIN</span></button>
+  <button class="hotspot" data-view="guest" data-anchor="guest"><i></i><span>GUEST CABIN</span></button>
   <button class="hotspot" data-view="sundeck" data-anchor="sundeck"><i></i><span>SUNDECK</span></button>
 
   <aside class="panel" aria-label="Deck plan and highlights">
@@ -252,8 +270,7 @@ footer .credit img{height:30px;width:auto;display:block}
   <button class="exit" id="exitBtn">✕ EXIT INTERIOR</button>
 
   <div class="dock"><span>⟳&ensp;DRAG TO ROTATE 360</span><span class="sep"></span><span id="dockHint">CLICK A SPACE TO ENTER</span></div>
-  <div class="corner-bl"><b>TIM RASCH</b><span>YACHT BROKER</span></div>
-  <div class="corner-br"><i></i>3D ACTIVE</div>
+  <div class="corner-br" id="badge"><i class="loading" id="badgeDot"></i><span id="badgeText">LOADING 3D</span></div>
   <div class="loadwrap" id="loadwrap"><div id="loadbar"></div></div>
 </section>
 
@@ -305,7 +322,7 @@ footer .credit img{height:30px;width:auto;display:block}
 </section>
 
 <!-- ============ GALLERY ============ -->
-<section class="sec" id="inside">
+<section class="sec tight-b" id="inside">
   <div class="rule"></div>
   <span class="eyebrow">INSIDE THE 63</span>
   <h2>Racing seats.<br>Pure emotion.</h2>
@@ -319,7 +336,7 @@ footer .credit img{height:30px;width:auto;display:block}
 </section>
 
 <!-- ============ BROKER ============ -->
-<section class="sec">
+<section class="sec tight-t">
   <div class="rule"></div>
   <span class="eyebrow">PRESENTED BY</span>
   <div class="broker">
@@ -355,13 +372,23 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 /* ---------- dusk stage ---------- */
 const canvas=document.getElementById('gl');
 const stage=document.querySelector('.stage');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.1;
+renderer.toneMappingExposure=1.02;
+renderer.setClearColor(0x0a1a2c,1);
 const scene=new THREE.Scene();
+{ /* dusk sky as scene background: canvas is never transparent/white before GLB loads */
+  const sky=document.createElement('canvas');sky.width=16;sky.height=512;
+  const sg=sky.getContext('2d');const gr=sg.createLinearGradient(0,0,0,512);
+  gr.addColorStop(0,'#22344a');gr.addColorStop(.3,'#71859c');gr.addColorStop(.42,'#c9a582');
+  gr.addColorStop(.5,'#274b66');gr.addColorStop(.72,'#0a2c48');gr.addColorStop(1,'#061c30');
+  sg.fillStyle=gr;sg.fillRect(0,0,16,512);
+  const skyTex=new THREE.CanvasTexture(sky);skyTex.colorSpace=THREE.SRGBColorSpace;
+  scene.background=skyTex;
+}
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 scene.fog=new THREE.Fog(0x39526b,60,230);
@@ -370,41 +397,72 @@ camera.position.set(16.5,7.2,17.5);
 const controls=new OrbitControls(camera,canvas);
 controls.target.set(-.6,1.1,0);
 controls.enableDamping=true;controls.dampingFactor=.06;
+controls.enableZoom=false; /* wheel must scroll the page, never zoom the yacht */
+controls.enablePan=false;
+controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.ROTATE};
+canvas.style.touchAction='pan-y'; /* vertical touch scrolls page; horizontal drag rotates */
 controls.maxPolarAngle=Math.PI*.54;controls.minDistance=1.1;controls.maxDistance=80;
 controls.autoRotate=true;controls.autoRotateSpeed=.55;
 
-const sun=new THREE.DirectionalLight(0xffd9ae,3.0);
+const sun=new THREE.DirectionalLight(0xffd9ae,2.55);
 sun.position.set(-34,30,22);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
 sun.shadow.camera.left=-28;sun.shadow.camera.right=28;
 sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;sun.shadow.bias=-.0004;
 scene.add(sun);
-scene.add(new THREE.HemisphereLight(0xa9c4de,0x0a2438,.65));
+scene.add(new THREE.HemisphereLight(0xa9c4de,0x0a2438,.5));
 const rim=new THREE.DirectionalLight(0x7fb4ff,.9);rim.position.set(36,16,-30);scene.add(rim);
 /* warm interior practicals (y offset for lowered hull) */
-const YOFF=-.35;
-[[5.1,.6,0,13],[-6.3,.6,0,11],[-.5,2.9,0,7]].forEach(([x,y,z,i])=>{
+const YOFF=-.70;
+[[5.1,.25,0,13],[-6.3,.25,0,11],[-.5,2.55,0,7]].forEach(([x,y,z,i])=>{
   const p=new THREE.PointLight(0xffc98a,i,8.5,1.8);
   p.position.set(x,y,z);scene.add(p);
 });
 
-/* water: raised waterline hides underwater hull/keel */
+/* WATERLINE MATH (computed from GLB accessor bounds, not guessed):
+   Hull node bounds y[-1.02, 2.10] (height 3.12), x[-10, 11.35], z[-2.71, 2.71].
+   YOFF=-0.70 -> hull bottom world -1.72, hull top world 1.40, deck world 0.62..0.82.
+   Water plane y=0.00 -> keel submerged 1.72 m; waterline at hull-local y=+0.70,
+   i.e. 55% up the red hull. Bob +-0.02 and waves +-0.045 keep it submerged.
+   Water is fully OPAQUE so nothing below the waterline can show through. */
 const waterGeo=new THREE.PlaneGeometry(760,760,110,110);
 const water=new THREE.Mesh(waterGeo,new THREE.MeshPhysicalMaterial({
-  color:0x0c3d5e,roughness:.2,metalness:.02,transparent:true,opacity:.98,envMapIntensity:.85}));
-water.rotation.x=-Math.PI/2;water.position.y=-.25;water.receiveShadow=true;scene.add(water);
+  color:0x0b3552,roughness:.38,metalness:0,envMapIntensity:.4}));
+water.rotation.x=-Math.PI/2;water.position.y=0;water.receiveShadow=true;scene.add(water);
+/* soft contact shadow + foam waterline ring so the hull sits IN the water */
+{
+  const cc=document.createElement('canvas');cc.width=1024;cc.height=320;
+  const cg=cc.getContext('2d');
+  const hullPath=()=>{ /* plan-view hull outline: pointed bow (+x), square stern */
+    cg.beginPath();
+    cg.moveTo(70,52);cg.lineTo(760,40);cg.quadraticCurveTo(950,80,992,160);
+    cg.quadraticCurveTo(950,240,760,280);cg.lineTo(70,268);
+    cg.quadraticCurveTo(38,160,70,52);cg.closePath();
+  };
+  cg.save();cg.filter='blur(26px)';cg.fillStyle='rgba(2,10,18,.62)';
+  hullPath();cg.fill();cg.restore();
+  cg.save();cg.filter='blur(7px)';cg.strokeStyle='rgba(235,248,255,.85)';cg.lineWidth=13;
+  hullPath();cg.stroke();cg.restore();
+  cg.save();cg.filter='blur(3px)';cg.strokeStyle='rgba(255,255,255,.9)';cg.lineWidth=4;
+  hullPath();cg.stroke();cg.restore();
+  const cTex=new THREE.CanvasTexture(cc);cTex.colorSpace=THREE.SRGBColorSpace;
+  const contact=new THREE.Mesh(new THREE.PlaneGeometry(25.5,8),
+    new THREE.MeshBasicMaterial({map:cTex,transparent:true,opacity:.92,depthWrite:false}));
+  contact.rotation.x=-Math.PI/2;contact.position.set(.55,.06,0);contact.renderOrder=2;
+  scene.add(contact);
+}
 const waterBase=waterGeo.attributes.position.array.slice();
 const wakeMat=new THREE.MeshBasicMaterial({color:0xdff0fc,transparent:true,opacity:.09,side:THREE.DoubleSide,depthWrite:false});
 [-1,1].forEach(side=>{
   const wake=new THREE.Mesh(new THREE.PlaneGeometry(34,2.8),wakeMat);
   wake.rotation.x=-Math.PI/2;wake.rotation.z=side*.2;
-  wake.position.set(-26,-.14,side*4.8);scene.add(wake);
+  wake.position.set(-26,.05,side*4.8);scene.add(wake);
 });
 const sprayGeo=new THREE.BufferGeometry();
 const sprayPos=new Float32Array(240*3);
 for(let i=0;i<240;i++){
   sprayPos[i*3]=10.4+Math.random()*2;
-  sprayPos[i*3+1]=Math.random()*.7;
+  sprayPos[i*3+1]=.05+Math.random()*.55;
   sprayPos[i*3+2]=(Math.random()-.5)*4.4;
 }
 sprayGeo.setAttribute('position',new THREE.BufferAttribute(sprayPos,3));
@@ -414,11 +472,23 @@ scene.add(spray);
 /* ---------- load GLB immediately (first screen) ---------- */
 const bar=document.getElementById('loadbar');
 const loadmsg=document.getElementById('loadmsg');
-let yacht=null;
+const loadOverlay=document.getElementById('loadOverlay');
+const retryBtn=document.getElementById('retryBtn');
+const badgeText=document.getElementById('badgeText');
+const badgeDot=document.getElementById('badgeDot');
+let yacht=null,modelReady=false,loadFailed=false;
+function failLoad(msg){
+  if(modelReady||loadFailed)return;loadFailed=true;
+  loadmsg.textContent=msg;
+  retryBtn.style.display='inline-block';
+  badgeText.textContent='3D OFFLINE';badgeDot.classList.add('loading');
+}
+retryBtn.onclick=()=>location.reload();
+const loadTimer=setTimeout(()=>failLoad('THE 3D MODEL IS TAKING TOO LONG — CHECK YOUR CONNECTION AND RETRY'),25000);
 new GLTFLoader().load('assets/lambo63.glb',
   gltf=>{
     yacht=gltf.scene;
-    yacht.position.y=YOFF; /* hull bottom -1.37, waterline -0.25: keel submerged */
+    yacht.position.y=YOFF; /* hull bottom world -1.72, water y=0: keel 1.72 m under */
     const seatRed=new THREE.MeshStandardMaterial({color:0x8f0600,roughness:.62});
     const seatBlack=new THREE.MeshStandardMaterial({color:0x111114,roughness:.7});
     const sc=document.createElement('canvas');sc.width=512;sc.height=256;
@@ -442,6 +512,7 @@ new GLTFLoader().load('assets/lambo63.glb',
     yacht.traverse(o=>{
       if(!o.isMesh)return;
       o.castShadow=true;o.receiveShadow=true;
+      if(o.material&&'envMapIntensity' in o.material)o.material.envMapIntensity=.55;
       if(o.name.startsWith('SeatBack'))o.material=seatRed;
       else if(o.name.startsWith('SeatBase')||o.name.startsWith('SeatBolster')||o.name.startsWith('SeatInsert'))o.material=seatBlack;
       else if(o.name.startsWith('DashScreen'))o.material=screenMat;
@@ -454,14 +525,14 @@ new GLTFLoader().load('assets/lambo63.glb',
     });
     scene.add(yacht);
     bar.style.width='100%';
-    loadmsg.style.display='none';
-    setTimeout(()=>document.getElementById('loadwrap').style.opacity=0,400);
+    loadmsg.textContent='LOADING THE 63… 100%';
+    /* overlay/badge/hotspots flip only after first real frame renders (see tick) */
   },
   ev=>{
     if(ev.total){bar.style.width=Math.round(ev.loaded/ev.total*100)+'%';
       loadmsg.textContent='LOADING THE 63… '+Math.round(ev.loaded/ev.total*100)+'%';}
   },
-  err=>{loadmsg.textContent='3D MODEL FAILED TO LOAD — RELOAD';console.error(err);}
+  err=>{console.error(err);failLoad('3D MODEL FAILED TO LOAD — PLEASE RETRY');}
 );
 
 /* ---------- views ----------
@@ -471,11 +542,11 @@ owner cabin x[2.3,7.9] y[-.55,1.45] z[-1.85,1.85], bed x[4.3,6.8] pillows x6.43
 guest cabin x[-8.5,-4.1] y[-.55,1.45] z[-1.75,1.75], bed x[-7.2,-4.7] pillows x-5.07
 Interior cameras: pulled back, raised, FOV 72 (exterior 42). */
 const VIEWS={
-  orbit:  {pos:[16.5,7.2,17.5], tgt:[-.6,1.1,0], fov:42},
-  sundeck:{pos:[-17,11.5,13.5], tgt:[-3.5,1.4,0], fov:42},
-  helm:   {pos:[-5.6,3.85,2.55],tgt:[1.1,1.95,.15],fov:72,inside:true},
-  cabin:  {pos:[2.5,.82,1.38],  tgt:[6.1,-.25,-.25],fov:72,inside:true},
-  guest:  {pos:[-8.3,.82,1.28], tgt:[-5.1,-.25,-.25],fov:72,inside:true}
+  orbit:  {pos:[16.5,6.7,17.5], tgt:[-.6,.8,0], fov:42},
+  sundeck:{pos:[-17,11,13.5],   tgt:[-3.5,1.05,0], fov:42},
+  helm:   {pos:[-5.6,3.5,2.55], tgt:[1.1,1.6,.15],fov:72,inside:true},
+  cabin:  {pos:[2.5,.47,1.38],  tgt:[6.1,-.6,-.25],fov:72,inside:true},
+  guest:  {pos:[-8.3,.47,1.28], tgt:[-5.1,-.6,-.25],fov:72,inside:true}
 };
 let camGoal=null,tgtGoal=null,current='orbit',inside=false;
 /* Mobile portrait (390x844, aspect .462): vertical FOV 42 gives only ~20deg
@@ -485,7 +556,19 @@ let camGoal=null,tgtGoal=null,current='orbit',inside=false;
    Interiors fov 88 + small pull-back. Desktop (aspect>=.75) unchanged. */
 function adjustView(v){
   const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
-  if(aspect>=.75)return v;
+  if(aspect>=.75){
+    if(v.inside||innerWidth<=1100)return v; /* panel hidden <=1100: stay centered */
+    /* Desktop with right specs panel (~356px) + left title: dolly out x1.16 and
+       shift camera+target along camera-right by 2.4 m so the whole yacht,
+       bow included, sits in the free area left of the panel. */
+    const tgt=[...v.tgt];
+    const pos=v.pos.map((c,i)=>tgt[i]+(c-v.tgt[i])*1.16);
+    const dx=tgt[0]-pos[0],dz=tgt[2]-pos[2];
+    const dl=Math.hypot(dx,dz)||1;
+    const rx=-dz/dl,rz=dx/dl; /* camera-right on the ground plane */
+    for(let i=0;i<3;i++){const sh=(i===0?rx:i===2?rz:0)*2.4;pos[i]+=sh;tgt[i]+=sh;}
+    return {...v,pos,tgt};
+  }
   const tgt=[...v.tgt];let s,fov;
   if(v.inside){fov=88;s=current==='helm'?1.18:1.05;}
   else{fov=62;s=Math.min(1.65,Math.max(1,.72/aspect));tgt[1]+=1.2;}
@@ -525,7 +608,7 @@ function goView(name){
   document.body.classList.toggle('inside',inside);
   controls.autoRotate=!inside&&name==='orbit';
   controls.maxDistance=inside?13:80;
-  renderer.toneMappingExposure=inside?1.0:1.1;
+  renderer.toneMappingExposure=inside?.95:1.02;
   dockHint.textContent=inside?'DRAG TO LOOK AROUND':'CLICK A SPACE TO ENTER';
   stage.scrollIntoView({behavior:'smooth'});
 }
@@ -541,18 +624,28 @@ canvas.addEventListener('pointerdown',()=>{
 const ANCHORS={
   helm:new THREE.Vector3(.7,2.95+YOFF,1.35),
   cabin:new THREE.Vector3(5.4,1.75+YOFF,2.35),
-  sundeck:new THREE.Vector3(-7.4,2.2+YOFF,1.5)
+  guest:new THREE.Vector3(-5.0,1.25+YOFF,2.5),
+  sundeck:new THREE.Vector3(-8.2,2.65+YOFF,1.15)
 };
 const hotspotEls=[...document.querySelectorAll('.hotspot')];
 const proj=new THREE.Vector3();
+const camDir=new THREE.Vector3(),toAnchor=new THREE.Vector3();
 function placeHotspots(){
   const r=stage.getBoundingClientRect();
+  camera.getWorldDirection(camDir);
   hotspotEls.forEach(el=>{
-    proj.copy(ANCHORS[el.dataset.anchor]).project(camera);
-    const behind=proj.z>1||proj.z<-1;
+    const anchor=ANCHORS[el.dataset.anchor];
+    toAnchor.copy(anchor).sub(camera.position);
+    const dist=toAnchor.length();
+    const facing=toAnchor.normalize().dot(camDir)>.25; /* in front of camera */
+    proj.copy(anchor).project(camera);
+    const onScreen=facing&&proj.x>-.92&&proj.x<.92&&proj.y>-.9&&proj.y<.9&&proj.z<1;
     el.style.left=((proj.x*.5+.5)*r.width)+'px';
     el.style.top=((-proj.y*.5+.5)*r.height)+'px';
-    el.style.visibility=behind?'hidden':'visible';
+    const scale=Math.min(1.12,Math.max(.62,25/dist)); /* proportionate at any range */
+    el.style.transform='translate(-50%,-50%) scale('+scale.toFixed(3)+')';
+    el.style.visibility=(modelReady&&!inside&&onScreen)?'visible':'hidden';
+    el.style.pointerEvents=(modelReady&&!inside&&onScreen)?'auto':'none';
   });
 }
 
@@ -561,16 +654,16 @@ function tick(){
   requestAnimationFrame(tick);
   const t=clock.getElapsedTime();
   if(yacht&&!inside){
-    yacht.position.y=YOFF+Math.sin(t*1.05)*.05;
-    yacht.rotation.z=Math.sin(t*.75)*.007;
-    yacht.rotation.x=Math.sin(t*.58)*.005;
+    yacht.position.y=YOFF+Math.sin(t*1.05)*.02;
+    yacht.rotation.z=Math.sin(t*.75)*.004;
+    yacht.rotation.x=Math.sin(t*.58)*.003;
   }else if(yacht){
     yacht.position.y=YOFF;yacht.rotation.z=0;yacht.rotation.x=0;
   }
   const pa=waterGeo.attributes.position;
   for(let i=0;i<pa.count;i++){
     const x=waterBase[i*3],y=waterBase[i*3+1];
-    pa.setZ(i,Math.sin(x*.3+t*1.45)*.07+Math.cos(y*.26+t*1.12)*.06);
+    pa.setZ(i,Math.sin(x*.3+t*1.45)*.025+Math.cos(y*.26+t*1.12)*.02);
   }
   pa.needsUpdate=true;
   spray.position.y=Math.sin(t*2.6)*.1;
@@ -587,9 +680,17 @@ function tick(){
   }
   controls.update();
   renderer.render(scene,camera);
+  if(yacht&&!modelReady){
+    modelReady=true;clearTimeout(loadTimer);
+    document.body.classList.add('ready');
+    badgeText.textContent='3D ACTIVE';badgeDot.classList.remove('loading');
+    loadOverlay.classList.add('gone');
+    setTimeout(()=>{loadOverlay.style.display='none';
+      document.getElementById('loadwrap').style.opacity=0;},650);
+  }
   placeHotspots();
 }
-if(innerWidth/Math.max(1,innerHeight)<.75){
+{
   const v=adjustView(VIEWS.orbit);
   camera.position.set(...v.pos);controls.target.set(...v.tgt);
   camera.fov=v.fov;camera.updateProjectionMatrix();
@@ -635,6 +736,7 @@ tick();
   new IntersectionObserver((es,obs)=>{
     if(es.some(e=>e.isIntersecting)){preload();obs.disconnect();}
   },{rootMargin:'120% 0px'}).observe(sec);
+  setTimeout(preload,4000); /* fallback so frames never sit at 0% */
   function draw(force){
     const w=cv.clientWidth,h=cv.clientHeight;
     if(!w||!h)return;
@@ -677,7 +779,9 @@ tick();
     const p=Math.min(1,Math.max(0,-r.top/total));
     target=p*(TOTAL-1);
     bar.style.width=(p*100)+'%';
-    const si=Math.min(3,Math.floor(p*4));
+    /* stages span 27 frames each (0-26/27-53/54-80/81-107); caption flips only
+       once the next stage's image dominates (+6 frames past the boundary) */
+    const si=target<33?0:target<60?1:target<87?2:3;
     if(si!==stageIdx){
       stageIdx=si;
       cap.style.opacity=0;
@@ -699,7 +803,7 @@ tick();
     const r=sec.getBoundingClientRect();
     if(r.bottom<0||r.top>innerHeight)return;
     if(!reduced){
-      current+=(target-current)*.09;
+      current+=(target-current)*.14;
       if(Math.abs(target-current)<.01)current=target;
     }
     draw();
