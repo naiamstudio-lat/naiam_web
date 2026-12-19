@@ -135,6 +135,24 @@ letter-spacing:.3em;color:#e8f4fc;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4)}
 footer{padding:7vh clamp(20px,5vw,72px);border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:#9aa3ae;font-size:13px}
 footer .credit{margin-left:auto;letter-spacing:.08em}
+
+/* ---------- scroll frame sequence ---------- */
+.seq{height:420vh;position:relative;background:#05070a}
+.seq .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#seqCanvas{position:absolute;inset:0;width:100%;height:100%}
+.seq .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 62%,rgba(0,0,0,.78));pointer-events:none}
+.seq .cap{position:absolute;left:clamp(20px,5vw,72px);bottom:11vh;z-index:3;max-width:560px;transition:opacity .3s}
+.seq .cap .eyebrow{color:#ffd9a0}
+.seq .cap h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(38px,5.6vw,76px);line-height:1.04;margin:12px 0;text-shadow:0 3px 30px rgba(0,0,0,.8)}
+.seq .cap p{color:#e8edf2;line-height:1.65;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.seq .seqbar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff2b1f,#ffd9a0);width:0;z-index:4}
+.seq .seqload{position:absolute;right:22px;bottom:24px;z-index:3;font-size:11px;letter-spacing:.22em;color:#dbe7f5;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.seq .stages{position:absolute;right:clamp(20px,5vw,72px);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:12px}
+.seq .stages i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:block;transition:all .3s}
+.seq .stages i.on{background:#ff2b1f;border-color:#ff2b1f;transform:scale(1.5)}
+footer .credit{display:flex;align-items:center;gap:10px}
+footer .credit img{height:30px;width:auto;display:block}
+@media(max-width:760px){.seq .cap{right:20px;bottom:9vh}.seq .stages{display:none}}
 /* ---------- mobile ---------- */
 @media(max-width:1100px){.panel{display:none}.phone-top{display:none}}
 @media(max-width:760px){
@@ -235,6 +253,23 @@ footer .credit{margin-left:auto;letter-spacing:.08em}
   <div class="loadwrap" id="loadwrap"><div id="loadbar"></div></div>
 </section>
 
+
+<!-- ============ SCROLL FRAME SEQUENCE ============ -->
+<section class="seq" id="journey" aria-label="Cinematic scroll journey">
+  <div class="pin">
+    <canvas id="seqCanvas"></canvas>
+    <div class="shade"></div>
+    <div class="cap" id="seqCap">
+      <span class="eyebrow" id="seqEyebrow">01 · ARRIVAL</span>
+      <h2 id="seqTitle">A supercar,<br>on water.</h2>
+      <p id="seqText">Limited to just 63 boats worldwide. Scroll to fly in.</p>
+    </div>
+    <div class="stages" id="seqStages"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="seqload" id="seqLoad">LOADING FRAMES… 0%</p>
+    <div class="seqbar" id="seqBar"></div>
+  </div>
+</section>
+
 <!-- ============ KEY FACTS (verbatim from listing) ============ -->
 <section class="sec" id="facts">
   <div class="rule"></div>
@@ -301,7 +336,7 @@ footer .credit{margin-left:auto;letter-spacing:.08em}
 
 <footer>
   <span><b style="letter-spacing:.3em;color:#e8edf2">TIM RASCH</b> · YACHT BROKER · Tecnomar for Lamborghini 63 · Price 4.2 million</span>
-  <span class="credit">Interactive 3D by Naiam Studio</span>
+  <span class="credit">Interactive 3D by <img src="assets/logo-naiam-exact.png" alt="Naiam Studio"></span>
 </footer>
 
 <script type="importmap">
@@ -531,6 +566,99 @@ function tick(){
   placeHotspots();
 }
 tick();
+
+/* ---------- scroll frame sequence (108 fotogramas) ---------- */
+(function(){
+  const TOTAL=108;
+  const sec=document.getElementById('journey');
+  const cv=document.getElementById('seqCanvas');
+  const ctx=cv.getContext('2d');
+  const loadEl=document.getElementById('seqLoad');
+  const bar=document.getElementById('seqBar');
+  const cap=document.getElementById('seqCap');
+  const eyebrow=document.getElementById('seqEyebrow');
+  const title=document.getElementById('seqTitle');
+  const text=document.getElementById('seqText');
+  const dots=[...document.querySelectorAll('#seqStages i')];
+  const stages=[
+    ['01 · ARRIVAL','A supercar,<br>on water.','Limited to just 63 boats worldwide. Scroll to fly in.'],
+    ['02 · THE COCKPIT','Sharp lines.<br>Pure emotion.','Carbon fibre hull, racing seats, a presence nobody forgets.'],
+    ['03 · INSIDE THE 63','The helm.','Lamborghini steering wheel, twin MAN V12, 4,000 hp under your hand.'],
+    ['04 · OWNER CABIN','Rest, at<br>60 knots.','Two cabins, four guests overnight, warm light and sea views.']
+  ];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frames=new Array(TOTAL); let loaded=0, started=false;
+  let current=0,target=0,stageIdx=-1;
+  function src(i){return 'seq/f'+String(i).padStart(3,'0')+'.webp';}
+  function preload(){
+    if(started)return; started=true;
+    for(let i=0;i<TOTAL;i++){
+      const img=new Image();
+      img.onload=img.onerror=()=>{
+        loaded++;
+        loadEl.textContent='LOADING FRAMES… '+Math.round(loaded/TOTAL*100)+'%';
+        if(loaded>=TOTAL)loadEl.style.display='none';
+        draw(true);
+      };
+      img.src=src(i); frames[i]=img;
+    }
+  }
+  new IntersectionObserver((es,obs)=>{
+    if(es.some(e=>e.isIntersecting)){preload();obs.disconnect();}
+  },{rootMargin:'120% 0px'}).observe(sec);
+  function draw(force){
+    const w=cv.clientWidth,h=cv.clientHeight;
+    if(!w||!h)return;
+    const dpr=Math.min(devicePixelRatio||1,1.6);
+    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+    const idx=Math.max(0,Math.min(TOTAL-1,Math.round(current)));
+    let img=frames[idx];
+    if(!img||!img.complete||!img.naturalWidth){
+      for(let d=1;d<TOTAL;d++){
+        const a=frames[idx-d],b=frames[idx+d];
+        if(a&&a.complete&&a.naturalWidth){img=a;break;}
+        if(b&&b.complete&&b.naturalWidth){img=b;break;}
+      }
+    }
+    if(!img||!img.naturalWidth)return;
+    const scale=Math.max(cv.width/img.naturalWidth,cv.height/img.naturalHeight);
+    const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+    ctx.drawImage(img,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);
+  }
+  function onScroll(){
+    const r=sec.getBoundingClientRect();
+    const total=sec.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/total));
+    target=p*(TOTAL-1);
+    bar.style.width=(p*100)+'%';
+    const si=Math.min(3,Math.floor(p*4));
+    if(si!==stageIdx){
+      stageIdx=si;
+      cap.style.opacity=0;
+      setTimeout(()=>{
+        eyebrow.textContent=stages[si][0];
+        title.innerHTML=stages[si][1];
+        text.textContent=stages[si][2];
+        cap.style.opacity=1;
+      },160);
+      dots.forEach((d,i)=>d.classList.toggle('on',i===si));
+    }
+    if(reduced){current=target;draw(true);}
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',()=>draw(true));
+  onScroll();
+  (function loop(){
+    requestAnimationFrame(loop);
+    const r=sec.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)return;
+    if(!reduced){
+      current+=(target-current)*.09;
+      if(Math.abs(target-current)<.01)current=target;
+    }
+    draw();
+  })();
+})();
 </script>
 </body>
 </html>
