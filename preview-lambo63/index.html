@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tecnomar for Lamborghini 63 — For Sale · 3D Tour</title>
+<meta name="description" content="Tecnomar for Lamborghini 63 for sale. Limited to 63 boats worldwide. 4,000 hp, over 60 knots. Interactive 3D tour.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#e10600;--ink:#f6f6f7;--mut:#b9bcc4;--bg:#070708}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:16px clamp(18px,4vw,54px);background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)}
+header img{height:34px}
+header .tag{letter-spacing:.24em;font-size:11px;color:var(--mut)}
+.cta{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;padding:12px 24px;font-weight:800;text-decoration:none;white-space:nowrap}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0;background:url(assets/hero.jpg) center 38%/cover;will-change:transform}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 34%,rgba(0,0,0,.9) 88%)}
+.hero .inner{position:relative;z-index:2;padding:0 clamp(20px,5vw,72px) 8vh;max-width:1000px}
+.rule{width:64px;height:6px;background:var(--red);margin-bottom:20px;transform:skewX(-24deg)}
+.eyebrow{letter-spacing:.3em;font-size:13px;color:#d7d9de;font-weight:700}
+h1{font-size:clamp(44px,8vw,118px);line-height:.98;letter-spacing:-.015em;font-weight:900;font-style:italic;margin:14px 0 18px;text-transform:uppercase}
+.hero p{font-size:clamp(17px,2.2vw,23px);color:#e8e9ec}
+.price{color:#ff2b1f;font-weight:900;font-size:clamp(24px,3.4vw,40px);margin-top:16px;font-style:italic}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;align-items:center}
+.btn{background:var(--red);color:#fff;border-radius:999px;padding:16px 30px;font-weight:800;text-decoration:none}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4)}
+.scrollcue{letter-spacing:.26em;font-size:11px;color:#d7d9de;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.sec{padding:12vh clamp(20px,5vw,72px);max-width:1280px;margin:auto}
+.sec h2{font-size:clamp(34px,5vw,66px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;margin:14px 0 12px}
+.sec>p{color:var(--mut);line-height:1.7;max-width:640px;font-size:16px}
+.stage{position:relative;height:82svh;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.16);margin-top:38px;background:radial-gradient(120% 100% at 50% 0%,#12314d,#050b14 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#gl:active{cursor:grabbing}
+.hud{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 18px;backdrop-filter:blur(10px)}
+.hud b{font-style:italic}
+.hud span{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.views{position:absolute;top:20px;left:20px;z-index:3;display:flex;gap:10px;flex-wrap:wrap}
+.views button{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.views button.on{border-color:#ff2b1f;color:#ff6a5e}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
+.stat{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px;background:#0e0e10}
+.stat b{font-size:clamp(28px,3.4vw,44px);font-weight:900;font-style:italic;color:#fff}
+.stat b em{color:#ff2b1f;font-style:italic}
+.stat span{display:block;color:var(--mut);margin-top:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:34px}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:16px 2px;border-bottom:1px solid rgba(255,255,255,.12)}
+.facts dt{color:var(--mut);font-weight:700}
+.facts dd{text-align:right}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
+.gallery figure{border-radius:22px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.14)}
+.gallery img{width:100%;height:420px;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:16px;bottom:14px;font-weight:800;font-style:italic;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.wide{margin-top:16px;border-radius:22px;overflow:hidden;position:relative}
+.wide img{width:100%;height:52svh;object-fit:cover;display:block}
+.wide figcaption{position:absolute;left:22px;bottom:20px;font-size:clamp(22px,3vw,38px);font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.9)}
+.broker{display:grid;grid-template-columns:380px 1fr;gap:44px;align-items:center;margin-top:38px}
+.broker img{width:100%;height:480px;object-fit:cover;border-radius:26px}
+.broker h3{font-size:clamp(30px,4vw,52px);font-weight:900;font-style:italic;line-height:1.05}
+.broker p{color:var(--mut);line-height:1.75;margin:18px 0;font-size:17px}
+.broker .name{font-size:24px;font-weight:900}
+.broker .role{color:var(--mut);margin:4px 0 18px}
+.phone{color:#ff2b1f;font-size:26px;font-weight:900;text-decoration:none}
+footer{padding:8vh clamp(20px,5vw,72px);border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:16px;align-items:center;color:var(--mut);font-size:13px}
+footer img{height:28px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:300px}.broker{grid-template-columns:1fr}.broker img{height:420px}header .tag{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo-naiam-studio.png" alt="Naiam Studio">
+  <span class="tag">3D YACHT SHOWCASE</span>
+  <a class="cta" href="https://wa.me/491727446118?text=Hello%20Tim%2C%20I%20am%20interested%20in%20the%20Tecnomar%20for%20Lamborghini%2063." target="_blank" rel="noopener">Enquire ↗</a>
+</header>
+
+<section class="hero">
+  <div class="bg" id="heroBg"></div><div class="shade"></div>
+  <div class="inner">
+    <div class="rule"></div>
+    <span class="eyebrow">TECNOMAR FOR</span>
+    <h1>Lamborghini 63</h1>
+    <p>Limited to just 63 boats worldwide. A supercar on water — 4,000 hp and over 60 knots.</p>
+    <p class="price">Price 4.2 million</p>
+    <div class="row">
+      <a class="btn" href="#tour3d">Explore in 3D ↓</a>
+      <a class="btn ghost" href="#inside">Inside the 63</a>
+      <span class="scrollcue">SCROLL ↓</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tour3d">
+  <div class="rule"></div>
+  <span class="eyebrow">INTERACTIVE 3D</span>
+  <h2>Walk around her.</h2>
+  <p>Drag to orbit the 63, pinch or scroll to zoom, or jump between camera views. Built as a real-time 3D showcase by Naiam Studio.</p>
+  <div class="stage">
+    <canvas id="gl"></canvas>
+    <div class="views">
+      <button data-view="orbit" class="on">Orbit</button>
+      <button data-view="bow">Bow</button>
+      <button data-view="stern">Stern</button>
+      <button data-view="top">Top</button>
+      <button id="spinBtn" class="on">⟳ Auto rotate</button>
+    </div>
+    <div class="hud"><b>Tecnomar for Lamborghini 63</b><span>20 m · carbon fibre · twin MAN V12 · drag to explore</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>4,000<em> hp</em></b><span>Twin MAN V12</span></div>
+    <div class="stat"><b>60+<em> kn</em></b><span>Maximum speed</span></div>
+    <div class="stat"><b>20<em> m</em></b><span>Length · 5.42 m beam</span></div>
+    <div class="stat"><b>1<em>/63</em></b><span>Limited edition</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="rule"></div>
+  <span class="eyebrow">KEY FACTS</span>
+  <h2>Numbers that<br>feel like a V12.</h2>
+  <dl class="facts">
+    <div><dt>Length</dt><dd>20 metres</dd></div>
+    <div><dt>Beam</dt><dd>5.42 metres</dd></div>
+    <div><dt>Cabins</dt><dd>2 cabins</dd></div>
+    <div><dt>Guests overnight</dt><dd>4 guests</dd></div>
+    <div><dt>People on board</dt><dd>Up to 12 during the day</dd></div>
+    <div><dt>Crew</dt><dd>2 crew</dd></div>
+    <div><dt>Engines</dt><dd>Twin MAN V12, 2,000 hp each</dd></div>
+    <div><dt>Total power</dt><dd>4,000 hp</dd></div>
+    <div><dt>Maximum speed</dt><dd>Over 60 knots</dd></div>
+    <div><dt>Cruising speed</dt><dd>40 knots</dd></div>
+    <div><dt>Range</dt><dd>240 nautical miles at 40 knots</dd></div>
+    <div><dt>Hull</dt><dd>Carbon fibre</dd></div>
+  </dl>
+  <figure class="wide"><img src="assets/speed.jpg" alt="Lamborghini 63 at speed"><figcaption>40 knots, cruising</figcaption></figure>
+</section>
+
+<section class="sec" id="inside">
+  <div class="rule"></div>
+  <span class="eyebrow">INSIDE THE 63</span>
+  <h2>Racing seats.<br>Pure emotion.</h2>
+  <p>Lamborghini steering wheel, carbon details and two cabins finished like a supercar cockpit.</p>
+  <div class="gallery">
+    <figure><img src="assets/helm.jpg" alt="Helm station"><figcaption>The helm</figcaption></figure>
+    <figure><img src="assets/cabin1.jpg" alt="Owner cabin"><figcaption>Owner cabin</figcaption></figure>
+    <figure><img src="assets/stern.jpg" alt="Stern sundeck"><figcaption>Stern deck</figcaption></figure>
+    <figure><img src="assets/cabin2.jpg" alt="Guest cabin"><figcaption>Guest cabin</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="rule"></div>
+  <span class="eyebrow">PRESENTED BY</span>
+  <div class="broker">
+    <img src="assets/broker.jpg" alt="Tim Rasch, yacht broker">
+    <div>
+      <h3>One of the fastest yachts in her class.</h3>
+      <p>A supercar on water. Sharp lines, red racing seats and a presence nobody forgets.</p>
+      <p class="name">Tim Rasch</p>
+      <p class="role">Yacht Broker</p>
+      <a class="phone" href="tel:+491727446118">+49 172 7446118</a>
+      <div class="row" style="display:flex;gap:14px;margin-top:26px;flex-wrap:wrap">
+        <a class="btn" href="https://wa.me/491727446118?text=Hello%20Tim%2C%20I%20am%20interested%20in%20the%20Tecnomar%20for%20Lamborghini%2063." target="_blank" rel="noopener">WhatsApp Tim ↗</a>
+        <a class="btn ghost" href="#tour3d">Back to 3D tour</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo-naiam-studio.png" alt="Naiam Studio">
+  <span>Interactive 3D showcase by Naiam Studio · naiamstudio.com</span>
+  <span style="margin-left:auto">Tecnomar for Lamborghini 63 · Price 4.2 million</span>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* hero parallax */
+const heroBg=document.getElementById('heroBg');
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  if(y<innerHeight*1.2)heroBg.style.transform=`translateY(${y*.24}px) scale(1.05)`;
+},{passive:true});
+
+/* ---------- 3D yacht ---------- */
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x08182b,70,190);
+const camera=new THREE.PerspectiveCamera(42,1,.1,400);
+camera.position.set(24,10,26);
+const controls=new OrbitControls(camera,canvas);
+controls.target.set(0,1.6,0);
+controls.enableDamping=true;controls.dampingFactor=.06;
+controls.maxPolarAngle=Math.PI*.52;controls.minDistance=13;controls.maxDistance=70;
+controls.autoRotate=true;controls.autoRotateSpeed=.7;
+
+const sun=new THREE.DirectionalLight(0xfff1dd,3.4);
+sun.position.set(-30,36,18);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-30;sun.shadow.camera.right=30;
+sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.bias=-.0004;
+scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfe0ff,0x0a2438,.9));
+const rim=new THREE.DirectionalLight(0x7fb4ff,1.2);rim.position.set(34,14,-30);scene.add(rim);
+
+const red=new THREE.MeshPhysicalMaterial({color:0xc10600,roughness:.22,metalness:.15,clearcoat:1,clearcoatRoughness:.12});
+const black=new THREE.MeshPhysicalMaterial({color:0x0b0c0e,roughness:.3,metalness:.4,clearcoat:.8});
+const glass=new THREE.MeshPhysicalMaterial({color:0x10161d,roughness:.06,metalness:.2,transparent:true,opacity:.82,envMapIntensity:1.6});
+const white=new THREE.MeshStandardMaterial({color:0xe9ebee,roughness:.55});
+const grey=new THREE.MeshStandardMaterial({color:0x9aa0a8,roughness:.6});
+const teak=new THREE.MeshStandardMaterial({color:0xb98a5a,roughness:.8});
+
+const yacht=new THREE.Group();scene.add(yacht);
+
+/* hull from lofted cross-sections: sleek, sharp bow */
+function hullGeometry(){
+  const L=20,B=5.42;
+  const sections=[];
+  const N=26;
+  for(let i=0;i<=N;i++){
+    const t=i/N; /* 0 stern -> 1 bow */
+    const x=-L/2+t*L;
+    const taper=Math.pow(1-Math.pow(Math.max(0,t-.52)/.48,2.1),.62);
+    const half=Math.max(.06,(B/2)*Math.min(1,taper*1.12));
+    const sheer=1.55+Math.pow(t,3)*.95;          /* deck height rises to bow */
+    const keel=-1.05+Math.pow(Math.max(0,t-.6)/.4,2)*1.5;
+    sections.push({x,half,sheer,keel});
+  }
+  const ring=[[-1,1],[-1,.45],[-.82,-.25],[-.45,-.85],[0,-1],[.45,-.85],[.82,-.25],[1,.45],[1,1]];
+  const pos=[],idx=[];
+  sections.forEach(s=>{
+    ring.forEach(([rz,ry])=>{
+      const y=ry>0?s.sheer*ry: s.keel*(-ry)+ (ry===0?0:0);
+      pos.push(s.x, ry>=0? s.sheer*ry : s.keel*Math.abs(ry)+.12*(1-Math.abs(ry)), rz*s.half);
+    });
+  });
+  const R=ring.length;
+  for(let i=0;i<N;i++)for(let j=0;j<R-1;j++){
+    const a=i*R+j,b=a+R;
+    idx.push(a,b,a+1,b,b+1,a+1);
+  }
+  /* stern cap */
+  const base=pos.length/3;
+  pos.push(sections[0].x,.4,0);
+  for(let j=0;j<R-1;j++)idx.push(base,j+1,j);
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(idx);g.computeVertexNormals();
+  return g;
+}
+const hull=new THREE.Mesh(hullGeometry(),red);
+hull.castShadow=true;hull.receiveShadow=true;yacht.add(hull);
+
+/* black side band: slightly inset loft stripe approximated with scaled hull slice */
+const band=new THREE.Mesh(hullGeometry(),black);
+band.scale.set(.995,.62,.995);band.position.y=.78;yacht.add(band);
+
+/* deck */
+function deckShape(scale=1){
+  const s=new THREE.Shape();
+  s.moveTo(-9.7,0);
+  s.quadraticCurveTo(-9.7,2.55,-6,2.62);
+  s.quadraticCurveTo(2,2.6,6.8,1.55);
+  s.quadraticCurveTo(9.6,.7,10.05,0);
+  s.quadraticCurveTo(9.6,-.7,6.8,-1.55);
+  s.quadraticCurveTo(2,-2.6,-6,-2.62);
+  s.quadraticCurveTo(-9.7,-2.55,-9.7,0);
+  const g=new THREE.ExtrudeGeometry(s,{depth:.22,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:2});
+  g.rotateX(-Math.PI/2);
+  const m=new THREE.Mesh(g,white);
+  m.scale.set(scale,1,scale);m.castShadow=true;m.receiveShadow=true;
+  return m;
+}
+const deck=deckShape(.985);deck.position.y=1.72;yacht.add(deck);
+/* foredeck sunpad */
+const forePad=new THREE.Mesh(new THREE.BoxGeometry(4.6,.22,2.7),white);
+forePad.position.set(6.4,2.18,0);forePad.rotation.z=.045;forePad.castShadow=true;yacht.add(forePad);
+[-0.9,0,0.9].forEach(z=>{
+  const stripe=new THREE.Mesh(new THREE.BoxGeometry(3.9,.05,.12),red);
+  stripe.position.set(6.4,2.32,z);stripe.rotation.z=.045;yacht.add(stripe);
+});
+/* aft sundeck tiers */
+[[3.6,2.0,-7.6],[3.0,2.28,-7.9],[2.4,2.52,-8.15]].forEach(([w,y,x],i)=>{
+  const tier=new THREE.Mesh(new THREE.BoxGeometry(w,.26,3.9-i*.55),white);
+  tier.position.set(x,y,0);tier.castShadow=true;yacht.add(tier);
+  [-1.1,0,1.1].forEach(z=>{
+    const stripe=new THREE.Mesh(new THREE.BoxGeometry(w-.7,.05,.1),red);
+    stripe.position.set(x,y+.16,z*(1-i*.14));yacht.add(stripe);
+  });
+});
+/* cockpit seats */
+[-1.25,0,1.25].forEach(z=>{
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(1.5,.9,1.05),black);
+  seat.position.set(-3.4,2.35,z);seat.castShadow=true;yacht.add(seat);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(.32,1.25,1.05),black);
+  back.position.set(-4.05,2.75,z);back.rotation.z=.18;yacht.add(back);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(.06,.7,.12),red);
+  trim.position.set(-4.24,2.85,z);yacht.add(trim);
+});
+/* hardtop canopy: swept black shell */
+const canopyGeo=new THREE.SphereGeometry(6.4,40,20,0,Math.PI*2,0,Math.PI*.42);
+const canopy=new THREE.Mesh(canopyGeo,glass);
+canopy.scale.set(1.05,.42,.46);
+canopy.position.set(.4,2.55,0);
+canopy.rotation.z=-.06;
+canopy.castShadow=true;yacht.add(canopy);
+const roof=new THREE.Mesh(new THREE.SphereGeometry(6.45,40,12,0,Math.PI*2,0,Math.PI*.2),black);
+roof.scale.set(1.05,.42,.46);roof.position.set(.4,2.62,0);roof.rotation.z=-.06;yacht.add(roof);
+/* windshield frame pillars */
+[-1.9,1.9].forEach(z=>{
+  const pillar=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,.18),black);
+  pillar.position.set(3.6,3.15,z);pillar.rotation.z=-.5;yacht.add(pillar);
+});
+/* swim platform teak */
+const platform=new THREE.Mesh(new THREE.BoxGeometry(1.7,.18,4.4),teak);
+platform.position.set(-10.5,1.05,0);platform.castShadow=true;yacht.add(platform);
+/* details: rails, cleats, flag */
+const railMat=new THREE.MeshStandardMaterial({color:0xd7dade,roughness:.3,metalness:.85});
+[-1,1].forEach(side=>{
+  const pts=[];
+  for(let i=0;i<=14;i++){
+    const t=i/14,x=-6+t*14.5;
+    const half=Math.max(.2,2.55*Math.pow(1-Math.pow(Math.max(0,(x/20+.5)-.52)/.48,2.1),.62));
+    pts.push(new THREE.Vector3(x,2.35+Math.pow(x/20+.5,3)*.8,side*(half-.12)));
+  }
+  const rail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.035,6),railMat);
+  yacht.add(rail);
+});
+const mast=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.5),black);
+mast.position.set(-1.6,5.15,0);yacht.add(mast);
+const flag=new THREE.Mesh(new THREE.PlaneGeometry(.85,.5),
+  new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide}));
+flag.position.set(-2.05,5.6,0);yacht.add(flag);
+const flagStripe=new THREE.Mesh(new THREE.PlaneGeometry(.28,.5),
+  new THREE.MeshStandardMaterial({color:0x009246,side:THREE.DoubleSide}));
+flagStripe.position.set(-1.78,5.6,.005);yacht.add(flagStripe);
+const flagStripe2=flagStripe.clone();
+flagStripe2.material=new THREE.MeshStandardMaterial({color:0xce2b37,side:THREE.DoubleSide});
+flagStripe2.position.x=-2.32;yacht.add(flagStripe2);
+
+/* water */
+const waterGeo=new THREE.PlaneGeometry(260,260,110,110);
+const water=new THREE.Mesh(waterGeo,new THREE.MeshPhysicalMaterial({
+  color:0x0a3a5c,roughness:.16,metalness:.1,transparent:true,opacity:.94,envMapIntensity:1.2}));
+water.rotation.x=-Math.PI/2;water.position.y=-.55;water.receiveShadow=true;scene.add(water);
+const waterBase=waterGeo.attributes.position.array.slice();
+/* foam wake ring */
+const foam=new THREE.Mesh(new THREE.RingGeometry(7,13.5,48),
+  new THREE.MeshBasicMaterial({color:0xdff2ff,transparent:true,opacity:.16,side:THREE.DoubleSide}));
+foam.rotation.x=-Math.PI/2;foam.scale.set(1.55,1,1);foam.position.y=-.42;scene.add(foam);
+
+const VIEWS={
+  orbit:[24,10,26],bow:[30,5.5,7],stern:[-29,8,-12],top:[.01,44,.01]
+};
+let camGoal=null;
+document.querySelectorAll('[data-view]').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    camGoal=new THREE.Vector3(...VIEWS[b.dataset.view]);
+  };
+});
+const spinBtn=document.getElementById('spinBtn');
+spinBtn.onclick=()=>{controls.autoRotate=!controls.autoRotate;spinBtn.classList.toggle('on',controls.autoRotate);};
+canvas.addEventListener('pointerdown',()=>{
+  camGoal=null;
+  if(controls.autoRotate){controls.autoRotate=false;spinBtn.classList.remove('on');}
+});
+
+const clock=new THREE.Clock();
+function tick(){
+  requestAnimationFrame(tick);
+  const t=clock.getElapsedTime();
+  yacht.position.y=Math.sin(t*1.1)*.14;
+  yacht.rotation.z=Math.sin(t*.8)*.012;
+  yacht.rotation.x=Math.sin(t*.62)*.008;
+  flag.rotation.y=Math.sin(t*3.2)*.35;
+  const pa=waterGeo.attributes.position;
+  for(let i=0;i<pa.count;i++){
+    const x=waterBase[i*3],y=waterBase[i*3+1];
+    pa.setZ(i,Math.sin(x*.32+t*1.5)*.16+Math.cos(y*.27+t*1.15)*.14);
+  }
+  pa.needsUpdate=true;
+  foam.material.opacity=.12+Math.sin(t*1.8)*.045;
+  foam.scale.set(1.55+Math.sin(t*.9)*.03,1+Math.sin(t*.9)*.02,1);
+  if(camGoal){
+    camera.position.lerp(camGoal,.055);
+    if(camera.position.distanceTo(camGoal)<.15)camGoal=null;
+  }
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  controls.update();
+  renderer.render(scene,camera);
+}
+tick();
+</script>
+</body>
+</html>
