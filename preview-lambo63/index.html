@@ -152,24 +152,28 @@ footer .credit{margin-left:auto;letter-spacing:.08em}
 .seq .stages i.on{background:#ff2b1f;border-color:#ff2b1f;transform:scale(1.5)}
 footer .credit{display:flex;align-items:center;gap:10px}
 footer .credit img{height:30px;width:auto;display:block}
-@media(max-width:760px){.seq .cap{right:20px;bottom:9vh}.seq .stages{display:none}}
+@media(max-width:760px){.seq .cap{left:20px;right:20px;bottom:calc(7vh + env(safe-area-inset-bottom));max-width:none}
+.seq .cap h2{font-size:40px}.seq .cap p{font-size:15px;max-width:34ch}
+.seq .stages{display:none}.seq .seqload{right:20px;bottom:calc(18px + env(safe-area-inset-bottom))}}
 /* ---------- mobile ---------- */
 @media(max-width:1100px){.panel{display:none}.phone-top{display:none}}
 @media(max-width:760px){
- .topbar{padding:14px 16px;gap:10px}
+ .topbar{padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));gap:10px}
  .brand{min-width:0}.brand .name{font-size:15px;letter-spacing:.24em}.brand .sub{display:none}
  .navpill{display:none}
- .enquire{padding:11px 18px}
- .left{top:96px;left:16px;right:16px;max-width:none}
- .left h1{font-size:52px}
+ .enquire{padding:11px 18px;min-height:44px;display:inline-flex;align-items:center}
+ .left{top:calc(88px + env(safe-area-inset-top));left:16px;right:16px;max-width:none}
+ .left h1{font-size:44px}
  .left p{font-size:15px}
  .left .rule{margin:14px 0 12px}
- .spaces{flex-direction:row;flex-wrap:wrap;width:auto;margin-top:18px;gap:8px}
- .spaces button{padding:11px 14px;font-size:11.5px;gap:9px}
- .dock{bottom:76px;padding:12px 18px;font-size:10.5px;gap:12px;max-width:94vw}
- .corner-bl{bottom:20px;left:16px}.corner-br{bottom:24px;right:16px}
- .hotspot span{display:none}
- .exit{top:78px;right:16px}
+ .spaces{display:grid;grid-template-columns:1fr 1fr;width:auto;max-width:none;margin-top:16px;gap:8px}
+ .spaces button{padding:11px 12px;font-size:11px;gap:8px;min-height:44px;letter-spacing:.1em}
+ .dock{bottom:calc(72px + env(safe-area-inset-bottom));padding:12px 16px;font-size:10px;gap:10px;max-width:94vw;letter-spacing:.12em}
+ .corner-bl{bottom:calc(18px + env(safe-area-inset-bottom));left:16px}
+ .corner-br{bottom:calc(22px + env(safe-area-inset-bottom));right:16px}
+ .hotspot{width:44px;height:44px;justify-content:center}
+ .hotspot span{display:none}.hotspot::before{display:none}
+ .exit{top:calc(72px + env(safe-area-inset-top));right:16px;min-height:44px}
  .stats{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}
  .gallery{grid-template-columns:1fr 1fr}.gallery img{height:300px}
  .broker{grid-template-columns:1fr}.broker img{height:420px}
@@ -474,11 +478,31 @@ const VIEWS={
   guest:  {pos:[-8.3,.82,1.28], tgt:[-5.1,-.25,-.25],fov:72,inside:true}
 };
 let camGoal=null,tgtGoal=null,current='orbit',inside=false;
+/* Mobile portrait (390x844, aspect .462): vertical FOV 42 gives only ~20deg
+   horizontal FOV -> yacht cropped/zoomed. Widen FOV + dolly back by aspect:
+   exterior fov 62, distance x clamp(.72/aspect,1,1.65)=x1.56 at .462
+   (dist 25.2->39.3, visible width at target ~21.7m vs ~16m projected yacht).
+   Interiors fov 88 + small pull-back. Desktop (aspect>=.75) unchanged. */
+function adjustView(v){
+  const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+  if(aspect>=.75)return v;
+  const tgt=[...v.tgt];let s,fov;
+  if(v.inside){fov=88;s=current==='helm'?1.18:1.05;}
+  else{fov=62;s=Math.min(1.65,Math.max(1,.72/aspect));tgt[1]+=1.2;}
+  const pos=v.pos.map((c,i)=>tgt[i]+(c-v.tgt[i])*s);
+  return {...v,pos,tgt,fov};
+}
+let wasPortrait=innerWidth/Math.max(1,innerHeight)<.75;
+addEventListener('resize',()=>{
+  const p=innerWidth/Math.max(1,innerHeight)<.75;
+  if(p!==wasPortrait){wasPortrait=p;goView(current);}
+});
 const fade=document.getElementById('fade');
 const dockHint=document.getElementById('dockHint');
 function goView(name){
-  const v=VIEWS[name];if(!v)return;
+  if(!VIEWS[name])return;
   current=name;
+  const v=adjustView(VIEWS[name]);
   const toInside=!!v.inside;
   document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===name));
   document.querySelectorAll('[data-nav]').forEach(b=>
@@ -565,6 +589,11 @@ function tick(){
   renderer.render(scene,camera);
   placeHotspots();
 }
+if(innerWidth/Math.max(1,innerHeight)<.75){
+  const v=adjustView(VIEWS.orbit);
+  camera.position.set(...v.pos);controls.target.set(...v.tgt);
+  camera.fov=v.fov;camera.updateProjectionMatrix();
+}
 tick();
 
 /* ---------- scroll frame sequence (108 fotogramas) ---------- */
@@ -621,9 +650,26 @@ tick();
       }
     }
     if(!img||!img.naturalWidth)return;
-    const scale=Math.max(cv.width/img.naturalWidth,cv.height/img.naturalHeight);
-    const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
-    ctx.drawImage(img,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);
+    if(cv.width/cv.height<.8){
+      /* Portrait: 16:9 frame contain (full boat, no zoom crop) over blurred cover backdrop */
+      const bs=Math.max(cv.width/img.naturalWidth,cv.height/img.naturalHeight);
+      ctx.save();
+      try{ctx.filter='blur(28px) brightness(.5) saturate(1.1)';}catch(e){}
+      ctx.drawImage(img,(cv.width-img.naturalWidth*bs)/2,(cv.height-img.naturalHeight*bs)/2,
+        img.naturalWidth*bs,img.naturalHeight*bs);
+      ctx.restore();
+      ctx.fillStyle='rgba(4,8,14,.35)';ctx.fillRect(0,0,cv.width,cv.height);
+      const dw=cv.width,dh=dw*img.naturalHeight/img.naturalWidth;
+      const dy=cv.height*.30-dh/2;
+      ctx.save();
+      ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=40;ctx.shadowOffsetY=14;
+      ctx.drawImage(img,0,dy,dw,dh);
+      ctx.restore();
+    }else{
+      const scale=Math.max(cv.width/img.naturalWidth,cv.height/img.naturalHeight);
+      const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+      ctx.drawImage(img,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);
+    }
   }
   function onScroll(){
     const r=sec.getBoundingClientRect();
