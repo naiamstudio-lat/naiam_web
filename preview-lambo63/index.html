@@ -79,8 +79,8 @@ padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.16em;white-space
 background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px 24px;
 backdrop-filter:blur(18px);transition:opacity .4s,transform .4s}
 .panel svg{width:100%;height:238px;display:block}
-.tabs{display:flex;gap:22px;margin-top:14px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:12px}
-.tabs button{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--mut);padding-bottom:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:12px}
+.tabs button{font-size:11px;font-weight:700;letter-spacing:.1em;white-space:nowrap;color:var(--mut);padding-bottom:2px}
 .tabs button.on{color:#fff;box-shadow:0 2px 0 var(--red)}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:22px}
 .specs b{font-size:31px;font-weight:800;letter-spacing:.01em}
@@ -639,7 +639,7 @@ function goView(name){
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   if(window.__setPanel)window.__setPanel(b.dataset.view);
-  if(b.dataset.view==='sundeck'){if(inside)goView('orbit');if(window.__rotTo)window.__rotTo(72);return;}
+  if(b.dataset.view==='sundeck'){if(inside)goView('orbit');if(window.__rotTo)window.__rotTo(48);return;}
   goView(b.dataset.view);
 });
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>goView(b.dataset.nav));
@@ -728,16 +728,16 @@ function tick(){
 tick();
 
 
-/* ---------- photoreal rotation hero (96 interpolated frames) ---------- */
+/* ---------- photoreal rotation hero (64 sharp frames, hold+quick transition) ---------- */
 (function(){
-  const TOTAL=96, cv=document.getElementById('rotCanvas'), ctx=cv.getContext('2d');
+  const TOTAL=64, cv=document.getElementById('rotCanvas'), ctx=cv.getContext('2d');
   const frames=new Array(TOTAL), loaded=new Array(TOTAL).fill(false);
-  let angle=0, vel=0, dragging=false, interacted=false, lastX=0, lastT=0, shown=-1;
+  let angle=0, vel=0, dragging=false, interacted=false, lastX=0, lastT=0, shown=-1, idleSince=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function src(i){return 'rot/f'+String(i).padStart(3,'0')+'.webp';}
   /* load order: keyframes first, then stride fill */
-  const order=[0,24,48,72];
-  for(let st=12;st>=1;st=Math.floor(st/2))for(let i=0;i<TOTAL;i+=st)if(!order.includes(i))order.push(i);
+  const order=[0,16,32,48];
+  for(let st=8;st>=1;st=Math.floor(st/2))for(let i=0;i<TOTAL;i+=st)if(!order.includes(i))order.push(i);
   let oi=0;
   function loadNext(){
     if(oi>=order.length)return;
@@ -757,8 +757,10 @@ tick();
   function draw(force){
     const idx=((Math.round(angle)%TOTAL)+TOTAL)%TOTAL;
     const use=nearest(idx); if(use<0)return;
-    const r=cv.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
-    const W=Math.round(r.width*dpr), H=Math.round(r.height*dpr);
+    const r=cv.getBoundingClientRect();
+    const scale=Math.min(1,1600/Math.max(1,r.width));
+    const W=Math.round(r.width*scale), H=Math.round(r.height*scale);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
     if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;force=true;}
     if(use===shown&&!force)return; shown=use;
     const im=frames[use];
@@ -768,7 +770,7 @@ tick();
       ctx.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);
       ctx.filter='none';
       const w=W, h=W*im.height/im.width, y=H*.34-h/2;
-      ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=40*dpr;
+      ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=40;
       ctx.drawImage(im,0,y,w,h); ctx.shadowBlur=0;
     }else{
       const s=Math.max(W/im.width,H/im.height);
@@ -785,7 +787,7 @@ tick();
   window.__rotPlace=function(els){
     const r=cv.getBoundingClientRect(), portrait=r.width/r.height<.75;
     const fh=portrait?r.width*9/16:r.height, fy=portrait?r.height*.34-fh/2:0;
-    const t=((angle%TOTAL)+TOTAL)%TOTAL/24, seg=Math.floor(t)%4, f=t-Math.floor(t);
+    const t=((angle%TOTAL)+TOTAL)%TOTAL/16, seg=Math.floor(t)%4, f=t-Math.floor(t);
     els.forEach(el=>{
       const a=ANCH[el.dataset.anchor]; if(!a)return;
       const p=a[seg], q=a[(seg+1)%4];
@@ -798,20 +800,20 @@ tick();
   };
   window.__rotTo=function(target){interacted=true;
     let d=((target-angle)%TOTAL+TOTAL)%TOTAL; if(d>TOTAL/2)d-=TOTAL; vel=d/28;};
-  cv.addEventListener('pointerdown',e=>{dragging=true;interacted=true;lastX=e.clientX;lastT=performance.now();vel=0;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointerdown',e=>{dragging=true;interacted=true;idleSince=0;lastX=e.clientX;lastT=performance.now();vel=0;cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointermove',e=>{if(!dragging)return;
     const now=performance.now(), dx=e.clientX-lastX;
     angle-=dx*(TOTAL/Math.max(320,cv.clientWidth));
     vel=-dx*(TOTAL/Math.max(320,cv.clientWidth))/Math.max(8,now-lastT)*16;
     lastX=e.clientX;lastT=now;});
-  const end=()=>{dragging=false;};
+  const end=()=>{dragging=false;idleSince=performance.now();};
   cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
   (function loop(){
     requestAnimationFrame(loop);
     if(document.body.classList.contains('inside'))return;
     if(!dragging){
-      if(Math.abs(vel)>.02){angle+=vel;vel*=.94;}
-      else if(!interacted&&!reduced)angle+=TOTAL/(24*60); /* slow auto-rotate */
+      if(Math.abs(vel)>.02){angle+=vel;vel*=.92;if(Math.abs(vel)<=.02){vel=0;angle=Math.round(angle);}}
+      else if(!reduced&&(!interacted||performance.now()-idleSince>4000))angle+=TOTAL/(36*60);
     }
     draw(false);
     if(window.__rotPlace)window.__rotPlace([...document.querySelectorAll('.hotspot')]);
