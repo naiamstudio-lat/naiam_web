@@ -18,6 +18,15 @@ a{color:inherit}
 .stage{position:relative;height:100svh;min-height:560px;overflow:hidden;
 background:linear-gradient(180deg,#2b3a4d 0%,#7d8ea3 26%,#c9a582 38%,#274b66 46%,#0a2c48 72%,#061c30 100%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#rotCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:grab;touch-action:pan-y;transition:opacity .45s}
+#rotCanvas:active{cursor:grabbing}
+body.inside #rotCanvas{opacity:0;pointer-events:none}
+.panel .deckwrap{display:none}.panel.plan .deckwrap{display:block}
+.panel.plan .specs,.panel.plan .fullspecs{display:none}
+.panel .enterbtn{display:none;width:100%;margin-top:16px;background:linear-gradient(120deg,#f0140a,#c10500);color:#fff;border-radius:10px;padding:14px;font-weight:800;letter-spacing:.14em;font-size:12.5px;min-height:44px}
+.panel.plan .enterbtn{display:block}
+.panel .planname{font-size:12px;letter-spacing:.24em;color:var(--cyan);font-weight:800;margin-top:12px}
+#panelToggle{display:none;position:absolute;right:16px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:16;background:var(--glass);border:1px solid var(--cyan);border-radius:999px;padding:12px 18px;font-size:11px;font-weight:800;letter-spacing:.16em;backdrop-filter:blur(12px);min-height:44px}
 #gl:active{cursor:grabbing}
 .vignette{position:absolute;inset:0;pointer-events:none;z-index:2;
 background:linear-gradient(180deg,rgba(3,6,10,.55),transparent 22%,transparent 72%,rgba(3,6,10,.55)),
@@ -168,7 +177,11 @@ footer .credit img{height:30px;width:auto;display:block}
 .seq .cap h2{font-size:40px}.seq .cap p{font-size:15px;max-width:34ch}
 .seq .stages{display:none}.seq .seqload{right:20px;bottom:calc(18px + env(safe-area-inset-bottom))}}
 /* ---------- mobile ---------- */
-@media(max-width:1100px){.panel{display:none}.phone-top{display:none}}
+@media(max-width:1100px){.phone-top{display:none}
+.panel{display:none;top:auto;bottom:calc(170px + env(safe-area-inset-bottom));right:16px;left:16px;width:auto;max-height:52svh;overflow:auto}
+.panel.open{display:block}
+#panelToggle{display:block}
+body.inside #panelToggle{display:none}}
 @media(max-width:760px){
  .topbar{padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));gap:10px}
  .brand{min-width:0}.brand .name{font-size:15px;letter-spacing:.24em}.brand .sub{display:none}
@@ -197,6 +210,7 @@ footer .credit img{height:30px;width:auto;display:block}
 <!-- ============ FIRST SCREEN: immersive 3D stage ============ -->
 <section class="stage" id="top">
   <canvas id="gl"></canvas>
+  <canvas id="rotCanvas" aria-label="Drag to rotate the Lamborghini 63"></canvas>
   <div class="vignette"></div>
   <div id="fade"></div>
   <div id="loadOverlay" role="status" aria-live="polite">
@@ -242,31 +256,42 @@ footer .credit img{height:30px;width:auto;display:block}
   <button class="hotspot" data-view="guest" data-anchor="guest"><i></i><span>GUEST CABIN</span></button>
   <button class="hotspot" data-view="sundeck" data-anchor="sundeck"><i></i><span>SUNDECK</span></button>
 
-  <aside class="panel" aria-label="Deck plan and highlights">
+  <aside class="panel" id="sidePanel" aria-label="Specs and deck plan">
+    <div class="tabs" id="panelTabs">
+      <button data-tab="specs" class="on">SPECS</button>
+      <button data-tab="helm">HELM</button>
+      <button data-tab="cabin">OWNER</button>
+      <button data-tab="guest">GUEST</button>
+      <button data-tab="sundeck">SUNDECK</button>
+    </div>
+    <div class="deckwrap">
     <svg viewBox="0 0 200 300" fill="none" stroke="rgba(190,225,245,.75)" stroke-width="1.6" aria-hidden="true">
       <path d="M100 8 C128 40 140 96 138 160 C136 224 128 268 118 292 L82 292 C72 268 64 224 62 160 C60 96 72 40 100 8 Z"/>
       <path d="M100 26 C118 52 126 92 125 128 L75 128 C74 92 82 52 100 26 Z" stroke="rgba(190,225,245,.4)"/>
       <rect x="76" y="140" width="48" height="34" rx="6" stroke="rgba(190,225,245,.45)"/>
       <rect x="72" y="186" width="56" height="46" rx="8" stroke="rgba(190,225,245,.45)"/>
       <path d="M70 244 h60 M74 266 h52" stroke="rgba(190,225,245,.4)"/>
+      <rect id="zone-helm" x="72" y="92" width="56" height="42" rx="8" fill="rgba(84,224,255,.35)" stroke="#54e0ff" style="display:none"/>
+      <rect id="zone-cabin" x="70" y="182" width="60" height="54" rx="8" fill="rgba(84,224,255,.35)" stroke="#54e0ff" style="display:none"/>
+      <rect id="zone-guest" x="74" y="136" width="52" height="40" rx="8" fill="rgba(84,224,255,.35)" stroke="#54e0ff" style="display:none"/>
+      <rect id="zone-sundeck" x="68" y="240" width="64" height="48" rx="8" fill="rgba(84,224,255,.35)" stroke="#54e0ff" style="display:none"/>
       <circle cx="100" cy="112" r="4" fill="#54e0ff" stroke="none"/>
       <circle cx="100" cy="209" r="4" fill="#54e0ff" stroke="none"/>
       <circle cx="100" cy="255" r="4" fill="#54e0ff" stroke="none"/>
     </svg>
-    <div class="tabs">
-      <button data-view="helm" class="on">HELM</button>
-      <button data-view="cabin">OWNER</button>
-      <button data-view="guest">GUEST</button>
+    <p class="planname" id="planName">HELM</p>
+    <button class="enterbtn" id="enterBtn" type="button">ENTER THIS SPACE →</button>
     </div>
     <div class="specs">
-      <div><b>4000 <small>HP</small></b><span>POWER</span></div>
-      <div><b>60+</b><span>KNOTS</span></div>
+      <div><b>4,000 <small>HP</small></b><span>TOTAL POWER</span></div>
+      <div><b>OVER 60</b><span>KNOTS · MAX SPEED</span></div>
       <div><b>20 <small>M</small></b><span>LENGTH</span></div>
       <div class="price"><span style="margin:0 0 4px">PRICE</span><b>4.2 <small>MILLION</small></b></div>
     </div>
     <a class="fullspecs" href="#facts">VIEW FULL SPECS <span>→</span></a>
   </aside>
 
+  <button id="panelToggle" type="button" aria-expanded="false">SPECS / PLAN</button>
   <button class="exit" id="exitBtn">✕ EXIT INTERIOR</button>
 
   <div class="dock"><span>⟳&ensp;DRAG TO ROTATE 360</span><span class="sep"></span><span id="dockHint">CLICK A SPACE TO ENTER</span></div>
@@ -612,7 +637,11 @@ function goView(name){
   dockHint.textContent=inside?'DRAG TO LOOK AROUND':'CLICK A SPACE TO ENTER';
   stage.scrollIntoView({behavior:'smooth'});
 }
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>goView(b.dataset.view));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+  if(window.__setPanel)window.__setPanel(b.dataset.view);
+  if(b.dataset.view==='sundeck'){if(inside)goView('orbit');if(window.__rotTo)window.__rotTo(72);return;}
+  goView(b.dataset.view);
+});
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>goView(b.dataset.nav));
 document.getElementById('exitBtn').onclick=()=>goView('orbit');
 addEventListener('keydown',e=>{if(e.key==='Escape'&&inside)goView('orbit');});
@@ -631,6 +660,7 @@ const hotspotEls=[...document.querySelectorAll('.hotspot')];
 const proj=new THREE.Vector3();
 const camDir=new THREE.Vector3(),toAnchor=new THREE.Vector3();
 function placeHotspots(){
+  if(!inside&&window.__rotPlace){window.__rotPlace(hotspotEls);return;}
   const r=stage.getBoundingClientRect();
   camera.getWorldDirection(camDir);
   hotspotEls.forEach(el=>{
@@ -696,6 +726,119 @@ function tick(){
   camera.fov=v.fov;camera.updateProjectionMatrix();
 }
 tick();
+
+
+/* ---------- photoreal rotation hero (96 interpolated frames) ---------- */
+(function(){
+  const TOTAL=96, cv=document.getElementById('rotCanvas'), ctx=cv.getContext('2d');
+  const frames=new Array(TOTAL), loaded=new Array(TOTAL).fill(false);
+  let angle=0, vel=0, dragging=false, interacted=false, lastX=0, lastT=0, shown=-1;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function src(i){return 'rot/f'+String(i).padStart(3,'0')+'.webp';}
+  /* load order: keyframes first, then stride fill */
+  const order=[0,24,48,72];
+  for(let st=12;st>=1;st=Math.floor(st/2))for(let i=0;i<TOTAL;i+=st)if(!order.includes(i))order.push(i);
+  let oi=0;
+  function loadNext(){
+    if(oi>=order.length)return;
+    const i=order[oi++], im=new Image();
+    im.onload=()=>{frames[i]=im;loaded[i]=true;if(shown<0){draw(true);
+      document.body.classList.add('ready');
+      document.getElementById('badgeText').textContent='3D ACTIVE';
+      document.getElementById('badgeDot').classList.remove('loading');
+      const ov=document.getElementById('loadOverlay');ov.classList.add('gone');
+      setTimeout(()=>{ov.style.display='none';document.getElementById('loadwrap').style.opacity=0;},650);}
+      loadNext();};
+    im.onerror=loadNext; im.src=src(i);
+  }
+  loadNext(); loadNext(); loadNext();
+  function nearest(i){for(let d=0;d<TOTAL;d++){const a=(i+d)%TOTAL,b=(i-d+TOTAL)%TOTAL;
+    if(loaded[a])return a; if(loaded[b])return b;} return -1;}
+  function draw(force){
+    const idx=((Math.round(angle)%TOTAL)+TOTAL)%TOTAL;
+    const use=nearest(idx); if(use<0)return;
+    const r=cv.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
+    const W=Math.round(r.width*dpr), H=Math.round(r.height*dpr);
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;force=true;}
+    if(use===shown&&!force)return; shown=use;
+    const im=frames[use];
+    if(r.width/r.height<.75){ /* portrait: blurred cover backdrop + contain, no zoom crop */
+      ctx.filter='blur(28px) brightness(.55)';
+      const s=Math.max(W/im.width,H/im.height)*1.15;
+      ctx.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);
+      ctx.filter='none';
+      const w=W, h=W*im.height/im.width, y=H*.34-h/2;
+      ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=40*dpr;
+      ctx.drawImage(im,0,y,w,h); ctx.shadowBlur=0;
+    }else{
+      const s=Math.max(W/im.width,H/im.height);
+      ctx.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);
+    }
+  }
+  /* hotspot anchors % of frame at keyframes 0 side / 24 bow / 48 opposite / 72 aerial */
+  const ANCH={
+    helm:   [[66,34],[48,32],[40,62],[58,50]],
+    cabin:  [[74,47],[60,45],[58,60],[69,42]],
+    guest:  [[38,47],[34,43],[27,71],[42,59]],
+    sundeck:[[29,35],[25,39],[13,77],[29,65]]
+  };
+  window.__rotPlace=function(els){
+    const r=cv.getBoundingClientRect(), portrait=r.width/r.height<.75;
+    const fh=portrait?r.width*9/16:r.height, fy=portrait?r.height*.34-fh/2:0;
+    const t=((angle%TOTAL)+TOTAL)%TOTAL/24, seg=Math.floor(t)%4, f=t-Math.floor(t);
+    els.forEach(el=>{
+      const a=ANCH[el.dataset.anchor]; if(!a)return;
+      const p=a[seg], q=a[(seg+1)%4];
+      const x=p[0]+(q[0]-p[0])*f, y=p[1]+(q[1]-p[1])*f;
+      el.style.left=(x/100*r.width)+'px';
+      el.style.top=(fy+y/100*fh)+'px';
+      el.style.transform='translate(-50%,-50%)';
+      el.style.visibility='visible'; el.style.pointerEvents='auto';
+    });
+  };
+  window.__rotTo=function(target){interacted=true;
+    let d=((target-angle)%TOTAL+TOTAL)%TOTAL; if(d>TOTAL/2)d-=TOTAL; vel=d/28;};
+  cv.addEventListener('pointerdown',e=>{dragging=true;interacted=true;lastX=e.clientX;lastT=performance.now();vel=0;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!dragging)return;
+    const now=performance.now(), dx=e.clientX-lastX;
+    angle-=dx*(TOTAL/Math.max(320,cv.clientWidth));
+    vel=-dx*(TOTAL/Math.max(320,cv.clientWidth))/Math.max(8,now-lastT)*16;
+    lastX=e.clientX;lastT=now;});
+  const end=()=>{dragging=false;};
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(document.body.classList.contains('inside'))return;
+    if(!dragging){
+      if(Math.abs(vel)>.02){angle+=vel;vel*=.94;}
+      else if(!interacted&&!reduced)angle+=TOTAL/(24*60); /* slow auto-rotate */
+    }
+    draw(false);
+    if(window.__rotPlace)window.__rotPlace([...document.querySelectorAll('.hotspot')]);
+  })();
+  addEventListener('resize',()=>draw(true));
+  /* ----- right panel: specs <-> deck plan per space ----- */
+  const panel=document.getElementById('sidePanel');
+  const NAMES={helm:'HELM',cabin:'OWNER CABIN',guest:'GUEST CABIN',sundeck:'SUNDECK'};
+  let panelSpace='helm';
+  window.__setPanel=function(name){
+    if(name==='specs'){panel.classList.remove('plan');}
+    else{panelSpace=name;panel.classList.add('plan');
+      document.getElementById('planName').textContent=NAMES[name]||'';
+      ['helm','cabin','guest','sundeck'].forEach(z=>{
+        document.getElementById('zone-'+z).style.display=z===name?'block':'none';});}
+    document.querySelectorAll('#panelTabs button').forEach(b=>
+      b.classList.toggle('on',b.dataset.tab===name));
+  };
+  document.querySelectorAll('#panelTabs button').forEach(b=>
+    b.onclick=()=>window.__setPanel(b.dataset.tab));
+  document.getElementById('enterBtn').onclick=()=>{
+    const btn=document.querySelector('.spaces button[data-view="'+panelSpace+'"]');
+    if(btn)btn.click();};
+  const tog=document.getElementById('panelToggle');
+  tog.onclick=()=>{const open=panel.classList.toggle('open');
+    tog.setAttribute('aria-expanded',open);};
+})();
 
 /* ---------- scroll frame sequence (108 fotogramas) ---------- */
 (function(){
