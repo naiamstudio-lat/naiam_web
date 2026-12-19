@@ -96,7 +96,7 @@ footer img{height:28px}
   <div class="rule"></div>
   <span class="eyebrow">INTERACTIVE 3D</span>
   <h2>Walk around her.</h2>
-  <p>Drag to orbit the 63, pinch or scroll to zoom, or jump between camera views. Built as a real-time 3D showcase by Naiam Studio.</p>
+  <p>Drag to orbit the 63, then step inside: helm station, owner cabin and guest cabin, modeled in Blender from the listing photos. Real-time 3D showcase by Naiam Studio.</p>
   <div class="stage">
     <canvas id="gl"></canvas>
     <div class="views">
@@ -104,9 +104,13 @@ footer img{height:28px}
       <button data-view="bow">Bow</button>
       <button data-view="stern">Stern</button>
       <button data-view="top">Top</button>
+      <button data-view="helm">⚓ Helm</button>
+      <button data-view="cabin">Owner cabin</button>
+      <button data-view="guest">Guest cabin</button>
       <button id="spinBtn" class="on">⟳ Auto rotate</button>
     </div>
-    <div class="hud"><b>Tecnomar for Lamborghini 63</b><span>20 m · carbon fibre · twin MAN V12 · drag to explore</span></div>
+    <div class="hud"><b>Tecnomar for Lamborghini 63</b><span>Loading 3D yacht…</span></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.15);z-index:4;transition:opacity .5s"><div id="loadbar" style="height:100%;width:0;background:#e10600;transition:width .3s"></div></div>
   </div>
   <div class="stats">
     <div class="stat"><b>4,000<em> hp</em></b><span>Twin MAN V12</span></div>
@@ -181,6 +185,7 @@ footer img{height:28px}
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* hero parallax */
@@ -190,243 +195,122 @@ addEventListener('scroll',()=>{
   if(y<innerHeight*1.2)heroBg.style.transform=`translateY(${y*.24}px) scale(1.05)`;
 },{passive:true});
 
-/* ---------- 3D yacht ---------- */
+/* ---------- Blender GLB yacht: exterior + interior ---------- */
 const canvas=document.getElementById('gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.32;
+renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
-scene.fog=new THREE.Fog(0x9fc4e4,90,240);
-scene.background=new THREE.Color(0x8fb8dd);
-const camera=new THREE.PerspectiveCamera(42,1,.1,400);
-camera.position.set(24,10,26);
+scene.fog=new THREE.Fog(0x9fc4e4,90,260);
+const camera=new THREE.PerspectiveCamera(42,1,.05,500);
+camera.position.set(23,11,25);
 const controls=new OrbitControls(camera,canvas);
-controls.target.set(0,1.6,0);
+controls.target.set(0,1.5,0);
 controls.enableDamping=true;controls.dampingFactor=.06;
-controls.maxPolarAngle=Math.PI*.52;controls.minDistance=13;controls.maxDistance=70;
-controls.autoRotate=true;controls.autoRotateSpeed=.7;
+controls.maxPolarAngle=Math.PI*.54;controls.minDistance=1.2;controls.maxDistance=75;
+controls.autoRotate=true;controls.autoRotateSpeed=.65;
 
-const sun=new THREE.DirectionalLight(0xfff1dd,3.4);
-sun.position.set(-30,36,18);sun.castShadow=true;
+const sun=new THREE.DirectionalLight(0xfff1dd,3.2);
+sun.position.set(-30,38,20);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-30;sun.shadow.camera.right=30;
-sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.bias=-.0004;
+sun.shadow.camera.left=-28;sun.shadow.camera.right=28;
+sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;sun.shadow.bias=-.0004;
 scene.add(sun);
-scene.add(new THREE.HemisphereLight(0xbfe0ff,0x0a2438,.9));
-const rim=new THREE.DirectionalLight(0x7fb4ff,1.2);rim.position.set(34,14,-30);scene.add(rim);
-
-const red=new THREE.MeshPhysicalMaterial({color:0xd10700,roughness:.16,metalness:.1,clearcoat:1,clearcoatRoughness:.08,flatShading:true,envMapIntensity:1.25});
-const black=new THREE.MeshPhysicalMaterial({color:0x0b0c0e,roughness:.3,metalness:.4,clearcoat:.8});
-const glass=new THREE.MeshPhysicalMaterial({color:0x10161d,roughness:.06,metalness:.2,transparent:true,opacity:.82,envMapIntensity:1.6});
-const white=new THREE.MeshStandardMaterial({color:0xe9ebee,roughness:.55});
-const grey=new THREE.MeshStandardMaterial({color:0x9aa0a8,roughness:.6});
-const teak=new THREE.MeshStandardMaterial({color:0xb98a5a,roughness:.8});
-
-const yacht=new THREE.Group();yacht.scale.set(1.22,.92,.94);scene.add(yacht);
-
-/* hull from lofted cross-sections: sleek, sharp bow */
-function hullGeometry(){
-  const L=20,B=5.42;
-  const sections=[];
-  const N=26;
-  for(let i=0;i<=N;i++){
-    const t=i/N; /* 0 stern -> 1 bow */
-    const x=-L/2+t*L;
-    const taper=Math.pow(1-Math.pow(Math.max(0,t-.46)/.54,2.4),.55);
-    const half=Math.max(.06,(B/2)*Math.min(1,taper*1.12));
-    const sheer=1.28+Math.pow(t,3)*.72;          /* deck height rises to bow */
-    const keel=-1.05+Math.pow(Math.max(0,t-.6)/.4,2)*1.5;
-    sections.push({x,half,sheer,keel});
-  }
-  const ring=[[-1,1],[-1,.45],[-.82,-.25],[-.45,-.85],[0,-1],[.45,-.85],[.82,-.25],[1,.45],[1,1]];
-  const pos=[],idx=[];
-  sections.forEach(s=>{
-    ring.forEach(([rz,ry])=>{
-      const y=ry>0?s.sheer*ry: s.keel*(-ry)+ (ry===0?0:0);
-      pos.push(s.x, ry>=0? s.sheer*ry : s.keel*Math.abs(ry)+.12*(1-Math.abs(ry)), rz*s.half);
-    });
-  });
-  const R=ring.length;
-  for(let i=0;i<N;i++)for(let j=0;j<R-1;j++){
-    const a=i*R+j,b=a+R;
-    idx.push(a,b,a+1,b,b+1,a+1);
-  }
-  /* stern cap */
-  const base=pos.length/3;
-  pos.push(sections[0].x,.4,0);
-  for(let j=0;j<R-1;j++)idx.push(base,j+1,j);
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  g.setIndex(idx);g.computeVertexNormals();
-  return g;
-}
-const hull=new THREE.Mesh(hullGeometry(),red);
-hull.castShadow=true;hull.receiveShadow=true;yacht.add(hull);
-
-/* black side band: slightly inset loft stripe approximated with scaled hull slice */
-const band=new THREE.Mesh(hullGeometry(),black);
-band.scale.set(.995,.62,.995);band.position.y=.78;yacht.add(band);
-
-/* deck */
-function deckShape(scale=1){
-  const s=new THREE.Shape();
-  s.moveTo(-9.7,0);
-  s.quadraticCurveTo(-9.7,2.55,-6,2.62);
-  s.quadraticCurveTo(2,2.6,6.8,1.55);
-  s.quadraticCurveTo(9.6,.7,10.05,0);
-  s.quadraticCurveTo(9.6,-.7,6.8,-1.55);
-  s.quadraticCurveTo(2,-2.6,-6,-2.62);
-  s.quadraticCurveTo(-9.7,-2.55,-9.7,0);
-  const g=new THREE.ExtrudeGeometry(s,{depth:.22,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:2});
-  g.rotateX(-Math.PI/2);
-  const m=new THREE.Mesh(g,white);
-  m.scale.set(scale,1,scale);m.castShadow=true;m.receiveShadow=true;
-  return m;
-}
-const deck=deckShape(.985);deck.position.y=1.42;yacht.add(deck);
-/* foredeck sunpad */
-const forePad=new THREE.Mesh(new THREE.BoxGeometry(4.6,.22,2.7),white);
-forePad.position.set(6.4,1.86,0);forePad.rotation.z=.045;forePad.castShadow=true;yacht.add(forePad);
-[-0.9,0,0.9].forEach(z=>{
-  const stripe=new THREE.Mesh(new THREE.BoxGeometry(3.9,.05,.12),red);
-  stripe.position.set(6.4,2.0,z);stripe.rotation.z=.045;yacht.add(stripe);
+scene.add(new THREE.HemisphereLight(0xbfe0ff,0x0a2438,.75));
+/* warm interior practicals */
+[[5.1,1.1,0,14],[-6.3,1.1,0,11],[-.5,3.3,0,7]].forEach(([x,y,z,i])=>{
+  const p=new THREE.PointLight(0xffc98a,i,9,1.8);
+  p.position.set(x,y,z);scene.add(p);
 });
-/* aft sundeck tiers */
-[[3.6,2.0,-7.6],[3.0,2.28,-7.9],[2.4,2.52,-8.15]].forEach(([w,y,x],i)=>{
-  const tier=new THREE.Mesh(new THREE.BoxGeometry(w,.26,3.9-i*.55),white);
-  tier.position.set(x,y,0);tier.castShadow=true;yacht.add(tier);
-  [-1.1,0,1.1].forEach(z=>{
-    const stripe=new THREE.Mesh(new THREE.BoxGeometry(w-.7,.05,.1),red);
-    stripe.position.set(x,y+.16,z*(1-i*.14));yacht.add(stripe);
-  });
-});
-/* cockpit tub, console, wheel */
-const tub=new THREE.Mesh(new THREE.BoxGeometry(6.4,.5,4.1),black);
-tub.position.set(-1.6,1.78,0);yacht.add(tub);
-const console_=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.15,3.4),black);
-console_.position.set(1.15,2.35,0);console_.rotation.z=-.22;yacht.add(console_);
-const screen=new THREE.Mesh(new THREE.BoxGeometry(.08,.62,1.7),
-  new THREE.MeshStandardMaterial({color:0x0a1622,emissive:0x1d5f8a,emissiveIntensity:1.4}));
-screen.position.set(.72,2.78,0);screen.rotation.z=-.22;yacht.add(screen);
-const wheel=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,10,28),black);
-wheel.position.set(.45,2.62,-.85);wheel.rotation.y=Math.PI/2;wheel.rotation.x=.35;yacht.add(wheel);
-/* cockpit seats */
-[-1.25,0,1.25].forEach(z=>{
-  const seat=new THREE.Mesh(new THREE.BoxGeometry(1.5,.9,1.05),black);
-  seat.position.set(-3.4,2.35,z);seat.castShadow=true;yacht.add(seat);
-  const back=new THREE.Mesh(new THREE.BoxGeometry(.32,1.25,1.05),black);
-  back.position.set(-4.05,2.75,z);back.rotation.z=.18;yacht.add(back);
-  const trim=new THREE.Mesh(new THREE.BoxGeometry(.06,.85,.5),red);
-  trim.position.set(-4.24,2.85,z);yacht.add(trim);
-});
-/* hardtop canopy: swept black shell */
-const canopyGeo=new THREE.SphereGeometry(6.4,40,20,0,Math.PI*2,0,Math.PI*.42);
-const canopy=new THREE.Mesh(canopyGeo,glass);
-canopy.scale.set(1.28,.30,.42);
-canopy.position.set(.2,2.35,0);
-canopy.rotation.z=-.06;
-canopy.castShadow=true;yacht.add(canopy);
-const roof=new THREE.Mesh(new THREE.SphereGeometry(6.45,40,12,0,Math.PI*2,0,Math.PI*.2),black);
-roof.scale.set(1.28,.30,.42);roof.position.set(.2,2.42,0);roof.rotation.z=-.06;yacht.add(roof);
-/* windshield frame pillars */
-/* side windows + air intakes */
-[-1,1].forEach(side=>{
-  const win=new THREE.Mesh(new THREE.BoxGeometry(5.6,.62,.08),glass);
-  win.position.set(2.6,1.28,side*2.42);win.rotation.y=side*.06;yacht.add(win);
-  const intake=new THREE.Mesh(new THREE.BoxGeometry(2.6,.5,.1),black);
-  intake.position.set(-4.6,1.35,side*2.5);intake.rotation.z=.12;yacht.add(intake);
-  const slash=new THREE.Mesh(new THREE.BoxGeometry(3.4,.14,.06),white);
-  slash.position.set(-.6,.72,side*2.56);slash.rotation.z=.1;yacht.add(slash);
-});
-/* hardtop supports + rear wing */
-[-1.75,1.75].forEach(z=>{
-  const post=new THREE.Mesh(new THREE.BoxGeometry(.22,1.7,.22),black);
-  post.position.set(-3.3,2.9,z);post.rotation.z=.42;yacht.add(post);
-  const post2=new THREE.Mesh(new THREE.BoxGeometry(.18,1.5,.18),black);
-  post2.position.set(3.9,2.75,z*.82);post2.rotation.z=-.55;yacht.add(post2);
-});
-const wing=new THREE.Mesh(new THREE.BoxGeometry(1.15,.09,4.3),black);
-wing.position.set(-4.35,3.95,0);wing.rotation.z=.1;yacht.add(wing);
-const wingEdge=new THREE.Mesh(new THREE.BoxGeometry(.12,.05,4.3),red);
-wingEdge.position.set(-4.9,4.0,0);yacht.add(wingEdge);
-/* bow hatch + anchor */
-const hatch=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.09,24),black);
-hatch.position.set(8.35,1.98,0);hatch.scale.set(1.5,1,.8);yacht.add(hatch);
-/* swim platform teak */
-const platform=new THREE.Mesh(new THREE.BoxGeometry(1.7,.18,4.4),teak);
-platform.position.set(-10.5,1.05,0);platform.castShadow=true;yacht.add(platform);
-/* details: rails, cleats, flag */
-const railMat=new THREE.MeshStandardMaterial({color:0xd7dade,roughness:.3,metalness:.85});
-[-1,1].forEach(side=>{
-  const pts=[];
-  for(let i=0;i<=14;i++){
-    const t=i/14,x=-6+t*14.5;
-    const half=Math.max(.2,2.55*Math.pow(1-Math.pow(Math.max(0,(x/20+.5)-.52)/.48,2.1),.62));
-    pts.push(new THREE.Vector3(x,2.35+Math.pow(x/20+.5,3)*.8,side*(half-.12)));
-  }
-  const rail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.035,6),railMat);
-  yacht.add(rail);
-});
-const mast=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.5),black);
-mast.position.set(-1.6,5.15,0);yacht.add(mast);
-const flag=new THREE.Mesh(new THREE.PlaneGeometry(.85,.5),
-  new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide}));
-flag.position.set(-2.05,5.6,0);yacht.add(flag);
-const flagStripe=new THREE.Mesh(new THREE.PlaneGeometry(.28,.5),
-  new THREE.MeshStandardMaterial({color:0x009246,side:THREE.DoubleSide}));
-flagStripe.position.set(-1.78,5.6,.005);yacht.add(flagStripe);
-const flagStripe2=flagStripe.clone();
-flagStripe2.material=new THREE.MeshStandardMaterial({color:0xce2b37,side:THREE.DoubleSide});
-flagStripe2.position.x=-2.32;yacht.add(flagStripe2);
 
-/* water */
-const waterGeo=new THREE.PlaneGeometry(260,260,110,110);
+/* animated water + wake + spray */
+const waterGeo=new THREE.PlaneGeometry(300,300,110,110);
 const water=new THREE.Mesh(waterGeo,new THREE.MeshPhysicalMaterial({
-  color:0x14608f,roughness:.12,metalness:.1,transparent:true,opacity:.94,envMapIntensity:1.2}));
-water.rotation.x=-Math.PI/2;water.position.y=-.55;water.receiveShadow=true;scene.add(water);
+  color:0x0d4d78,roughness:.14,metalness:.05,transparent:true,opacity:.95,envMapIntensity:1.15}));
+water.rotation.x=-Math.PI/2;water.position.y=-.58;water.receiveShadow=true;scene.add(water);
 const waterBase=waterGeo.attributes.position.array.slice();
-/* foam wake ring */
-const foam=new THREE.Mesh(new THREE.RingGeometry(7,13.5,48),
-  new THREE.MeshBasicMaterial({color:0xdff2ff,transparent:true,opacity:.07,side:THREE.DoubleSide}));
-foam.rotation.x=-Math.PI/2;foam.scale.set(1.55,1,1);foam.position.y=-.42;scene.add(foam);
-
-/* V wake + bow spray */
-const wakeMat=new THREE.MeshBasicMaterial({color:0xeaf6ff,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
+const wakeMat=new THREE.MeshBasicMaterial({color:0xeaf6ff,transparent:true,opacity:.24,side:THREE.DoubleSide,depthWrite:false});
 [-1,1].forEach(side=>{
-  const wake=new THREE.Mesh(new THREE.PlaneGeometry(30,2.6),wakeMat);
-  wake.rotation.x=-Math.PI/2;wake.rotation.z=side*.21;
-  wake.position.set(-24,-.38,side*4.6);scene.add(wake);
+  const wake=new THREE.Mesh(new THREE.PlaneGeometry(34,2.8),wakeMat);
+  wake.rotation.x=-Math.PI/2;wake.rotation.z=side*.2;
+  wake.position.set(-26,-.4,side*4.8);scene.add(wake);
 });
 const sprayGeo=new THREE.BufferGeometry();
 const sprayPos=new Float32Array(260*3);
 for(let i=0;i<260;i++){
-  sprayPos[i*3]=9+Math.random()*3.2;
+  sprayPos[i*3]=9+Math.random()*3.4;
   sprayPos[i*3+1]=Math.random()*1.5;
-  sprayPos[i*3+2]=(Math.random()-.5)*4.6;
+  sprayPos[i*3+2]=(Math.random()-.5)*4.8;
 }
 sprayGeo.setAttribute('position',new THREE.BufferAttribute(sprayPos,3));
-const spray=new THREE.Points(sprayGeo,new THREE.PointsMaterial({color:0xeaf6ff,size:.13,transparent:true,opacity:.75}));
+const spray=new THREE.Points(sprayGeo,new THREE.PointsMaterial({color:0xeaf6ff,size:.13,transparent:true,opacity:.7}));
 scene.add(spray);
+
+/* lazy-load GLB with progress */
+const hud=document.querySelector('.hud span');
+const bar=document.getElementById('loadbar');
+let yacht=null,loaded=false;
+function loadYacht(){
+  if(loaded)return;loaded=true;
+  const loader=new GLTFLoader();
+  loader.load('assets/lambo63.glb',
+    gltf=>{
+      yacht=gltf.scene;
+      yacht.traverse(o=>{
+        if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+      });
+      scene.add(yacht);
+      if(bar)bar.style.width='100%';
+      setTimeout(()=>{if(bar)bar.parentElement.style.opacity=0;},350);
+      hud.textContent='20 m · carbon fibre · twin MAN V12 · drag to explore · enter Helm / Cabins';
+    },
+    ev=>{
+      if(ev.total&&bar)bar.style.width=Math.round(ev.loaded/ev.total*100)+'%';
+      if(ev.total)hud.textContent='Loading 3D yacht… '+Math.round(ev.loaded/ev.total*100)+'%';
+    },
+    err=>{hud.textContent='3D model failed to load — check connection and reload.';console.error(err);}
+  );
+}
+new IntersectionObserver((es,obs)=>{
+  es.forEach(e=>{if(e.isIntersecting){loadYacht();obs.disconnect();}});
+},{rootMargin:'600px'}).observe(document.getElementById('tour3d'));
+
+/* camera presets: exterior orbit + interior entry */
 const VIEWS={
-  orbit:[24,10,26],bow:[30,5.5,7],stern:[-29,8,-12],top:[.01,44,.01]
+  orbit:{pos:[23,11,25],tgt:[0,1.5,0]},
+  bow:{pos:[29,5,9],tgt:[1,1.6,0]},
+  stern:{pos:[-28,9,-13],tgt:[-2,1.8,0]},
+  top:{pos:[.01,46,.01],tgt:[0,0,0]},
+  helm:{pos:[-4.9,3.35,1.0],tgt:[1.2,2.3,-.7]},
+  cabin:{pos:[2.7,1.25,1.45],tgt:[6.4,-.15,-.2]},
+  guest:{pos:[-8.5,1.25,1.4],tgt:[-5.0,-.15,-.2]}
 };
-let camGoal=null;
+let camGoal=null,tgtGoal=null;
 document.querySelectorAll('[data-view]').forEach(b=>{
   b.onclick=()=>{
     document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
-    camGoal=new THREE.Vector3(...VIEWS[b.dataset.view]);
+    const v=VIEWS[b.dataset.view];
+    camGoal=new THREE.Vector3(...v.pos);
+    tgtGoal=new THREE.Vector3(...v.tgt);
+    const inside=['helm','cabin','guest'].includes(b.dataset.view);
+    controls.autoRotate=false;
+    document.getElementById('spinBtn').classList.remove('on');
+    controls.maxDistance=inside?14:75;
+    hud.textContent=inside
+      ? 'Inside the 63 — drag to look around, scroll to move closer'
+      : '20 m · carbon fibre · twin MAN V12 · drag to explore · enter Helm / Cabins';
   };
 });
 const spinBtn=document.getElementById('spinBtn');
 spinBtn.onclick=()=>{controls.autoRotate=!controls.autoRotate;spinBtn.classList.toggle('on',controls.autoRotate);};
 canvas.addEventListener('pointerdown',()=>{
-  camGoal=null;
+  camGoal=null;tgtGoal=null;
   if(controls.autoRotate){controls.autoRotate=false;spinBtn.classList.remove('on');}
 });
 
@@ -434,24 +318,24 @@ const clock=new THREE.Clock();
 function tick(){
   requestAnimationFrame(tick);
   const t=clock.getElapsedTime();
-  yacht.position.y=Math.sin(t*1.1)*.14;
-  yacht.rotation.z=Math.sin(t*.8)*.012;
-  yacht.rotation.x=Math.sin(t*.62)*.008;
-  flag.rotation.y=Math.sin(t*3.2)*.35;
+  if(yacht){
+    yacht.position.y=Math.sin(t*1.05)*.09;
+    yacht.rotation.z=Math.sin(t*.75)*.008;
+    yacht.rotation.x=Math.sin(t*.58)*.006;
+  }
   const pa=waterGeo.attributes.position;
   for(let i=0;i<pa.count;i++){
     const x=waterBase[i*3],y=waterBase[i*3+1];
-    pa.setZ(i,Math.sin(x*.32+t*1.5)*.16+Math.cos(y*.27+t*1.15)*.14);
+    pa.setZ(i,Math.sin(x*.3+t*1.45)*.15+Math.cos(y*.26+t*1.12)*.13);
   }
   pa.needsUpdate=true;
-  foam.material.opacity=.055+Math.sin(t*1.8)*.02;
-  foam.scale.set(1.55+Math.sin(t*.9)*.03,1+Math.sin(t*.9)*.02,1);
-  spray.position.y=Math.sin(t*2.6)*.12;
-  spray.material.opacity=.55+Math.sin(t*3.1)*.2;
-  wakeMat.opacity=.22+Math.sin(t*1.7)*.06;
+  spray.position.y=Math.sin(t*2.6)*.11;
+  spray.material.opacity=.5+Math.sin(t*3.1)*.2;
+  wakeMat.opacity=.2+Math.sin(t*1.7)*.055;
   if(camGoal){
-    camera.position.lerp(camGoal,.055);
-    if(camera.position.distanceTo(camGoal)<.15)camGoal=null;
+    camera.position.lerp(camGoal,.06);
+    controls.target.lerp(tgtGoal,.06);
+    if(camera.position.distanceTo(camGoal)<.08){camGoal=null;tgtGoal=null;}
   }
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
@@ -460,5 +344,6 @@ function tick(){
 }
 tick();
 </script>
+
 </body>
 </html>
