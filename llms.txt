@@ -1,0 +1,28 @@
+# Naiam Studio
+
+> Naiam Studio is an immersive 3D software factory based in Córdoba, Argentina. It builds real-time 3D configurators, virtual tours, virtual museums and interactive worlds that run in the browser with no app to install.
+
+Contact: hello@naiamstudio.com · WhatsApp and phone +54 9 351 787-3780 · Córdoba, Argentina. Areas served: Córdoba, Argentina and Latin America. Languages: English and Spanish.
+
+## Services
+
+- 3D configurators: cars, yachts and products that clients customize live in the browser (colors, parts, options, price).
+- Virtual tours: walkable homes, showrooms and venues that buyers explore before they visit, from any phone.
+- Virtual museums: artist rooms, catalogues and exhibitions in 3D, with a panel each artist manages alone.
+- Interactive worlds: navigable oceans, shops and brand worlds that turn a link into an experience people share.
+
+## Live demos
+
+- [Vanguardiart](https://vanguardiart.com/): 3D virtual art museum. Every artist gets a room and manages it from their own panel.
+- [Demo Ocean](https://ocean.naiamstudio.com/): navigable 3D ocean with a sailboat, a motor yacht with full interior and a small boat.
+- [Democar](https://democar.naiamstudio.com/): real-time 3D car configurator with live paint, wheels and aero parts.
+- [ScrollCar](https://scrollcar.naiamstudio.com/): scroll-driven 3D product story for PPF and tint studios, with booking built in.
+- [Roadster](https://roadstertesla.naiamstudio.com/): real-time physics simulator with suction fans and cold-gas thrusters.
+
+## Pages
+
+- [Home](https://naiamstudio.com/): services, live demos, frequently asked questions and contact data.
+- [Markdown version](https://naiamstudio.com/index.md): the same core content in Markdown for agents.
+- [Sitemap](https://naiamstudio.com/sitemap.xml)
+
+Last updated: December 30, 2026.
