@@ -181,7 +181,7 @@
    "potentialAction": {
     "@type": "QuoteAction",
     "name": "Request a quote",
-    "target": "https://naiamstudio.com/#contact"
+    "target": "https://naiamstudio.com/#quote-form"
    },
    "parentOrganization": {
     "@id": "https://naiamstudio.com/#organization"
@@ -414,6 +414,8 @@ h1{font-size:clamp(46px,6.4vw,100px);line-height:1.0;letter-spacing:-.025em;font
 h1 .grad{background:linear-gradient(95deg,#e3f0ff,var(--accent) 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--muted);font-size:clamp(16px,1.35vw,20px);line-height:1.6;max-width:52ch}
 .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.quote-link{display:inline-block;margin-top:18px;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .2s,border-color .2s}
+.quote-link:hover{color:var(--accent);border-color:var(--accent)}
 .btn{border-radius:999px;padding:16px 30px;font-weight:700;text-decoration:none;font-size:16px}
 .btn.primary{background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;box-shadow:0 10px 36px rgba(140,190,255,.35)}
 .btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(8,13,30,.45);backdrop-filter:blur(10px)}
@@ -640,11 +642,12 @@ ol.steps-grid h3{color:var(--ink);font-size:19px;margin-bottom:10px}
       <div>
         <span class="eyebrow">IMMERSIVE 3D SOFTWARE FACTORY</span>
         <h1>Immersive 3D <span class="grad">experiences</span> that sell.</h1>
-        <p class="lead">We build real-time 3D, virtual tours and interactive experiences for Real Estate, Automotive, Marine &amp; Culture — crafted to engage, educate and convert.</p>
+        <p class="lead">Naiam Studio builds real-time 3D configurators, virtual tours and interactive worlds for real estate, automotive, marine and culture brands that want clients to explore before they buy. From Córdoba, Argentina, we design and ship browser experiences for clients worldwide — no app, just a link.</p>
         <div class="actions">
           <a class="btn primary" href="#work">Explore our work →</a>
           <a class="btn ghost" href="#vanguardiart">Enter a world</a>
         </div>
+        <a class="quote-link" href="#quote-form">Request a quote →</a>
       </div>
       <div>
         <div class="stage" id="stage"><div class="orbit" id="orbit"></div></div>

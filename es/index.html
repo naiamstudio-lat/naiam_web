@@ -71,6 +71,8 @@ h1{font-size:clamp(46px,6.4vw,100px);line-height:1.0;letter-spacing:-.025em;font
 h1 .grad{background:linear-gradient(95deg,#e3f0ff,var(--accent) 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--muted);font-size:clamp(16px,1.35vw,20px);line-height:1.6;max-width:52ch}
 .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.quote-link{display:inline-block;margin-top:18px;color:var(--muted);font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .2s,border-color .2s}
+.quote-link:hover{color:var(--accent);border-color:var(--accent)}
 .btn{border-radius:999px;padding:16px 30px;font-weight:700;text-decoration:none;font-size:16px}
 .btn.primary{background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;box-shadow:0 10px 36px rgba(140,190,255,.35)}
 .btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(8,13,30,.45);backdrop-filter:blur(10px)}
@@ -362,6 +364,11 @@ ol.steps-grid h3{color:var(--ink);font-size:19px;margin-bottom:10px}
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
    ],
+   "potentialAction": {
+    "@type": "QuoteAction",
+    "name": "Pedir una cotización",
+    "target": "https://naiamstudio.com/es/#formulario-cotizacion"
+   },
    "parentOrganization": {
     "@id": "https://naiamstudio.com/#organization"
    },
@@ -536,11 +543,12 @@ ol.steps-grid h3{color:var(--ink);font-size:19px;margin-bottom:10px}
       <div>
         <span class="eyebrow">FÁBRICA DE SOFTWARE 3D INMERSIVO</span>
         <h1>Experiencias 3D <span class="grad">inmersivas</span> que venden.</h1>
-        <p class="lead">Construimos 3D en tiempo real, tours virtuales y experiencias interactivas para inmobiliarias, automotriz, náutica y cultura, pensadas para atraer, enseñar y convertir.</p>
+        <p class="lead">Naiam Studio construye configuradores 3D en tiempo real, tours virtuales y mundos interactivos para marcas inmobiliarias, automotrices, náuticas y culturales que quieren que sus clientes exploren antes de comprar. Desde Córdoba, Argentina, diseñamos experiencias de navegador para clientes en todo el mundo: sin app, solo un enlace.</p>
         <div class="actions">
           <a class="btn primary" href="#work">Explorar nuestro trabajo →</a>
           <a class="btn ghost" href="#vanguardiart">Entrar a un mundo</a>
         </div>
+        <a class="quote-link" href="#formulario-cotizacion">Pedí tu cotización →</a>
       </div>
       <div>
         <div class="stage" id="stage"><div class="orbit" id="orbit"></div></div>
