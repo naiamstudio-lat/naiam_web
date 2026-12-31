@@ -22,6 +22,21 @@ Contact: hello@naiamstudio.com · WhatsApp and phone +54 9 351 787-3780 · Insta
 ## Pages
 
 - [Home](https://naiamstudio.com/): services, live demos, frequently asked questions and contact data.
+- [Inicio en español](https://naiamstudio.com/es/): servicios, demos en vivo, preguntas frecuentes y contacto.
+- [3D product configurators that run in the browser](https://naiamstudio.com/3d-configurators/): Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.
+- [Configuradores 3D que se prueban en el navegador](https://naiamstudio.com/es/configuradores-3d/): Configuradores 3D en el navegador para explorar productos, comparar opciones y pedir cotización. Naiam Studio, Córdoba, alcance global, atención 24/7.
+- [Virtual tours people can explore in the browser](https://naiamstudio.com/virtual-tours/): Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.
+- [Tours virtuales para recorrer espacios desde el navegador](https://naiamstudio.com/es/tours-virtuales/): Tours virtuales interactivos en el navegador para recorrer espacios, destacar puntos de interés y recibir consultas. Naiam Studio, Córdoba, alcance global.
+- [Virtual museums with rooms artists can manage](https://naiamstudio.com/virtual-museums/): Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.
+- [Museos virtuales con salas que se recorren en 3D](https://naiamstudio.com/es/museos-virtuales/): Museos virtuales en el navegador con salas 3D, obras explorables y gestión por artista. Conozca Vanguardiart, de Naiam Studio, Córdoba, alcance global.
+- [Interactive 3D worlds that run in the browser](https://naiamstudio.com/interactive-worlds/): Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.
+- [Mundos interactivos 3D para explorar en el navegador](https://naiamstudio.com/es/mundos-interactivos/): Mundos interactivos 3D en el navegador para marcas, cultura y educación, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.
+- [3D for real estate: tours and interactive models](https://naiamstudio.com/real-estate-3d/): Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.
+- [Experiencias 3D para inmobiliarias y desarrollos](https://naiamstudio.com/es/inmobiliarias-3d/): Experiencias 3D para inmobiliarias: recorridos de propiedades en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.
+- [Automotive 3D: configurators, previews and simulators](https://naiamstudio.com/automotive-3d/): Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.
+- [Experiencias 3D para el sector automotriz](https://naiamstudio.com/es/automotriz-3d/): Experiencias 3D para el sector automotriz: configuradores, servicios y simuladores en el navegador. Naiam Studio, Córdoba, Argentina, alcance global, 24/7.
+- [Yacht 3D: explore boats and interiors in the browser](https://naiamstudio.com/yacht-3d/): Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.
+- [Experiencias 3D para yates y embarcaciones](https://naiamstudio.com/es/yates-3d/): Experiencias 3D para yates y náutica: recorridos de cubierta e interior en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, alcance global.
 - [Markdown version](https://naiamstudio.com/index.md): the same core content in Markdown for agents.
 - [Sitemap](https://naiamstudio.com/sitemap.xml)
 
