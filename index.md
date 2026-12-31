@@ -1,8 +1,8 @@
 # Naiam Studio — Immersive 3D experiences that sell
 
-Naiam Studio is an immersive 3D software factory based in Córdoba, Argentina. We build real-time 3D, virtual tours and interactive experiences for real estate, automotive, marine, culture and architecture brands. Every experience runs in the web browser from one link, with no app to install.
+Naiam Studio is an immersive 3D software factory based in Córdoba, Córdoba, Argentina, and serves clients worldwide. We build real-time 3D, virtual tours and interactive experiences for real estate, automotive, marine, culture and architecture brands. Every experience runs in the web browser from one link, with no app to install.
 
-Contact: hello@naiamstudio.com · WhatsApp and phone +54 9 351 787-3780 · Córdoba, Argentina. Areas served: Córdoba, Argentina and Latin America. Languages: English and Spanish.
+Contact: hello@naiamstudio.com · WhatsApp and phone +54 9 351 787-3780 · Instagram https://www.instagram.com/naiam_studio/ (@naiam_studio). Location: Córdoba, Córdoba, Argentina. Areas served: worldwide. Hours: open 24/7. Languages: English and Spanish.
 
 ## What we build
 
@@ -39,7 +39,7 @@ We work with real estate, automotive, marine, culture and architecture teams. De
 
 ### Where is Naiam Studio based, and which areas does it serve?
 
-Naiam Studio is based in Córdoba, Argentina, and builds web experiences for clients in Argentina and Latin America, because every project ships as a link that works in any modern browser. You can reach the studio by WhatsApp or phone at +54 9 351 787-3780, or by email at hello@naiamstudio.com, in English or Spanish.
+Naiam Studio is based in Córdoba, Córdoba, Argentina, and serves clients worldwide, because every project ships as a link that works in any modern browser. The studio is open 24/7. Reach us on WhatsApp or phone at +54 9 351 787-3780, by email at hello@naiamstudio.com, or on Instagram at @naiam_studio, in English or Spanish.
 
 ### How do I start a 3D project with Naiam Studio?
 
@@ -47,6 +47,6 @@ Start by opening a live demo on this page, then message us on WhatsApp at +54 9 
 
 ## Contact
 
-Naiam Studio, Córdoba, Argentina. Phone and WhatsApp: +54 9 351 787-3780. Email: hello@naiamstudio.com. Web: https://naiamstudio.com/
+Naiam Studio, Córdoba, Córdoba, Argentina — serving clients worldwide. Open 24/7. Phone and WhatsApp: +54 9 351 787-3780. Email: hello@naiamstudio.com. Instagram: [@naiam_studio](https://www.instagram.com/naiam_studio/). Web: https://naiamstudio.com/
 
 Last updated: December 30, 2026.
