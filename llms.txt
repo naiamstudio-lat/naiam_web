@@ -38,6 +38,7 @@ Contact: hello@naiamstudio.com · WhatsApp and phone +54 9 351 787-3780 · Insta
 - [Yacht 3D: explore boats and interiors in the browser](https://naiamstudio.com/yacht-3d/): Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.
 - [Experiencias 3D para yates y embarcaciones](https://naiamstudio.com/es/yates-3d/): Experiencias 3D para yates y náutica: recorridos de cubierta e interior en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, alcance global.
 - [Markdown version](https://naiamstudio.com/index.md): the same core content in Markdown for agents.
+- [Versión en Markdown en español](https://naiamstudio.com/es/index.md): el mismo contenido central en español, en Markdown para agentes.
 - [Sitemap](https://naiamstudio.com/sitemap.xml)
 
 Last updated: December 30, 2026.
