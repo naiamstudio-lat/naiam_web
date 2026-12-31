@@ -191,5 +191,21 @@
 <div><h3>Industrias</h3><ul><li><a href="/es/inmobiliarias-3d/">Inmobiliarias</a></li><li><a href="/es/automotriz-3d/">Automotriz</a></li><li><a href="/es/yates-3d/">Yates</a></li></ul></div>
 <div><h3>Zonas que atendemos</h3><ul><li>Todo el mundo</li><li>Córdoba, Córdoba, Argentina</li><li>América Latina</li><li>Proyectos web en español e inglés</li></ul></div>
 </div></div></footer>
+<script>
+/* Save the language choice in a cookie. The edge rule reads it. */
+(function () {
+  function saveLang(lang) {
+    document.cookie = 'naiam_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
+  }
+  if (window.location.pathname.indexOf('/es/') === 0) saveLang('es');
+  var links = document.querySelectorAll('a[hreflang]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      var lang = this.getAttribute('hreflang');
+      if (lang === 'en' || lang === 'es') saveLang(lang);
+    });
+  }
+})();
+</script>
 </body>
 </html>

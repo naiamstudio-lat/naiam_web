@@ -939,5 +939,20 @@ try{
   })();
 }catch(e){ /* WebGL/CDN unavailable: CSS aurora + content carry the page */ }
 </script>
+<script>
+/* Save the language choice in a cookie. The edge rule reads it. */
+(function () {
+  function saveLang(lang) {
+    document.cookie = 'naiam_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
+  }
+  var links = document.querySelectorAll('a[hreflang]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      var lang = this.getAttribute('hreflang');
+      if (lang === 'en' || lang === 'es') saveLang(lang);
+    });
+  }
+})();
+</script>
 </body>
 </html>

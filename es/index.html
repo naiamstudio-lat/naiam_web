@@ -210,27 +210,43 @@
 <div><h3>Zonas que atendemos</h3><ul><li>Todo el mundo</li><li>Córdoba, Córdoba, Argentina</li><li>América Latina</li><li>Proyectos web en español e inglés</li></ul></div>
 </div></div></footer>
 <script>
-/* Build the WhatsApp and email links from the quote form fields. */
+/* Save the language choice in a cookie. The edge rule reads it. */
 (function () {
+  function saveLang(lang) {
+    document.cookie = 'naiam_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
+  }
+  if (window.location.pathname.indexOf('/es/') === 0) saveLang('es');
+  var links = document.querySelectorAll('a[hreflang]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      var lang = this.getAttribute('hreflang');
+      if (lang === 'en' || lang === 'es') saveLang(lang);
+    });
+  }
+})();
+</script>
+<script>
+/* Build the WhatsApp and email links from the quote form fields. */
+(function () {{
   var form = document.getElementById('formulario-cotizacion');
   if (!form) return;
-  function readFormText() {
+  function readFormText() {{
     return 'Hola Naiam Studio, quiero pedir una cotización.\n' +
       'Nombre: ' + document.getElementById('cotizacion-nombre').value.trim() + '\n' +
       'Correo: ' + document.getElementById('cotizacion-correo').value.trim() + '\n' +
       'Tipo de proyecto: ' + document.getElementById('cotizacion-proyecto').value + '\n' +
       'Mensaje: ' + document.getElementById('cotizacion-mensaje').value.trim();
-  }
-  form.addEventListener('submit', function (event) {
+  }}
+  form.addEventListener('submit', function (event) {{
     event.preventDefault();
     window.open('https://wa.me/5493517873780?text=' + encodeURIComponent(readFormText()), '_blank', 'noopener');
-  });
-  document.getElementById('cotizacion-correo-boton').addEventListener('click', function () {
+  }});
+  document.getElementById('cotizacion-correo-boton').addEventListener('click', function () {{
     if (!form.reportValidity()) return;
     window.location.href = 'mailto:hello@naiamstudio.com?subject=' +
       encodeURIComponent('Pedido de cotización 3D') + '&body=' + encodeURIComponent(readFormText());
-  });
-})();
+  }});
+}})();
 </script>
 </body>
 </html>

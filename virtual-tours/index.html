@@ -191,5 +191,21 @@
 <div><h3>Industries</h3><ul><li><a href="/real-estate-3d/">Real Estate</a></li><li><a href="/automotive-3d/">Automotive</a></li><li><a href="/yacht-3d/">Yachts</a></li></ul></div>
 <div><h3>Areas we serve</h3><ul><li>Worldwide</li><li>Córdoba, Córdoba, Argentina</li><li>Latin America</li><li>Web projects in English and Spanish</li></ul></div>
 </div></div></footer>
+<script>
+/* Save the language choice in a cookie. The edge rule reads it. */
+(function () {
+  function saveLang(lang) {
+    document.cookie = 'naiam_lang=' + lang + '; path=/; max-age=31536000; SameSite=Lax';
+  }
+  if (window.location.pathname.indexOf('/es/') === 0) saveLang('es');
+  var links = document.querySelectorAll('a[hreflang]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function () {
+      var lang = this.getAttribute('hreflang');
+      if (lang === 'en' || lang === 'es') saveLang(lang);
+    });
+  }
+})();
+</script>
 </body>
 </html>
