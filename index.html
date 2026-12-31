@@ -107,6 +107,11 @@
      "en",
      "es"
     ]
+   },
+   "potentialAction": {
+    "@type": "QuoteAction",
+    "name": "Request a quote",
+    "target": "https://naiamstudio.com/#contact"
    }
   },
   {
@@ -363,6 +368,22 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;ga
 .local ul{list-style:none}
 .local address{font-style:normal;color:var(--muted);line-height:1.66;font-size:15.5px}
 .local address b{color:var(--ink)}
+.quote-form{width:min(880px,100%);margin-top:38px;text-align:left;border:1px solid var(--line);border-radius:28px;background:var(--card);backdrop-filter:blur(20px);padding:clamp(26px,3.6vw,44px);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.quote-form h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;margin-bottom:10px}
+.quote-form .form-note{color:var(--muted);line-height:1.66;font-size:15.5px;margin-bottom:24px;max-width:62ch}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:16px;background:rgba(6,10,22,.72);color:var(--ink);font:inherit;font-size:16px;padding:15px 16px;outline:none}
+.field textarea{min-height:128px;resize:vertical;line-height:1.55}
+.field select option{background:#0a1124;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(159,216,255,.18)}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.form-actions .btn{border:0;cursor:pointer;font:inherit}
+.quote-form .form-alt{color:var(--muted);font-size:14px;line-height:1.6;margin-top:16px}
+.quote-form .form-alt a{color:var(--accent)}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}.form-actions .btn{flex:1 1 100%;text-align:center}}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
 .foot-links{display:flex;gap:16px;flex-wrap:wrap}
@@ -549,10 +570,40 @@ footer a:hover{color:var(--ink)}
     <span class="eyebrow">NAIAM STUDIO</span>
     <h2>Your world, in immersive 3D.</h2>
     <p class="lead" style="margin-top:20px;text-align:center">Real estate, automotive, marine, culture and architecture — live demos you can enter today.</p>
-    <div class="actions" style="justify-content:center">
-      <a class="btn primary" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20to%20start%20a%203D%20project." target="_blank" rel="noopener">Start a project ↗</a>
-      <a class="btn ghost" href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>
-    </div>
+    <form class="quote-form" id="quote-form" action="https://wa.me/5493517873780" method="get">
+      <h3>Request a quote</h3>
+      <p class="form-note">Tell us what you want to build. The form opens WhatsApp with your message ready to send to Naiam Studio in Córdoba, Córdoba, Argentina. We serve clients worldwide and we are open 24/7.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="quote-name">Your name</label>
+          <input id="quote-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="quote-email">Email</label>
+          <input id="quote-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field full">
+          <label for="quote-project">Project type</label>
+          <select id="quote-project" name="project" required>
+            <option value="">Select a project type</option>
+            <option value="3D configurator">3D configurator</option>
+            <option value="Virtual tour">Virtual tour</option>
+            <option value="Virtual museum">Virtual museum</option>
+            <option value="Interactive world">Interactive world</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="quote-message">Message</label>
+          <textarea id="quote-message" name="message" required placeholder="Your product, your audience and your goal"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Request a quote on WhatsApp ↗</button>
+        <button class="btn ghost" type="button" id="quote-email-button">Send by email instead</button>
+      </div>
+      <p class="form-alt">Prefer a direct message? Write to <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a> or call <a href="tel:+5493517873780">+54 9 351 787-3780</a>.</p>
+    </form>
   </section>
 </main>
 
@@ -566,6 +617,36 @@ footer a:hover{color:var(--ink)}
   <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a> · naiamstudio.com</span>
 </footer>
 
+<script>
+/* Build the WhatsApp and email links from the quote form fields. */
+(function () {
+  var form = document.getElementById('quote-form');
+  if (!form) return;
+  function readFormText() {
+    var name = document.getElementById('quote-name').value.trim();
+    var email = document.getElementById('quote-email').value.trim();
+    var project = document.getElementById('quote-project').value;
+    var message = document.getElementById('quote-message').value.trim();
+    return 'Hi Naiam Studio, I want to request a quote.\n' +
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Project type: ' + project + '\n' +
+      'Message: ' + message;
+  }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var link = 'https://wa.me/5493517873780?text=' + encodeURIComponent(readFormText());
+    window.open(link, '_blank', 'noopener');
+  });
+  document.getElementById('quote-email-button').addEventListener('click', function () {
+    if (!form.reportValidity()) return;
+    var project = document.getElementById('quote-project').value;
+    var subject = encodeURIComponent('Quote request: ' + project);
+    var body = encodeURIComponent(readFormText());
+    window.location.href = 'mailto:hello@naiamstudio.com?subject=' + subject + '&body=' + body;
+  });
+})();
+</script>
 <script>
 /* ===== DATA: add a world here and the whole site grows ===== */
 const WORLDS = [
