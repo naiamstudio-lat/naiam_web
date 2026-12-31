@@ -41,4 +41,20 @@ Contact: hello@naiamstudio.com · WhatsApp and phone +54 9 351 787-3780 · Insta
 - [Versión en Markdown en español](https://naiamstudio.com/es/index.md): el mismo contenido central en español, en Markdown para agentes.
 - [Sitemap](https://naiamstudio.com/sitemap.xml)
 
+## Organization
+
+Naiam Studio is the Organization behind this site and behind Mizpa (https://mizpa.naiamstudio.com/), its website readiness diagnostic for search engines, AI assistants and agents. The studio team works from Córdoba, Córdoba, Argentina, serves clients worldwide, answers in English and Spanish, and is open 24/7. Direct contact: WhatsApp and phone +54 9 351 787-3780, email hello@naiamstudio.com, Instagram @naiam_studio.
+
+## Process and pricing
+
+1. Discovery: open a live demo, then share product, audience and goal.
+2. Proposal: Naiam Studio replies with the format that fits and a quote for that scope. There is no single list price; the quote depends on the format, the 3D model, the options or spaces, and the content available.
+3. 3D production: model, materials, camera views, interface and enquiry route.
+4. Review: check the experience from a link and refine it with feedback.
+5. Publish and support: the experience goes live as one browser link.
+
+## Interactive 3D compared with photos, video and static 360
+
+Photos and PDF catalogues show fixed variants. Video shows one fixed path. A static 360 viewer shows shape without live options. Interactive 3D lets the visitor configure, walk or explore the real product in the browser, and needs a 3D model with defined option rules before launch.
+
 Last updated: December 30, 2026.

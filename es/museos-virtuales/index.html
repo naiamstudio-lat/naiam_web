@@ -37,6 +37,73 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://naiamstudio.com/#organization",
+   "name": "Naiam Studio",
+   "url": "https://naiamstudio.com/",
+   "logo": "https://naiamstudio.com/assets/icon-512.png",
+   "image": "https://naiamstudio.com/assets/og-image.jpg",
+   "description": "Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina. It builds 3D configurators, virtual tours, virtual museums and interactive worlds for clients worldwide.",
+   "email": "hello@naiamstudio.com",
+   "telephone": "+54-9-351-787-3780",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+   },
+   "openingHours": "Mo-Su 00:00-23:59",
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naiam_studio/"
+   ],
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-9-351-787-3780",
+    "email": "hello@naiamstudio.com",
+    "availableLanguage": [
+     "en",
+     "es"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mizpa.naiamstudio.com/#app",
+   "name": "Mizpa",
+   "url": "https://mizpa.naiamstudio.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Mizpa is a website readiness diagnostic by Naiam Studio. It checks whether a site is ready for search engines, AI assistants and agents.",
+   "creator": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
+   }
+  },
+  {
    "@type": "ProfessionalService",
    "@id": "https://naiamstudio.com/#studio",
    "name": "Naiam Studio",
@@ -52,7 +119,13 @@
    "openingHours": "Mo-Su 00:00-23:59",
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
-   ]
+   ],
+   "parentOrganization": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   }
   },
   {
    "@type": "WebPage",
@@ -66,6 +139,12 @@
     "@type": "WebSite",
     "name": "Naiam Studio",
     "url": "https://naiamstudio.com/"
+   },
+   "author": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
    }
   },
   {
@@ -148,6 +227,44 @@
       "@type": "Answer",
       "text": "Necesitamos la lista de artistas y obras, imágenes de buena calidad y los textos de cada ficha. También conviene definir quién gestionará cada sala. Con ese material diseñamos la estructura, el recorrido y la identidad visual completa del espacio virtual para su publicación."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto cuesta un proyecto 3D con Naiam Studio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "Cómo empezar un proyecto 3D con Naiam Studio",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Colección y estructura de salas",
+     "text": "Revisamos artistas, obras y criterios de agrupación. Definimos cuántas salas hacen falta, qué recorrido seguirá la visita y qué información acompañará a cada pieza dentro del espacio virtual."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Diseño del espacio",
+     "text": "Diseñamos la arquitectura, la iluminación y la señalización de las salas según la identidad del proyecto. Buscamos que la navegación sea clara en teléfono y computadora, sin que los controles distraigan de las obras."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Carga y gestión de contenidos",
+     "text": "Preparamos el sistema para que cada artista o responsable gestione su sala, como ocurre en Vanguardiart. Definimos campos de ficha, orden de las obras y criterios básicos para mantener una presentación uniforme."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Publicación y difusión",
+     "text": "Publicamos el museo en su dirección web y revisamos el recorrido completo. Entregamos el enlace listo para compartir en el sitio, invitaciones, redes sociales y material impreso con código QR."
     }
    ]
   }
@@ -169,14 +286,14 @@
 <a class="btn primary" href="/es/#contacto">Pedir una cotización →</a>
 <a class="btn ghost" href="https://vanguardiart.com/" target="_blank" rel="noopener">Visitar Vanguardiart ↗</a>
 </div>
-<section><h2>Qué es un museo virtual y qué puede incluir</h2><p class="body">Un museo virtual traslada la lógica de una sala de exhibición al navegador. La visita entra, recorre los ambientes, se acerca a cada obra y lee su ficha en el mismo lugar. La disposición espacial ayuda a relacionar piezas, series y artistas, algo que una cuadrícula de imágenes no siempre comunica con la misma claridad.</p><p class="body">Vanguardiart es nuestra demostración real de este formato: un museo virtual donde cada artista gestiona su propia sala. Esa autonomía permite actualizar obras y textos sin depender de una intervención técnica para cada cambio. El mismo enfoque puede adaptarse a galerías, colecciones privadas, exposiciones temporales o archivos culturales que necesiten una presentación cuidada.</p></section>
-<section><h2>Beneficios de un museo virtual para artistas e instituciones</h2><div class="grid"><div class="card"><span class="n">01</span><h3>Exhibición abierta a distancia</h3><p>La colección puede visitarse desde cualquier lugar mediante un enlace, sin horarios de sala física ni traslado. Esto facilita compartir la muestra con curadores, prensa, coleccionistas y público interesado en otros países o ciudades.</p></div><div class="card"><span class="n">02</span><h3>Cada artista gestiona su sala</h3><p>Como en Vanguardiart, cada artista puede administrar su espacio y actualizar obras y textos. La gestión distribuida mantiene la exhibición viva y evita que todos los cambios dependan de una sola persona o de un equipo técnico.</p></div><div class="card"><span class="n">03</span><h3>Contexto junto a cada obra</h3><p>La ficha de cada pieza aparece en la sala, junto a la obra. Título, técnica, descripción y datos de contacto pueden leerse en contexto, lo que ayuda a comprender la serie completa y no solo una imagen aislada.</p></div><div class="card"><span class="n">04</span><h3>Recorrido con identidad propia</h3><p>La arquitectura de las salas, la iluminación y la señalización digital se diseñan según la identidad de la institución o del proyecto. El museo virtual se reconoce como un espacio propio y no como una plantilla de galería genérica.</p></div><div class="card"><span class="n">05</span><h3>Enlace para difusión continua</h3><p>Al correr en el navegador, el museo se enlaza desde el sitio, redes sociales, invitaciones y códigos QR en la sala física. Una misma dirección acompaña la difusión antes, durante y después de una muestra presencial.</p></div></div></section>
+<section><h2>¿Qué es un museo virtual y qué puede incluir?</h2><p class="body">Un museo virtual traslada la lógica de una sala de exhibición al navegador. La visita entra, recorre los ambientes, se acerca a cada obra y lee su ficha en el mismo lugar. La disposición espacial ayuda a relacionar piezas, series y artistas, algo que una cuadrícula de imágenes no siempre comunica con la misma claridad.</p><p class="body">Vanguardiart es nuestra demostración real de este formato: un museo virtual donde cada artista gestiona su propia sala. Esa autonomía permite actualizar obras y textos sin depender de una intervención técnica para cada cambio. El mismo enfoque puede adaptarse a galerías, colecciones privadas, exposiciones temporales o archivos culturales que necesiten una presentación cuidada.</p></section>
+<section><h2>¿Beneficios de un museo virtual para artistas e instituciones?</h2><div class="grid"><div class="card"><span class="n">01</span><h3>Exhibición abierta a distancia</h3><p>La colección puede visitarse desde cualquier lugar mediante un enlace, sin horarios de sala física ni traslado. Esto facilita compartir la muestra con curadores, prensa, coleccionistas y público interesado en otros países o ciudades.</p></div><div class="card"><span class="n">02</span><h3>Cada artista gestiona su sala</h3><p>Como en Vanguardiart, cada artista puede administrar su espacio y actualizar obras y textos. La gestión distribuida mantiene la exhibición viva y evita que todos los cambios dependan de una sola persona o de un equipo técnico.</p></div><div class="card"><span class="n">03</span><h3>Contexto junto a cada obra</h3><p>La ficha de cada pieza aparece en la sala, junto a la obra. Título, técnica, descripción y datos de contacto pueden leerse en contexto, lo que ayuda a comprender la serie completa y no solo una imagen aislada.</p></div><div class="card"><span class="n">04</span><h3>Recorrido con identidad propia</h3><p>La arquitectura de las salas, la iluminación y la señalización digital se diseñan según la identidad de la institución o del proyecto. El museo virtual se reconoce como un espacio propio y no como una plantilla de galería genérica.</p></div><div class="card"><span class="n">05</span><h3>Enlace para difusión continua</h3><p>Al correr en el navegador, el museo se enlaza desde el sitio, redes sociales, invitaciones y códigos QR en la sala física. Una misma dirección acompaña la difusión antes, durante y después de una muestra presencial.</p></div></div></section>
 <section><h2>Museo virtual, galería en línea y redes sociales</h2>
 <table><thead><tr><th scope="col">Canal</th><th scope="col">Cómo se presentan las obras</th><th scope="col">Fortaleza principal</th></tr></thead><tbody><tr><td><b>Museo virtual 3D</b></td><td>En salas recorribles, con fichas junto a cada pieza</td><td>Contexto espacial y experiencia de visita</td></tr><tr><td><b>Galería en línea</b></td><td>En cuadrículas de imágenes con páginas de detalle</td><td>Consulta rápida de muchas obras</td></tr><tr><td><b>Redes sociales</b></td><td>En publicaciones dentro de un flujo general</td><td>Difusión y descubrimiento de público nuevo</td></tr><tr><td><b>Catálogo digital</b></td><td>En un documento ordenado por series o autores</td><td>Registro formal para compartir por correo</td></tr></tbody></table></section>
-<section><h2>Cómo creamos un museo virtual</h2><ol class="steps"><li><h3>Colección y estructura de salas</h3>Revisamos artistas, obras y criterios de agrupación. Definimos cuántas salas hacen falta, qué recorrido seguirá la visita y qué información acompañará a cada pieza dentro del espacio virtual.</li><li><h3>Diseño del espacio</h3>Diseñamos la arquitectura, la iluminación y la señalización de las salas según la identidad del proyecto. Buscamos que la navegación sea clara en teléfono y computadora, sin que los controles distraigan de las obras.</li><li><h3>Carga y gestión de contenidos</h3>Preparamos el sistema para que cada artista o responsable gestione su sala, como ocurre en Vanguardiart. Definimos campos de ficha, orden de las obras y criterios básicos para mantener una presentación uniforme.</li><li><h3>Publicación y difusión</h3>Publicamos el museo en su dirección web y revisamos el recorrido completo. Entregamos el enlace listo para compartir en el sitio, invitaciones, redes sociales y material impreso con código QR.</li></ol></section>
-<section><h2>Por qué crear su museo con Naiam Studio</h2><p class="body">Naiam Studio trabaja desde Córdoba, Córdoba, Argentina, con alcance global y atención las 24 horas, todos los días. Vanguardiart, nuestro museo virtual en línea, muestra salas recorribles donde cada artista gestiona su espacio. Escríbanos a hello@naiamstudio.com, por WhatsApp al +54 9 351 787-3780 o síganos en Instagram, en @naiam_studio.</p></section>
-<section id="faq"><h2>Preguntas frecuentes sobre museos virtuales</h2><div class="faq-grid"><article class="faq-item"><h3>¿La visita necesita instalar alguna aplicación?</h3><p>No. El museo virtual se recorre directamente en el navegador, en computadora o teléfono. La persona abre el enlace, entra a las salas y se acerca a las obras sin descargar programas. Esto facilita compartir la muestra en invitaciones, redes sociales y códigos QR.</p></article><article class="faq-item"><h3>¿Cada artista puede gestionar su propia sala?</h3><p>Sí. En Vanguardiart cada artista gestiona su sala, y ese mismo enfoque puede aplicarse a su proyecto. Cada responsable actualiza obras y textos de su espacio, mientras la estructura general del museo mantiene una presentación coherente para toda la visita.</p></article><article class="faq-item"><h3>¿Qué información puede mostrar cada obra?</h3><p>Cada pieza puede incluir título, autoría, técnica, descripción y datos de contacto o enlace de consulta, según lo que defina el proyecto. La ficha se lee junto a la obra dentro de la sala, de modo que la información queda asociada a su contexto.</p></article><article class="faq-item"><h3>¿El museo virtual reemplaza la muestra presencial?</h3><p>No necesariamente. Puede funcionar como exhibición permanente en línea, como extensión de una muestra física o como archivo consultable después del cierre. Muchas instituciones lo usan para ampliar el alcance y mantener visible la colección cuando la sala física no está disponible.</p></article><article class="faq-item"><h3>¿Qué necesitan para empezar un museo virtual?</h3><p>Necesitamos la lista de artistas y obras, imágenes de buena calidad y los textos de cada ficha. También conviene definir quién gestionará cada sala. Con ese material diseñamos la estructura, el recorrido y la identidad visual completa del espacio virtual para su publicación.</p></article></div></section>
-<section><h2>Explorar los demás formatos</h2><div class="grid"><div class="card"><h3>Experiencias 3D para el sector automotriz</h3><p>Experiencias 3D para el sector automotriz: configuradores, servicios y simuladores en el navegador. Naiam Studio, Córdoba, Argentina, alcance global, 24/7.</p><a class="more" href="/es/automotriz-3d/">Experiencias 3D para el sector automotriz →</a></div><div class="card"><h3>Configuradores 3D que se prueban en el navegador</h3><p>Configuradores 3D en el navegador para explorar productos, comparar opciones y pedir cotización. Naiam Studio, Córdoba, alcance global, atención 24/7.</p><a class="more" href="/es/configuradores-3d/">Configuradores 3D que se prueban en el navegador →</a></div><div class="card"><h3>Experiencias 3D para inmobiliarias y desarrollos</h3><p>Experiencias 3D para inmobiliarias: recorridos de propiedades en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/inmobiliarias-3d/">Experiencias 3D para inmobiliarias y desarrollos →</a></div><div class="card"><h3>Tours virtuales para recorrer espacios desde el navegador</h3><p>Tours virtuales interactivos en el navegador para recorrer espacios, destacar puntos de interés y recibir consultas. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/tours-virtuales/">Tours virtuales para recorrer espacios desde el navegador →</a></div><div class="card"><h3>Mundos interactivos 3D para explorar en el navegador</h3><p>Mundos interactivos 3D en el navegador para marcas, cultura y educación, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/mundos-interactivos/">Mundos interactivos 3D para explorar en el navegador →</a></div><div class="card"><h3>Experiencias 3D para yates y embarcaciones</h3><p>Experiencias 3D para yates y náutica: recorridos de cubierta e interior en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/yates-3d/">Experiencias 3D para yates y embarcaciones →</a></div></div></section>
+<section><h2>¿Cómo creamos un museo virtual?</h2><ol class="steps"><li><h3>Colección y estructura de salas</h3>Revisamos artistas, obras y criterios de agrupación. Definimos cuántas salas hacen falta, qué recorrido seguirá la visita y qué información acompañará a cada pieza dentro del espacio virtual.</li><li><h3>Diseño del espacio</h3>Diseñamos la arquitectura, la iluminación y la señalización de las salas según la identidad del proyecto. Buscamos que la navegación sea clara en teléfono y computadora, sin que los controles distraigan de las obras.</li><li><h3>Carga y gestión de contenidos</h3>Preparamos el sistema para que cada artista o responsable gestione su sala, como ocurre en Vanguardiart. Definimos campos de ficha, orden de las obras y criterios básicos para mantener una presentación uniforme.</li><li><h3>Publicación y difusión</h3>Publicamos el museo en su dirección web y revisamos el recorrido completo. Entregamos el enlace listo para compartir en el sitio, invitaciones, redes sociales y material impreso con código QR.</li></ol></section>
+<section><h2>¿Por qué crear su museo con Naiam Studio?</h2><p class="body">Naiam Studio trabaja desde Córdoba, Córdoba, Argentina, con alcance global y atención las 24 horas, todos los días. Vanguardiart, nuestro museo virtual en línea, muestra salas recorribles donde cada artista gestiona su espacio. Escríbanos a hello@naiamstudio.com, por WhatsApp al +54 9 351 787-3780 o síganos en Instagram, en @naiam_studio.</p></section>
+<section><h2>¿Cómo se cotiza este proyecto y qué estándares usa?</h2><p class="body">Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance.</p><p class="body">Construimos sobre estándares web abiertos y contrastamos el trabajo con fuentes primarias: la <a href="https://developer.mozilla.org/es/docs/Web/API/WebGL_API" target="_blank" rel="noopener">documentación de MDN sobre la API WebGL</a>, el <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">estándar WebGL del Khronos Group</a>, la <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">guía de web.dev sobre Core Web Vitals</a>, la <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">guía de Google Search Central sobre datos estructurados</a> y el <a href="https://schema.org/Organization" target="_blank" rel="noopener">vocabulario Organization de schema.org</a> que describe a este estudio en esta página.</p><div class="faq-grid"><article class="faq-item"><h3>¿Cómo contacto directamente a Naiam Studio?</h3><p>Contactá directamente a Naiam Studio por WhatsApp o teléfono al <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, llamá <a href="tel:+5493517873780">al mismo número</a> o escribí a <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. El estudio está en Córdoba, Córdoba, Argentina, atiende clientes en todo el mundo, responde en español e inglés y abre 24/7, así que podés escribir desde cualquier zona horaria.</p></article></div></section><section id="faq"><h2>Preguntas frecuentes sobre museos virtuales</h2><div class="faq-grid"><article class="faq-item"><h3>¿La visita necesita instalar alguna aplicación?</h3><p>No. El museo virtual se recorre directamente en el navegador, en computadora o teléfono. La persona abre el enlace, entra a las salas y se acerca a las obras sin descargar programas. Esto facilita compartir la muestra en invitaciones, redes sociales y códigos QR.</p></article><article class="faq-item"><h3>¿Cada artista puede gestionar su propia sala?</h3><p>Sí. En Vanguardiart cada artista gestiona su sala, y ese mismo enfoque puede aplicarse a su proyecto. Cada responsable actualiza obras y textos de su espacio, mientras la estructura general del museo mantiene una presentación coherente para toda la visita.</p></article><article class="faq-item"><h3>¿Qué información puede mostrar cada obra?</h3><p>Cada pieza puede incluir título, autoría, técnica, descripción y datos de contacto o enlace de consulta, según lo que defina el proyecto. La ficha se lee junto a la obra dentro de la sala, de modo que la información queda asociada a su contexto.</p></article><article class="faq-item"><h3>¿El museo virtual reemplaza la muestra presencial?</h3><p>No necesariamente. Puede funcionar como exhibición permanente en línea, como extensión de una muestra física o como archivo consultable después del cierre. Muchas instituciones lo usan para ampliar el alcance y mantener visible la colección cuando la sala física no está disponible.</p></article><article class="faq-item"><h3>¿Qué necesitan para empezar un museo virtual?</h3><p>Necesitamos la lista de artistas y obras, imágenes de buena calidad y los textos de cada ficha. También conviene definir quién gestionará cada sala. Con ese material diseñamos la estructura, el recorrido y la identidad visual completa del espacio virtual para su publicación.</p></article></div></section>
+<section><h2>¿Qué otros formatos podés explorar?</h2><div class="grid"><div class="card"><h3>Experiencias 3D para el sector automotriz</h3><p>Experiencias 3D para el sector automotriz: configuradores, servicios y simuladores en el navegador. Naiam Studio, Córdoba, Argentina, alcance global, 24/7.</p><a class="more" href="/es/automotriz-3d/">Experiencias 3D para el sector automotriz →</a></div><div class="card"><h3>Configuradores 3D que se prueban en el navegador</h3><p>Configuradores 3D en el navegador para explorar productos, comparar opciones y pedir cotización. Naiam Studio, Córdoba, alcance global, atención 24/7.</p><a class="more" href="/es/configuradores-3d/">Configuradores 3D que se prueban en el navegador →</a></div><div class="card"><h3>Experiencias 3D para inmobiliarias y desarrollos</h3><p>Experiencias 3D para inmobiliarias: recorridos de propiedades en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/inmobiliarias-3d/">Experiencias 3D para inmobiliarias y desarrollos →</a></div><div class="card"><h3>Tours virtuales para recorrer espacios desde el navegador</h3><p>Tours virtuales interactivos en el navegador para recorrer espacios, destacar puntos de interés y recibir consultas. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/tours-virtuales/">Tours virtuales para recorrer espacios desde el navegador →</a></div><div class="card"><h3>Mundos interactivos 3D para explorar en el navegador</h3><p>Mundos interactivos 3D en el navegador para marcas, cultura y educación, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/mundos-interactivos/">Mundos interactivos 3D para explorar en el navegador →</a></div><div class="card"><h3>Experiencias 3D para yates y embarcaciones</h3><p>Experiencias 3D para yates y náutica: recorridos de cubierta e interior en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/yates-3d/">Experiencias 3D para yates y embarcaciones →</a></div></div></section>
 <section class="cta"><h2>Abra las puertas de su museo virtual</h2><p>Cuéntenos qué colección quiere exhibir y quién gestionará cada sala. Escríbanos a hello@naiamstudio.com o por WhatsApp al +54 9 351 787-3780. Trabajamos desde Córdoba, con alcance global y atención las 24 horas, todos los días.</p>
 <div class="actions">
 <a class="btn primary" href="/es/#contacto">Pedir una cotización →</a>

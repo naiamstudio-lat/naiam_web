@@ -37,6 +37,73 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://naiamstudio.com/#organization",
+   "name": "Naiam Studio",
+   "url": "https://naiamstudio.com/",
+   "logo": "https://naiamstudio.com/assets/icon-512.png",
+   "image": "https://naiamstudio.com/assets/og-image.jpg",
+   "description": "Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina. It builds 3D configurators, virtual tours, virtual museums and interactive worlds for clients worldwide.",
+   "email": "hello@naiamstudio.com",
+   "telephone": "+54-9-351-787-3780",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+   },
+   "openingHours": "Mo-Su 00:00-23:59",
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naiam_studio/"
+   ],
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-9-351-787-3780",
+    "email": "hello@naiamstudio.com",
+    "availableLanguage": [
+     "en",
+     "es"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mizpa.naiamstudio.com/#app",
+   "name": "Mizpa",
+   "url": "https://mizpa.naiamstudio.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Mizpa is a website readiness diagnostic by Naiam Studio. It checks whether a site is ready for search engines, AI assistants and agents.",
+   "creator": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
+   }
+  },
+  {
    "@type": "ProfessionalService",
    "@id": "https://naiamstudio.com/#studio",
    "name": "Naiam Studio",
@@ -52,7 +119,13 @@
    "openingHours": "Mo-Su 00:00-23:59",
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
-   ]
+   ],
+   "parentOrganization": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   }
   },
   {
    "@type": "WebPage",
@@ -66,6 +139,12 @@
     "@type": "WebSite",
     "name": "Naiam Studio",
     "url": "https://naiamstudio.com/"
+   },
+   "author": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
    }
   },
   {
@@ -148,6 +227,44 @@
       "@type": "Answer",
       "text": "Completá el formulario de esta página o escribinos por WhatsApp al +54 9 351 787-3780 con tu producto, tu audiencia y tu objetivo. Respondemos con el formato que encaja con tu caso, configurador, tour virtual, museo o mundo interactivo, y los pasos siguientes para diseñarlo, construirlo y publicarlo en la web."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto cuesta un proyecto 3D con Naiam Studio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "Cómo empezar un proyecto 3D con Naiam Studio",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Abrir una demo",
+     "text": "Entrá a una demo en vivo y mirá el formato que más se acerca a tu producto: configurador, tour, museo o mundo interactivo."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Contarnos el caso",
+     "text": "Escribinos por WhatsApp al +54 9 351 787-3780 o a hello@naiamstudio.com con tu producto, tu audiencia y tu objetivo comercial."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Definir el formato",
+     "text": "Respondemos con el formato que encaja con tu caso y los pasos siguientes para diseñar, construir y publicar la experiencia."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Publicar el enlace",
+     "text": "La experiencia queda en vivo como enlace web, lista para compartir en tu sitio, tus redes y tus conversaciones de venta."
     }
    ]
   }
@@ -188,7 +305,11 @@
 <div class="card"><h3>Roadster</h3><p>Simulador físico en tiempo real que se maneja desde el navegador.</p><a class="more" href="https://roadstertesla.naiamstudio.com/" target="_blank" rel="noopener">Abrir Roadster, simulador en vivo ↗</a></div>
 <div class="card"><h3>Mizpa</h3><p>Nuestra herramienta de diagnóstico: mide si un sitio está listo para buscadores, asistentes de IA y agentes.</p><a class="more" href="https://mizpa.naiamstudio.com/" target="_blank" rel="noopener">Abrir Mizpa, diagnóstico web ↗</a></div>
 </div></section>
-<section id="preguntas"><h2>Preguntas frecuentes</h2><div class="faq-grid"><article class="faq-item"><h3>¿Qué es Naiam Studio?</h3><p>Naiam Studio es una fábrica de software 3D inmersivo con base en Córdoba, Córdoba, Argentina, que atiende clientes en todo el mundo. Diseñamos y construimos experiencias 3D en tiempo real que corren en el navegador: configuradores de productos, tours virtuales, museos virtuales y mundos interactivos para inmobiliarias, automotriz, náutica y cultura.</p></article><article class="faq-item"><h3>¿Los visitantes necesitan instalar una aplicación?</h3><p>No. Cada experiencia de Naiam Studio corre directamente en el navegador web, así que el visitante abre un enlace y empieza a explorar sin descargas. Las demos Democar, Demo Ocean, Vanguardiart, ScrollCar y Roadster están en vivo hoy y funcionan en computadora y teléfono, cada una con una industria y un modelo de interacción distinto.</p></article><article class="faq-item"><h3>¿Con qué industrias trabaja Naiam Studio?</h3><p>Trabajamos con inmobiliarias, automotriz, náutica, cultura y arquitectura. Las concesionarias usan configuradores para vender autos antes de la visita, las desarrolladoras usan tours virtuales para mostrar viviendas antes de construirlas, las marcas de yates usan océanos e interiores navegables, y los museos usan salas 3D que cada artista gestiona desde su panel.</p></article><article class="faq-item"><h3>¿Dónde está Naiam Studio y qué zonas atiende?</h3><p>Naiam Studio está en Córdoba, Córdoba, Argentina, y atiende clientes en todo el mundo, porque cada proyecto se publica como un enlace que funciona en cualquier navegador moderno. Abrimos 24/7. Escribinos por WhatsApp o teléfono al +54 9 351 787-3780, por correo a hello@naiamstudio.com o en Instagram como @naiam_studio.</p></article><article class="faq-item"><h3>¿Cómo pido una cotización?</h3><p>Completá el formulario de esta página o escribinos por WhatsApp al +54 9 351 787-3780 con tu producto, tu audiencia y tu objetivo. Respondemos con el formato que encaja con tu caso, configurador, tour virtual, museo o mundo interactivo, y los pasos siguientes para diseñarlo, construirlo y publicarlo en la web.</p></article></div></section>
+
+<section id="proceso"><h2>¿Cómo funciona un proyecto con Naiam Studio?</h2><p class="body">Cada proyecto sigue los mismos cinco pasos, en español o inglés, desde Córdoba para clientes en todo el mundo. El estudio abre 24/7 y cada experiencia se publica como un enlace de navegador, sin aplicaciones para instalar.</p><ol class="steps"><li><h3>Descubrimiento</h3>Abrís una demo en vivo y nos contás tu producto, tu audiencia y tu objetivo por WhatsApp o correo.</li><li><h3>Propuesta</h3>Respondemos con el formato que encaja con tu caso y una cotización para ese alcance. No hay un precio único de lista, porque el modelo, las opciones y el contenido cambian el trabajo.</li><li><h3>Producción 3D</h3>Diseñamos y construimos la experiencia: modelo, materiales, cámaras, interfaz y ruta de consulta.</li><li><h3>Revisión</h3>Abrís la experiencia desde un enlace, revisás cada opción y vista, y la refinamos con tus comentarios.</li><li><h3>Publicación y soporte</h3>La experiencia queda en vivo como enlace para tu sitio, tus campañas y tus conversaciones de venta, y las opciones se pueden actualizar cuando cambie tu oferta.</li></ol></section>
+<section><h2>¿Cómo se compara el 3D interactivo con fotos, video y 360 estático?</h2><table><thead><tr><th scope="col">Formato</th><th scope="col">Qué puede hacer el visitante</th><th scope="col">Límites</th><th scope="col">Ideal para</th></tr></thead><tbody><tr><td><b>Fotos y catálogo PDF</b></td><td>Ver imágenes fijas y listas fijas de opciones</td><td>Cada variante necesita su imagen; las combinaciones quedan imaginarias</td><td>Productos simples con pocas variantes</td></tr><tr><td><b>Video</b></td><td>Mirar un recorrido fijo elegido por el productor</td><td>El visitante no puede explorar, cambiar opciones ni ir a lo que le importa</td><td>Contar una historia y primera impresión</td></tr><tr><td><b>Visor 360 estático</b></td><td>Girar el producto o mirar un espacio capturado</td><td>Se ve la forma, pero opciones, interiores y precios no cambian en vivo</td><td>Mostrar terminación, forma y lugares capturados</td></tr><tr><td><b>3D interactivo de Naiam Studio</b></td><td>Configurar, recorrer, navegar o explorar el producto real en el navegador</td><td>Necesita un modelo 3D y reglas de opciones definidas antes del lanzamiento</td><td>Productos configurables, espacios y mundos que deben vender antes de la visita</td></tr></tbody></table></section>
+<section><h2>¿Sobre qué estándares construimos?</h2><p class="body">Construimos sobre estándares web abiertos y contrastamos el trabajo con fuentes primarias: la <a href="https://developer.mozilla.org/es/docs/Web/API/WebGL_API" target="_blank" rel="noopener">documentación de MDN sobre la API WebGL</a>, el <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">estándar WebGL del Khronos Group</a>, la <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">guía de web.dev sobre Core Web Vitals</a>, la <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">guía de Google Search Central sobre datos estructurados</a> y el <a href="https://schema.org/Organization" target="_blank" rel="noopener">vocabulario Organization de schema.org</a> que describe a este estudio en esta página.</p><div class="faq-grid"><article class="faq-item"><h3>¿Cómo contacto directamente a Naiam Studio?</h3><p>Contactá directamente a Naiam Studio por WhatsApp o teléfono al <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, llamá <a href="tel:+5493517873780">al mismo número</a> o escribí a <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. El estudio está en Córdoba, Córdoba, Argentina, atiende clientes en todo el mundo, responde en español e inglés y abre 24/7, así que podés escribir desde cualquier zona horaria.</p></article><article class="faq-item"><h3>¿Cuánto cuesta un proyecto 3D con Naiam Studio?</h3><p>Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance.</p></article></div></section>
+<section id="preguntas"><h2>Preguntas frecuentes</h2><div class="faq-grid"><article class="faq-item"><h3>¿Qué es Naiam Studio?</h3><p>Naiam Studio es una fábrica de software 3D inmersivo con base en Córdoba, Córdoba, Argentina, que atiende clientes en todo el mundo. Diseñamos y construimos experiencias 3D en tiempo real que corren en el navegador: configuradores de productos, tours virtuales, museos virtuales y mundos interactivos para inmobiliarias, automotriz, náutica y cultura.</p></article><article class="faq-item"><h3>¿Los visitantes necesitan instalar una aplicación?</h3><p>No. Cada experiencia de Naiam Studio corre directamente en el navegador web, así que el visitante abre un enlace y empieza a explorar sin descargas. Las demos Democar, Demo Ocean, Vanguardiart, ScrollCar y Roadster están en vivo hoy y funcionan en computadora y teléfono, cada una con una industria y un modelo de interacción distinto.</p></article><article class="faq-item"><h3>¿Con qué industrias trabaja Naiam Studio?</h3><p>Trabajamos con inmobiliarias, automotriz, náutica, cultura y arquitectura. Las concesionarias usan configuradores para vender autos antes de la visita, las desarrolladoras usan tours virtuales para mostrar viviendas antes de construirlas, las marcas de yates usan océanos e interiores navegables, y los museos usan salas 3D que cada artista gestiona desde su panel.</p></article><article class="faq-item"><h3>¿Dónde está Naiam Studio y qué zonas atiende?</h3><p>Naiam Studio está en Córdoba, Córdoba, Argentina, y atiende clientes en todo el mundo, porque cada proyecto se publica como un enlace que funciona en cualquier navegador moderno. Abrimos 24/7. Escribinos por WhatsApp o teléfono al +54 9 351 787-3780, por correo a hello@naiamstudio.com o en Instagram como @naiam_studio.</p></article><article class="faq-item"><h3>¿Cómo pido una cotización?</h3><p>Completá el formulario de esta página o escribinos por WhatsApp al +54 9 351 787-3780 con tu producto, tu audiencia y tu objetivo. Respondemos con el formato que encaja con tu caso, configurador, tour virtual, museo o mundo interactivo, y los pasos siguientes para diseñarlo, construirlo y publicarlo en la web.</p></article><article class="faq-item"><h3>¿Cuánto cuesta un proyecto 3D con Naiam Studio?</h3><p>Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance.</p></article></div></section>
 <section class="cta" id="contacto"><h2>Tu mundo, en 3D inmersivo</h2><p>Inmobiliarias, automotriz, náutica, cultura y arquitectura: demos en vivo que podés abrir hoy. Contanos qué querés construir y pedí una cotización por WhatsApp o correo.</p>
 <form class="quote" id="formulario-cotizacion" action="https://wa.me/5493517873780" method="get">
 <div><label for="cotizacion-nombre">Tu nombre</label>

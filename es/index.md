@@ -65,4 +65,16 @@ Completá el formulario en https://naiamstudio.com/es/#contacto o escribinos por
 - Horario: abierto 24/7
 - Formulario de cotización: https://naiamstudio.com/es/#contacto
 
+## Organización, proceso y comparativa
+
+Por el equipo de Naiam Studio en Córdoba, Córdoba, Argentina. Actualizado el 30 de diciembre de 2026. Naiam Studio es la organización detrás de este sitio y de [Mizpa](https://mizpa.naiamstudio.com/), su diagnóstico de preparación web. Contacto directo: WhatsApp y teléfono +54 9 351 787-3780, correo hello@naiamstudio.com, Instagram [@naiam_studio](https://www.instagram.com/naiam_studio/), abierto 24/7, clientes en todo el mundo en español e inglés.
+
+### ¿Cómo funciona un proyecto y cómo se cotiza?
+
+Descubrimiento, propuesta, producción 3D, revisión, publicación y soporte. No hay un precio único de lista: Naiam Studio cotiza según el alcance, el formato, el modelo 3D, la cantidad de opciones o espacios y el contenido disponible. Enviá tu producto, tu audiencia y tu objetivo para recibir una cotización para ese alcance.
+
+### ¿Cómo se compara el 3D interactivo con fotos, video y 360 estático?
+
+Las fotos y el catálogo PDF muestran variantes fijas, el video muestra un recorrido fijo y el visor 360 estático muestra la forma sin opciones en vivo. El 3D interactivo permite configurar, recorrer o explorar el producto real en el navegador. Su límite es que necesita un modelo 3D y reglas de opciones definidas antes del lanzamiento.
+
 Última actualización: 30 de diciembre de 2026.

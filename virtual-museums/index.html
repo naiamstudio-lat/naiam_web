@@ -36,6 +36,73 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://naiamstudio.com/#organization",
+   "name": "Naiam Studio",
+   "url": "https://naiamstudio.com/",
+   "logo": "https://naiamstudio.com/assets/icon-512.png",
+   "image": "https://naiamstudio.com/assets/og-image.jpg",
+   "description": "Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina. It builds 3D configurators, virtual tours, virtual museums and interactive worlds for clients worldwide.",
+   "email": "hello@naiamstudio.com",
+   "telephone": "+54-9-351-787-3780",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+   },
+   "openingHours": "Mo-Su 00:00-23:59",
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naiam_studio/"
+   ],
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-9-351-787-3780",
+    "email": "hello@naiamstudio.com",
+    "availableLanguage": [
+     "en",
+     "es"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mizpa.naiamstudio.com/#app",
+   "name": "Mizpa",
+   "url": "https://mizpa.naiamstudio.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Mizpa is a website readiness diagnostic by Naiam Studio. It checks whether a site is ready for search engines, AI assistants and agents.",
+   "creator": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
+   }
+  },
+  {
    "@type": "ProfessionalService",
    "@id": "https://naiamstudio.com/#studio",
    "name": "Naiam Studio",
@@ -51,7 +118,13 @@
    "openingHours": "Mo-Su 00:00-23:59",
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
-   ]
+   ],
+   "parentOrganization": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   }
   },
   {
    "@type": "WebPage",
@@ -65,6 +138,12 @@
     "@type": "WebSite",
     "name": "Naiam Studio",
     "url": "https://naiamstudio.com/"
+   },
+   "author": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
    }
   },
   {
@@ -147,6 +226,44 @@
       "@type": "Answer",
       "text": "Artists, galleries, collectives, schools and cultural organizations use virtual museums when they want an exhibition that reaches beyond one building. It also suits physical venues that want a lasting online version of a show after the doors close. That reach matters for culture."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a 3D project with Naiam Studio cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to start a 3D project with Naiam Studio",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Define rooms and exhibitors",
+     "text": "We agree how the museum is organized: by artist, theme or collection, and who manages each room. This structure decides navigation, permissions and how new exhibitors join later."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Build the museum space",
+     "text": "We create the rooms, lighting and movement paths so visitors can explore comfortably in the browser. Works are placed with the scale and spacing that suit each piece and each room."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Add works and texts",
+     "text": "We place the works with titles, artist names and descriptions, and set up the way artists manage their own rooms where that model applies. Text stays short and readable on phones and computers."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Publish and grow",
+     "text": "We test the museum in the browser and publish it as a link you can share anywhere. New rooms, works and themes can be added over time without rebuilding the whole exhibition."
     }
    ]
   }
@@ -168,14 +285,14 @@
 <a class="btn primary" href="/#contact">Request a quote →</a>
 <a class="btn ghost" href="https://vanguardiart.com/" target="_blank" rel="noopener">Visit the Vanguardiart virtual museum ↗</a>
 </div>
-<section><h2>What a virtual museum does</h2><p class="body">A virtual museum gives works a place, not just a page. Visitors enter a room, move toward a piece, read its details and continue to the next work at their own pace. Rooms can be organized by artist, theme or collection, and each room can carry its own text and identity. The result feels closer to visiting an exhibition than scrolling a grid of images, while still being open to anyone with a browser.</p><p class="body">Our Vanguardiart project shows this model in practice: it is a virtual museum where each artist manages their own room. That structure suits collectives and galleries whose exhibitors change over time, because a room can be updated as new work arrives. Naiam Studio builds these experiences to run in the browser, so a visitor follows a link and enters the museum without installing an app or creating an account just to look.</p></section>
+<section><h2>What does a virtual museum do?</h2><p class="body">A virtual museum gives works a place, not just a page. Visitors enter a room, move toward a piece, read its details and continue to the next work at their own pace. Rooms can be organized by artist, theme or collection, and each room can carry its own text and identity. The result feels closer to visiting an exhibition than scrolling a grid of images, while still being open to anyone with a browser.</p><p class="body">Our Vanguardiart project shows this model in practice: it is a virtual museum where each artist manages their own room. That structure suits collectives and galleries whose exhibitors change over time, because a room can be updated as new work arrives. Naiam Studio builds these experiences to run in the browser, so a visitor follows a link and enters the museum without installing an app or creating an account just to look.</p></section>
 <section><h2>Why build a virtual museum</h2><div class="grid"><div class="card"><span class="n">01</span><h3>An exhibition open to anyone</h3><p>Visitors can enter from any city and at any hour, which suits audiences who cannot travel to a physical venue. A link shared on social media or in a newsletter leads straight into the rooms, with no installation step.</p></div><div class="card"><span class="n">02</span><h3>Each artist controls their room</h3><p>In the Vanguardiart model, each artist manages their own room. That gives exhibitors a direct way to present and update their work, while the museum keeps a shared entrance and a consistent visitor experience.</p></div><div class="card"><span class="n">03</span><h3>Works shown in context</h3><p>A piece seen on a wall, at a scale and next to related works, communicates more than an isolated image. Visitors understand size, grouping and intent, and they can move closer when a detail deserves attention.</p></div><div class="card"><span class="n">04</span><h3>No physical space limits</h3><p>A virtual museum is not limited by floor area, hanging systems or the number of rooms a building has. New rooms can be added for new artists or themes without moving walls or closing the exhibition.</p></div><div class="card"><span class="n">05</span><h3>A lasting archive</h3><p>An exhibition can remain visitable after a physical show ends. The rooms preserve the selection and its texts, so the work stays available for audiences, press and future exhibitors who want to see what came before.</p></div></div></section>
-<section><h2>Exhibition formats compared</h2>
+<section><h2>Exhibition formats compared?</h2>
 <table><thead><tr><th scope="col">Format</th><th scope="col">Visitor experience</th><th scope="col">Best for</th></tr></thead><tbody><tr><td><b>Image gallery page</b></td><td>Scroll a grid of works and captions</td><td>Quick catalogs and simple portfolios</td></tr><tr><td><b>Video tour</b></td><td>Watch a fixed route through an exhibition</td><td>Guided presentations with narration</td></tr><tr><td><b>Virtual museum</b></td><td>Move freely between rooms and works</td><td>Exhibitions where place and grouping matter</td></tr><tr><td><b>Museum with artist rooms</b></td><td>Each artist presents and manages a room</td><td>Collectives, galleries and changing exhibitors</td></tr></tbody></table></section>
 <section><h2>How we build your virtual museum</h2><ol class="steps"><li><h3>Define rooms and exhibitors</h3>We agree how the museum is organized: by artist, theme or collection, and who manages each room. This structure decides navigation, permissions and how new exhibitors join later.</li><li><h3>Build the museum space</h3>We create the rooms, lighting and movement paths so visitors can explore comfortably in the browser. Works are placed with the scale and spacing that suit each piece and each room.</li><li><h3>Add works and texts</h3>We place the works with titles, artist names and descriptions, and set up the way artists manage their own rooms where that model applies. Text stays short and readable on phones and computers.</li><li><h3>Publish and grow</h3>We test the museum in the browser and publish it as a link you can share anywhere. New rooms, works and themes can be added over time without rebuilding the whole exhibition.</li></ol></section>
-<section><h2>Why Naiam Studio</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. We built Vanguardiart, a virtual museum where each artist manages their own room, alongside browser-based worlds, configurators and diagnostics such as Mizpa. Everything runs in the browser without an app install. Contact hello@naiamstudio.com or WhatsApp +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
-<section id="faq"><h2>Virtual museum questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is a virtual museum?</h3><p>A virtual museum is an online exhibition space that visitors explore in 3D from their browser, moving between rooms and viewing works in context. It lets artists, galleries and cultural organizations present an exhibition to people anywhere, without travel or fixed opening hours.</p></article><article class="faq-item"><h3>Can each artist manage their own room?</h3><p>Yes. In our Vanguardiart virtual museum, each artist manages their own room. That model suits collectives and galleries with changing exhibitors, because artists can present and update their work while the museum keeps one shared entrance and visitor experience. That structure supports growth over time.</p></article><article class="faq-item"><h3>Do visitors need to install an app?</h3><p>No. The museum runs in the web browser, so visitors open a link and enter at once on a phone, tablet or computer. This makes the exhibition easy to share through social media, newsletters, press coverage and QR codes in physical spaces.</p></article><article class="faq-item"><h3>Can new rooms be added later?</h3><p>Yes. A virtual museum can grow room by room as new artists, themes or collections join. Because there are no physical walls to move, adding a room does not require closing the exhibition or rebuilding the spaces that already exist.</p></article><article class="faq-item"><h3>Who is a virtual museum for?</h3><p>Artists, galleries, collectives, schools and cultural organizations use virtual museums when they want an exhibition that reaches beyond one building. It also suits physical venues that want a lasting online version of a show after the doors close. That reach matters for culture.</p></article></div></section>
-<section><h2>Explore the other formats</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
+<section><h2>Why work with Naiam Studio?</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. We built Vanguardiart, a virtual museum where each artist manages their own room, alongside browser-based worlds, configurators and diagnostics such as Mizpa. Everything runs in the browser without an app install. Contact hello@naiamstudio.com or WhatsApp +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
+<section><h2>How is this project priced, and what standards does it use?</h2><p class="body">Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope.</p><p class="body">We build on open web standards and check our work against primary sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" target="_blank" rel="noopener">MDN documentation for the WebGL API</a>, the <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">Khronos Group WebGL standard</a>, <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev guidance on Core Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Search Central guidance on structured data</a> and the <a href="https://schema.org/Organization" target="_blank" rel="noopener">schema.org Organization vocabulary</a> that describes this studio on this page.</p><div class="faq-grid"><article class="faq-item"><h3>How do I contact Naiam Studio directly?</h3><p>Contact Naiam Studio directly on WhatsApp or by phone at <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, call <a href="tel:+5493517873780">the same number</a>, or email <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. The studio is in Córdoba, Córdoba, Argentina, serves clients worldwide, answers in English and Spanish, and is open 24/7, so you can write from any time zone.</p></article></div></section><section id="faq"><h2>Virtual museum questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is a virtual museum?</h3><p>A virtual museum is an online exhibition space that visitors explore in 3D from their browser, moving between rooms and viewing works in context. It lets artists, galleries and cultural organizations present an exhibition to people anywhere, without travel or fixed opening hours.</p></article><article class="faq-item"><h3>Can each artist manage their own room?</h3><p>Yes. In our Vanguardiart virtual museum, each artist manages their own room. That model suits collectives and galleries with changing exhibitors, because artists can present and update their work while the museum keeps one shared entrance and visitor experience. That structure supports growth over time.</p></article><article class="faq-item"><h3>Do visitors need to install an app?</h3><p>No. The museum runs in the web browser, so visitors open a link and enter at once on a phone, tablet or computer. This makes the exhibition easy to share through social media, newsletters, press coverage and QR codes in physical spaces.</p></article><article class="faq-item"><h3>Can new rooms be added later?</h3><p>Yes. A virtual museum can grow room by room as new artists, themes or collections join. Because there are no physical walls to move, adding a room does not require closing the exhibition or rebuilding the spaces that already exist.</p></article><article class="faq-item"><h3>Who is a virtual museum for?</h3><p>Artists, galleries, collectives, schools and cultural organizations use virtual museums when they want an exhibition that reaches beyond one building. It also suits physical venues that want a lasting online version of a show after the doors close. That reach matters for culture.</p></article></div></section>
+<section><h2>What other formats can you explore?</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
 <section class="cta"><h2>Build your virtual museum</h2><p>Tell us about your artists, collection or exhibition idea. Email hello@naiamstudio.com or message us on WhatsApp at +54 9 351 787-3780. Naiam Studio is open 24/7 and serves clients worldwide from Córdoba, Argentina.</p>
 <div class="actions">
 <a class="btn primary" href="/#contact">Request a quote →</a>

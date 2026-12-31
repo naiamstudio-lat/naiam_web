@@ -68,4 +68,16 @@ Start by opening a live demo on this page, then message us on WhatsApp at +54 9 
 
 Naiam Studio, Córdoba, Córdoba, Argentina — serving clients worldwide. Open 24/7. Phone and WhatsApp: +54 9 351 787-3780. Email: hello@naiamstudio.com. Instagram: [@naiam_studio](https://www.instagram.com/naiam_studio/). Web: https://naiamstudio.com/
 
+## Organization, process and comparison
+
+By the Naiam Studio team in Córdoba, Córdoba, Argentina. Updated December 30, 2026. Naiam Studio is the organization behind this site and behind [Mizpa](https://mizpa.naiamstudio.com/), its website readiness diagnostic. Direct contact: WhatsApp and phone +54 9 351 787-3780, email hello@naiamstudio.com, Instagram [@naiam_studio](https://www.instagram.com/naiam_studio/), open 24/7, serving clients worldwide in English and Spanish.
+
+### How does a project work, and how is it priced?
+
+Discovery, proposal, 3D production, review, then publish and support. There is no single list price: Naiam Studio quotes by scope, based on the format, the 3D model, the number of options or spaces, and the content available. Send your product, audience and goal to get a quote for that scope.
+
+### How does interactive 3D compare with photos, video and static 360?
+
+Photos and PDF catalogues show fixed variants, video shows one fixed path, and a static 360 viewer shows shape without live options. Interactive 3D lets the visitor configure, walk or explore the real product in the browser. Its limit is that it needs a 3D model and defined option rules before launch.
+
 Last updated: December 30, 2026.

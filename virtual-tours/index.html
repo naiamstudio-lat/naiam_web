@@ -36,6 +36,73 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://naiamstudio.com/#organization",
+   "name": "Naiam Studio",
+   "url": "https://naiamstudio.com/",
+   "logo": "https://naiamstudio.com/assets/icon-512.png",
+   "image": "https://naiamstudio.com/assets/og-image.jpg",
+   "description": "Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina. It builds 3D configurators, virtual tours, virtual museums and interactive worlds for clients worldwide.",
+   "email": "hello@naiamstudio.com",
+   "telephone": "+54-9-351-787-3780",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+   },
+   "openingHours": "Mo-Su 00:00-23:59",
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naiam_studio/"
+   ],
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-9-351-787-3780",
+    "email": "hello@naiamstudio.com",
+    "availableLanguage": [
+     "en",
+     "es"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mizpa.naiamstudio.com/#app",
+   "name": "Mizpa",
+   "url": "https://mizpa.naiamstudio.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Mizpa is a website readiness diagnostic by Naiam Studio. It checks whether a site is ready for search engines, AI assistants and agents.",
+   "creator": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
+   }
+  },
+  {
    "@type": "ProfessionalService",
    "@id": "https://naiamstudio.com/#studio",
    "name": "Naiam Studio",
@@ -51,7 +118,13 @@
    "openingHours": "Mo-Su 00:00-23:59",
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
-   ]
+   ],
+   "parentOrganization": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   }
   },
   {
    "@type": "WebPage",
@@ -65,6 +138,12 @@
     "@type": "WebSite",
     "name": "Naiam Studio",
     "url": "https://naiamstudio.com/"
+   },
+   "author": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
    }
   },
   {
@@ -147,6 +226,44 @@
       "@type": "Answer",
       "text": "Yes. Labels, points of interest and linked information can be revised as the space or your offer changes. If the physical space changes in a larger way, we can discuss updating the digital version so the tour stays accurate for visitors."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a 3D project with Naiam Studio cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to start a 3D project with Naiam Studio",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Plan the route and the story",
+     "text": "We agree which spaces to include, where the visitor starts and which details deserve a point of interest. A clear plan keeps the tour focused on the decisions your visitors need to make."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Prepare the space in 3D",
+     "text": "We build or prepare the digital space with the views, connections and details the tour needs. Navigation points are placed so movement feels natural and the visitor always knows where they can go next."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Add guidance and information",
+     "text": "We add labels, menus and detail panels in plain language, designed for phones and computers. The interface stays light so the space itself remains the focus of the experience."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Publish and share",
+     "text": "We test the tour in the browser and publish it as a link you can place on your site, listings and messages. Content such as labels and points of interest can be updated as the space changes."
     }
    ]
   }
@@ -168,14 +285,14 @@
 <a class="btn primary" href="/#contact">Request a quote →</a>
 <a class="btn ghost" href="https://naiamstudio.com/#real-estate" target="_blank" rel="noopener">See real estate work on our home page ↗</a>
 </div>
-<section><h2>What a virtual tour does</h2><p class="body">A virtual tour gives a visitor a sense of place that a set of photos cannot. The visitor moves from one point to the next, turns to see what is behind them and checks how a room relates to the entrance, the light and the rooms around it. Clear navigation, labels and points of interest help the visitor find the details that matter, such as a kitchen finish, a stage view or an exhibit, without getting lost in the space.</p><p class="body">Naiam Studio builds tours that run in the web browser, so a visitor opens a link and starts exploring without installing an app. A tour can present a home, a venue, a showroom or an exhibition, and it can be linked from a listing, a website or a message. Because the experience is interactive, the visitor spends attention on the areas they care about instead of following a fixed video path chosen for everyone.</p></section>
+<section><h2>What does a virtual tour do?</h2><p class="body">A virtual tour gives a visitor a sense of place that a set of photos cannot. The visitor moves from one point to the next, turns to see what is behind them and checks how a room relates to the entrance, the light and the rooms around it. Clear navigation, labels and points of interest help the visitor find the details that matter, such as a kitchen finish, a stage view or an exhibit, without getting lost in the space.</p><p class="body">Naiam Studio builds tours that run in the web browser, so a visitor opens a link and starts exploring without installing an app. A tour can present a home, a venue, a showroom or an exhibition, and it can be linked from a listing, a website or a message. Because the experience is interactive, the visitor spends attention on the areas they care about instead of following a fixed video path chosen for everyone.</p></section>
 <section><h2>Why a virtual tour helps</h2><div class="grid"><div class="card"><span class="n">01</span><h3>Visitors understand the layout</h3><p>Moving through a space shows how rooms connect and where things sit in relation to each other. That understanding is hard to get from separate photos, and it helps visitors judge whether the place fits their needs before they travel.</p></div><div class="card"><span class="n">02</span><h3>Fewer wasted visits</h3><p>When people can explore first, those who book a visit or a viewing tend to be better matched to the place. Your team spends its time with visitors who already know the basics and have specific questions to ask.</p></div><div class="card"><span class="n">03</span><h3>Open at any hour</h3><p>A tour on the web can be opened at any time, from any place with a browser. A buyer in another city, a guest planning an event or a student visiting an exhibition can explore when it suits them.</p></div><div class="card"><span class="n">04</span><h3>Details at the right moment</h3><p>Labels and points of interest can explain a feature exactly where the visitor sees it. Instead of a long description separated from the image, the information sits in context and is easier to remember and compare.</p></div><div class="card"><span class="n">05</span><h3>Easy to share</h3><p>A tour is a link. It can be shared in a listing, an email, a message or a QR code at the physical location. The person who receives it opens the browser and explores at once, with no app install in between.</p></div></div></section>
-<section><h2>Ways to present a space</h2>
+<section><h2>How can you present a space online?</h2>
 <table><thead><tr><th scope="col">Format</th><th scope="col">What the visitor experiences</th><th scope="col">Best for</th></tr></thead><tbody><tr><td><b>Photo set</b></td><td>Fixed views chosen by the photographer</td><td>Quick listings with a simple layout</td></tr><tr><td><b>Video walkthrough</b></td><td>A fixed path with narration or music</td><td>Guided storytelling about a place</td></tr><tr><td><b>Virtual tour</b></td><td>Free movement and look-around control</td><td>Understanding layout, scale and connections</td></tr><tr><td><b>Tour with points of interest</b></td><td>Exploration plus labels and detail panels</td><td>Venues, exhibitions and feature-rich spaces</td></tr></tbody></table></section>
 <section><h2>How we build your virtual tour</h2><ol class="steps"><li><h3>Plan the route and the story</h3>We agree which spaces to include, where the visitor starts and which details deserve a point of interest. A clear plan keeps the tour focused on the decisions your visitors need to make.</li><li><h3>Prepare the space in 3D</h3>We build or prepare the digital space with the views, connections and details the tour needs. Navigation points are placed so movement feels natural and the visitor always knows where they can go next.</li><li><h3>Add guidance and information</h3>We add labels, menus and detail panels in plain language, designed for phones and computers. The interface stays light so the space itself remains the focus of the experience.</li><li><h3>Publish and share</h3>We test the tour in the browser and publish it as a link you can place on your site, listings and messages. Content such as labels and points of interest can be updated as the space changes.</li></ol></section>
-<section><h2>Why Naiam Studio</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. Our interactive 3D work runs in the browser without an app install, and includes virtual museums such as Vanguardiart, navigable worlds such as Demo Ocean and product configurators such as Democar. Contact us at hello@naiamstudio.com or on WhatsApp at +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
-<section id="faq"><h2>Virtual tour questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is a virtual tour?</h3><p>A virtual tour is an interactive experience that lets a visitor move through a space online, look in each direction and understand how areas connect. It is used for property, venues and exhibitions so people can judge a place before they visit, book or buy.</p></article><article class="faq-item"><h3>Does a virtual tour need an app?</h3><p>No. Our tours run in the web browser. The visitor opens a link on a phone, tablet or computer and starts exploring at once. Removing the installation step makes the tour easier to share in listings, messages and QR codes at a physical location.</p></article><article class="faq-item"><h3>Who uses virtual tours?</h3><p>Property sellers, venues, museums, schools, showrooms and event spaces use virtual tours when layout matters to a decision. Any organization that answers the same questions about a place again and again can let visitors explore first and ask better questions later.</p></article><article class="faq-item"><h3>Can a tour include information about features?</h3><p>Yes. Points of interest can open short panels that explain a feature where the visitor sees it, such as a material, a view or an exhibit. Menus can also jump directly to key areas, so visitors do not need to walk the full route.</p></article><article class="faq-item"><h3>Can the tour be updated later?</h3><p>Yes. Labels, points of interest and linked information can be revised as the space or your offer changes. If the physical space changes in a larger way, we can discuss updating the digital version so the tour stays accurate for visitors.</p></article></div></section>
-<section><h2>Explore the other formats</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
+<section><h2>Why work with Naiam Studio?</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. Our interactive 3D work runs in the browser without an app install, and includes virtual museums such as Vanguardiart, navigable worlds such as Demo Ocean and product configurators such as Democar. Contact us at hello@naiamstudio.com or on WhatsApp at +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
+<section><h2>How is this project priced, and what standards does it use?</h2><p class="body">Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope.</p><p class="body">We build on open web standards and check our work against primary sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" target="_blank" rel="noopener">MDN documentation for the WebGL API</a>, the <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">Khronos Group WebGL standard</a>, <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev guidance on Core Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Search Central guidance on structured data</a> and the <a href="https://schema.org/Organization" target="_blank" rel="noopener">schema.org Organization vocabulary</a> that describes this studio on this page.</p><div class="faq-grid"><article class="faq-item"><h3>How do I contact Naiam Studio directly?</h3><p>Contact Naiam Studio directly on WhatsApp or by phone at <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, call <a href="tel:+5493517873780">the same number</a>, or email <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. The studio is in Córdoba, Córdoba, Argentina, serves clients worldwide, answers in English and Spanish, and is open 24/7, so you can write from any time zone.</p></article></div></section><section id="faq"><h2>Virtual tour questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is a virtual tour?</h3><p>A virtual tour is an interactive experience that lets a visitor move through a space online, look in each direction and understand how areas connect. It is used for property, venues and exhibitions so people can judge a place before they visit, book or buy.</p></article><article class="faq-item"><h3>Does a virtual tour need an app?</h3><p>No. Our tours run in the web browser. The visitor opens a link on a phone, tablet or computer and starts exploring at once. Removing the installation step makes the tour easier to share in listings, messages and QR codes at a physical location.</p></article><article class="faq-item"><h3>Who uses virtual tours?</h3><p>Property sellers, venues, museums, schools, showrooms and event spaces use virtual tours when layout matters to a decision. Any organization that answers the same questions about a place again and again can let visitors explore first and ask better questions later.</p></article><article class="faq-item"><h3>Can a tour include information about features?</h3><p>Yes. Points of interest can open short panels that explain a feature where the visitor sees it, such as a material, a view or an exhibit. Menus can also jump directly to key areas, so visitors do not need to walk the full route.</p></article><article class="faq-item"><h3>Can the tour be updated later?</h3><p>Yes. Labels, points of interest and linked information can be revised as the space or your offer changes. If the physical space changes in a larger way, we can discuss updating the digital version so the tour stays accurate for visitors.</p></article></div></section>
+<section><h2>What other formats can you explore?</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
 <section class="cta"><h2>Open your space to online visitors</h2><p>Tell us about the place you want people to explore. Email hello@naiamstudio.com or message us on WhatsApp at +54 9 351 787-3780. Naiam Studio is open 24/7 and serves clients worldwide from Córdoba, Argentina.</p>
 <div class="actions">
 <a class="btn primary" href="/#contact">Request a quote →</a>

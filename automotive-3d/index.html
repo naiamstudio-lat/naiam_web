@@ -36,6 +36,73 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://naiamstudio.com/#organization",
+   "name": "Naiam Studio",
+   "url": "https://naiamstudio.com/",
+   "logo": "https://naiamstudio.com/assets/icon-512.png",
+   "image": "https://naiamstudio.com/assets/og-image.jpg",
+   "description": "Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina. It builds 3D configurators, virtual tours, virtual museums and interactive worlds for clients worldwide.",
+   "email": "hello@naiamstudio.com",
+   "telephone": "+54-9-351-787-3780",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+   },
+   "openingHours": "Mo-Su 00:00-23:59",
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naiam_studio/"
+   ],
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-9-351-787-3780",
+    "email": "hello@naiamstudio.com",
+    "availableLanguage": [
+     "en",
+     "es"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mizpa.naiamstudio.com/#app",
+   "name": "Mizpa",
+   "url": "https://mizpa.naiamstudio.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Mizpa is a website readiness diagnostic by Naiam Studio. It checks whether a site is ready for search engines, AI assistants and agents.",
+   "creator": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
+   }
+  },
+  {
    "@type": "ProfessionalService",
    "@id": "https://naiamstudio.com/#studio",
    "name": "Naiam Studio",
@@ -51,7 +118,13 @@
    "openingHours": "Mo-Su 00:00-23:59",
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
-   ]
+   ],
+   "parentOrganization": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   }
   },
   {
    "@type": "WebPage",
@@ -65,6 +138,12 @@
     "@type": "WebSite",
     "name": "Naiam Studio",
     "url": "https://naiamstudio.com/"
+   },
+   "author": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
    }
   },
   {
@@ -147,6 +226,44 @@
       "@type": "Answer",
       "text": "Dealers selling configurable cars, workshops selling protection and tint, and brands running campaigns all use automotive 3D. If customers ask how a combination or service looks on the car, an interactive model can answer visually before they visit. That answer builds real confidence."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a 3D project with Naiam Studio cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to start a 3D project with Naiam Studio",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Define the decision",
+     "text": "We agree what the customer should decide: a specification, a service or simply to engage with the brand. That decision shapes the model, the controls and the next step the experience offers."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Build the car in 3D",
+     "text": "We create or prepare the vehicle model with the parts, materials and views the experience needs. Configurable elements are separated so each choice updates cleanly and the car always looks correct."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Design controls and next steps",
+     "text": "We design clear controls for phones and computers and connect the experience to your enquiry or booking route. Labels use plain language so a first-time visitor understands each option without help."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Test, publish and update",
+     "text": "We test the experience in the browser, publish it as a link for your site and campaigns, and refine it with your feedback. Colors, options and services can be updated as your offer changes."
     }
    ]
   }
@@ -168,14 +285,14 @@
 <a class="btn primary" href="/#contact">Request a quote →</a>
 <a class="btn ghost" href="https://scrollcar.naiamstudio.com/" target="_blank" rel="noopener">Try the ScrollCar PPF and tint demo ↗</a>
 </div>
-<section><h2>What automotive 3D does</h2><p class="body">Automotive 3D puts the car in the customer&#x27;s hands before they reach the showroom or workshop. A configurator lets them change color, wheels and options and see the result at once, as our Democar demo shows. A service preview lets them see how paint protection film or window tint changes the look of a vehicle and then move toward booking, as in our ScrollCar demo for PPF and tint with booking.</p><p class="body">The same technology can go further: our Roadster demo is a physical driving simulator that runs in the browser. Naiam Studio builds these experiences without an app install, so a customer opens a link from your site, a campaign or a message and starts exploring on a phone, tablet or computer. Each experience is shaped around the decision your customer needs to make, from choosing a specification to booking a service.</p></section>
+<section><h2>What automotive 3D do?</h2><p class="body">Automotive 3D puts the car in the customer&#x27;s hands before they reach the showroom or workshop. A configurator lets them change color, wheels and options and see the result at once, as our Democar demo shows. A service preview lets them see how paint protection film or window tint changes the look of a vehicle and then move toward booking, as in our ScrollCar demo for PPF and tint with booking.</p><p class="body">The same technology can go further: our Roadster demo is a physical driving simulator that runs in the browser. Naiam Studio builds these experiences without an app install, so a customer opens a link from your site, a campaign or a message and starts exploring on a phone, tablet or computer. Each experience is shaped around the decision your customer needs to make, from choosing a specification to booking a service.</p></section>
 <section><h2>Why automotive businesses use 3D</h2><div class="grid"><div class="card"><span class="n">01</span><h3>Customers build their exact car</h3><p>Changing color, wheels and options on a live model makes the specification concrete. Customers arrive at the sales conversation knowing which version they want, instead of describing a combination they have only imagined from a brochure.</p></div><div class="card"><span class="n">02</span><h3>Services become visible</h3><p>Paint protection film and window tint are hard to judge from a price list. A preview shows the effect on the vehicle itself, so customers understand what they are booking and can compare options with more confidence.</p></div><div class="card"><span class="n">03</span><h3>Booking starts from the preview</h3><p>In ScrollCar, the PPF and tint preview connects to booking. When exploration and the next step sit in one experience, interested customers can act while their choice is clear, instead of starting again on another page.</p></div><div class="card"><span class="n">04</span><h3>Every combination, one model</h3><p>A single 3D car can show combinations that would need many physical vehicles to document. When colors or options change, the model can be updated without photographing a new car for each version of the range.</p></div><div class="card"><span class="n">05</span><h3>Engagement that travels</h3><p>A browser-based experience is a link that can be shared in campaigns, social posts and messages. A driving simulator such as Roadster gives people a reason to stay, play and remember the brand behind the experience.</p></div></div></section>
-<section><h2>Automotive 3D formats</h2>
+<section><h2>Which automotive 3D format fits your business?</h2>
 <table><thead><tr><th scope="col">Format</th><th scope="col">What the customer does</th><th scope="col">Best for</th></tr></thead><tbody><tr><td><b>Photo gallery</b></td><td>View fixed images of selected cars</td><td>Stock listings with standard specifications</td></tr><tr><td><b>Car configurator</b></td><td>Change color, wheels and options live</td><td>Dealers and brands selling configurable cars</td></tr><tr><td><b>Service preview with booking</b></td><td>Preview PPF or tint, then book the service</td><td>Workshops selling protection and tint</td></tr><tr><td><b>Driving simulator</b></td><td>Drive a simulated car in the browser</td><td>Campaigns and brand engagement</td></tr></tbody></table></section>
 <section><h2>How we build your automotive experience</h2><ol class="steps"><li><h3>Define the decision</h3>We agree what the customer should decide: a specification, a service or simply to engage with the brand. That decision shapes the model, the controls and the next step the experience offers.</li><li><h3>Build the car in 3D</h3>We create or prepare the vehicle model with the parts, materials and views the experience needs. Configurable elements are separated so each choice updates cleanly and the car always looks correct.</li><li><h3>Design controls and next steps</h3>We design clear controls for phones and computers and connect the experience to your enquiry or booking route. Labels use plain language so a first-time visitor understands each option without help.</li><li><h3>Test, publish and update</h3>We test the experience in the browser, publish it as a link for your site and campaigns, and refine it with your feedback. Colors, options and services can be updated as your offer changes.</li></ol></section>
-<section><h2>Why Naiam Studio</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. Our automotive demos include Democar, a car configurator, ScrollCar, a PPF and tint preview with booking, and Roadster, a physical driving simulator. All run in the browser without an app install. Contact hello@naiamstudio.com or WhatsApp +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
-<section id="faq"><h2>Automotive 3D questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is automotive 3D?</h3><p>Automotive 3D is an interactive web experience where customers configure a car, preview services such as paint protection film and window tint, or drive a simulated vehicle in the browser. Dealers, workshops and brands use it to support decisions before a visit or booking.</p></article><article class="faq-item"><h3>Can customers preview PPF and window tint?</h3><p>Yes. Our ScrollCar demo previews paint protection film and tint on a vehicle and connects the preview to booking. Seeing the effect on the car itself helps customers compare options and understand the service before they commit to an appointment.</p></article><article class="faq-item"><h3>Do customers need to install an app?</h3><p>No. Democar, ScrollCar and Roadster all run in the web browser. A customer opens a link from your site, a campaign or a message and starts at once on a phone, tablet or computer, with no download in between. That simplicity helps every visitor.</p></article><article class="faq-item"><h3>Can a configurator send choices to sales?</h3><p>Yes. The selected color, wheels and options can be summarized and connected to an enquiry route such as email or WhatsApp. Your team receives the exact specification the customer built, which makes the first sales conversation specific and productive. That clarity helps both sides.</p></article><article class="faq-item"><h3>Who is automotive 3D for?</h3><p>Dealers selling configurable cars, workshops selling protection and tint, and brands running campaigns all use automotive 3D. If customers ask how a combination or service looks on the car, an interactive model can answer visually before they visit. That answer builds real confidence.</p></article></div></section>
-<section><h2>Explore the other formats</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
+<section><h2>Why work with Naiam Studio?</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. Our automotive demos include Democar, a car configurator, ScrollCar, a PPF and tint preview with booking, and Roadster, a physical driving simulator. All run in the browser without an app install. Contact hello@naiamstudio.com or WhatsApp +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
+<section><h2>How is this project priced, and what standards does it use?</h2><p class="body">Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope.</p><p class="body">We build on open web standards and check our work against primary sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" target="_blank" rel="noopener">MDN documentation for the WebGL API</a>, the <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">Khronos Group WebGL standard</a>, <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev guidance on Core Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Search Central guidance on structured data</a> and the <a href="https://schema.org/Organization" target="_blank" rel="noopener">schema.org Organization vocabulary</a> that describes this studio on this page.</p><div class="faq-grid"><article class="faq-item"><h3>How do I contact Naiam Studio directly?</h3><p>Contact Naiam Studio directly on WhatsApp or by phone at <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, call <a href="tel:+5493517873780">the same number</a>, or email <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. The studio is in Córdoba, Córdoba, Argentina, serves clients worldwide, answers in English and Spanish, and is open 24/7, so you can write from any time zone.</p></article></div></section><section id="faq"><h2>Automotive 3D questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is automotive 3D?</h3><p>Automotive 3D is an interactive web experience where customers configure a car, preview services such as paint protection film and window tint, or drive a simulated vehicle in the browser. Dealers, workshops and brands use it to support decisions before a visit or booking.</p></article><article class="faq-item"><h3>Can customers preview PPF and window tint?</h3><p>Yes. Our ScrollCar demo previews paint protection film and tint on a vehicle and connects the preview to booking. Seeing the effect on the car itself helps customers compare options and understand the service before they commit to an appointment.</p></article><article class="faq-item"><h3>Do customers need to install an app?</h3><p>No. Democar, ScrollCar and Roadster all run in the web browser. A customer opens a link from your site, a campaign or a message and starts at once on a phone, tablet or computer, with no download in between. That simplicity helps every visitor.</p></article><article class="faq-item"><h3>Can a configurator send choices to sales?</h3><p>Yes. The selected color, wheels and options can be summarized and connected to an enquiry route such as email or WhatsApp. Your team receives the exact specification the customer built, which makes the first sales conversation specific and productive. That clarity helps both sides.</p></article><article class="faq-item"><h3>Who is automotive 3D for?</h3><p>Dealers selling configurable cars, workshops selling protection and tint, and brands running campaigns all use automotive 3D. If customers ask how a combination or service looks on the car, an interactive model can answer visually before they visit. That answer builds real confidence.</p></article></div></section>
+<section><h2>What other formats can you explore?</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
 <section class="cta"><h2>Put your cars in customers&#x27; hands</h2><p>Tell us about your cars, services or campaign idea. Email hello@naiamstudio.com or message us on WhatsApp at +54 9 351 787-3780. Naiam Studio is open 24/7 and serves clients worldwide from Córdoba, Argentina.</p>
 <div class="actions">
 <a class="btn primary" href="/#contact">Request a quote →</a>

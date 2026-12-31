@@ -36,6 +36,73 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://naiamstudio.com/#organization",
+   "name": "Naiam Studio",
+   "url": "https://naiamstudio.com/",
+   "logo": "https://naiamstudio.com/assets/icon-512.png",
+   "image": "https://naiamstudio.com/assets/og-image.jpg",
+   "description": "Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina. It builds 3D configurators, virtual tours, virtual museums and interactive worlds for clients worldwide.",
+   "email": "hello@naiamstudio.com",
+   "telephone": "+54-9-351-787-3780",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+   },
+   "openingHours": "Mo-Su 00:00-23:59",
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naiam_studio/"
+   ],
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-9-351-787-3780",
+    "email": "hello@naiamstudio.com",
+    "availableLanguage": [
+     "en",
+     "es"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mizpa.naiamstudio.com/#app",
+   "name": "Mizpa",
+   "url": "https://mizpa.naiamstudio.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Mizpa is a website readiness diagnostic by Naiam Studio. It checks whether a site is ready for search engines, AI assistants and agents.",
+   "creator": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
+   }
+  },
+  {
    "@type": "ProfessionalService",
    "@id": "https://naiamstudio.com/#studio",
    "name": "Naiam Studio",
@@ -51,7 +118,13 @@
    "openingHours": "Mo-Su 00:00-23:59",
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
-   ]
+   ],
+   "parentOrganization": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   }
   },
   {
    "@type": "WebPage",
@@ -65,6 +138,12 @@
     "@type": "WebSite",
     "name": "Naiam Studio",
     "url": "https://naiamstudio.com/"
+   },
+   "author": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
    }
   },
   {
@@ -147,6 +226,44 @@
       "@type": "Answer",
       "text": "Yes. Because the configurator is built from a model, materials and defined option rules, colors and choices can be revised as your range changes. We can also add new option groups later, as long as the product structure supports them and the interface stays clear."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a 3D project with Naiam Studio cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to start a 3D project with Naiam Studio",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Define the product and its rules",
+     "text": "We list the option groups, the choices inside each group and the rules that connect them, such as which parts can be combined. This step keeps the configurator accurate and prevents combinations you do not sell."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Build and prepare the 3D model",
+     "text": "We create or prepare the model with the parts, materials and camera views the experience needs. Each configurable element is separated so it can change cleanly when the visitor makes a selection."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Design the interface",
+     "text": "We design controls that are clear on small and large screens, with labels in plain language and feedback the visitor can see at once. The goal is that a first-time visitor understands the choices without instructions."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Test, publish and refine",
+     "text": "We test the experience in the browser, check each option and view, and publish it so it can be linked from your channels. After launch, options and materials can be refined as your product range changes."
     }
    ]
   }
@@ -168,14 +285,14 @@
 <a class="btn primary" href="/#contact">Request a quote →</a>
 <a class="btn ghost" href="https://democar.naiamstudio.com/" target="_blank" rel="noopener">Try the Democar configurator demo ↗</a>
 </div>
-<section><h2>What a 3D configurator does</h2><p class="body">A 3D configurator replaces a static gallery with a product the visitor can turn, zoom and change. The visitor selects a paint color, a wheel design, an interior material or an optional part, and the model updates at once. The experience runs in the web browser, so the visitor does not install an app and does not wait for a download from an app store. A clear interface keeps each choice visible, and a summary can show the selected options before the visitor sends an enquiry.</p><p class="body">Naiam Studio builds configurators around the way your product is actually sold. We define the option groups, the rules that connect them and the views that best show each choice. Our Democar demo shows the idea with a car: the visitor changes the vehicle in the browser and sees each decision on the model. The same approach can serve a yacht builder, a furniture maker or any seller whose product has meaningful variants that are hard to explain with photos alone.</p></section>
+<section><h2>What does a 3D configurator do?</h2><p class="body">A 3D configurator replaces a static gallery with a product the visitor can turn, zoom and change. The visitor selects a paint color, a wheel design, an interior material or an optional part, and the model updates at once. The experience runs in the web browser, so the visitor does not install an app and does not wait for a download from an app store. A clear interface keeps each choice visible, and a summary can show the selected options before the visitor sends an enquiry.</p><p class="body">Naiam Studio builds configurators around the way your product is actually sold. We define the option groups, the rules that connect them and the views that best show each choice. Our Democar demo shows the idea with a car: the visitor changes the vehicle in the browser and sees each decision on the model. The same approach can serve a yacht builder, a furniture maker or any seller whose product has meaningful variants that are hard to explain with photos alone.</p></section>
 <section><h2>Why sellers use a 3D configurator</h2><div class="grid"><div class="card"><span class="n">01</span><h3>Customers see their exact product</h3><p>Instead of imagining a color from a small swatch, the buyer sees the full product with that color, material and option set applied. This makes the choice concrete and reduces the gap between what the customer expects and what they later receive.</p></div><div class="card"><span class="n">02</span><h3>Fewer basic questions for sales</h3><p>When visitors can test combinations on their own, they arrive at the sales conversation with a clearer idea of what they want. The team can then focus on advice, availability and terms instead of describing every variant from the start.</p></div><div class="card"><span class="n">03</span><h3>Every variant without a photo shoot</h3><p>A single 3D model can show combinations that would need many physical units and many photo sessions to document. When an option changes, the model and its materials can be updated without rebuilding a full gallery for each version.</p></div><div class="card"><span class="n">04</span><h3>Works from a link</h3><p>The configurator lives on the web, so it can be linked from your site, a campaign, a message or a QR code. The visitor opens the link and starts at once in the browser, on a phone, a tablet or a computer.</p></div><div class="card"><span class="n">05</span><h3>A summary that supports the enquiry</h3><p>The selected options can be presented in a clear summary that the visitor reviews before contact. That summary gives your team a precise starting point and helps the customer remember exactly which version they chose and why.</p></div></div></section>
-<section><h2>Configurator options compared</h2>
+<section><h2>Configurator options compared?</h2>
 <table><thead><tr><th scope="col">Approach</th><th scope="col">What the visitor can do</th><th scope="col">Best for</th></tr></thead><tbody><tr><td><b>Photo gallery</b></td><td>View fixed images of selected versions</td><td>Simple products with few variants</td></tr><tr><td><b>360 viewer</b></td><td>Turn the product and inspect it from each side</td><td>Showing shape, finish and detail</td></tr><tr><td><b>3D configurator</b></td><td>Change colors, materials, parts and options live</td><td>Configurable products with many combinations</td></tr><tr><td><b>Configurator with enquiry summary</b></td><td>Build a version and send the selected options</td><td>Sales teams that quote from a chosen specification</td></tr></tbody></table></section>
 <section><h2>How we build your configurator</h2><ol class="steps"><li><h3>Define the product and its rules</h3>We list the option groups, the choices inside each group and the rules that connect them, such as which parts can be combined. This step keeps the configurator accurate and prevents combinations you do not sell.</li><li><h3>Build and prepare the 3D model</h3>We create or prepare the model with the parts, materials and camera views the experience needs. Each configurable element is separated so it can change cleanly when the visitor makes a selection.</li><li><h3>Design the interface</h3>We design controls that are clear on small and large screens, with labels in plain language and feedback the visitor can see at once. The goal is that a first-time visitor understands the choices without instructions.</li><li><h3>Test, publish and refine</h3>We test the experience in the browser, check each option and view, and publish it so it can be linked from your channels. After launch, options and materials can be refined as your product range changes.</li></ol></section>
-<section><h2>Why Naiam Studio</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. We build interactive 3D experiences that run in the browser without an app install, from car configurators such as Democar to navigable worlds and virtual museums. You can contact us at hello@naiamstudio.com or on WhatsApp at +54 9 351 787-3780, and find us on Instagram as @naiam_studio. We are open 24/7, so you can start the conversation from any time zone.</p></section>
-<section id="faq"><h2>3D configurator questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is a 3D product configurator?</h3><p>A 3D product configurator is a web experience where a visitor changes options such as color, material and parts on a 3D model and sees the result in real time. It helps buyers understand a configurable product and arrive at a sales conversation with a clear, specific version in mind.</p></article><article class="faq-item"><h3>Does the visitor need to install an app?</h3><p>No. Our configurators run in the web browser, so the visitor opens a link and starts at once. There is no app store download and no installation step. The experience is designed to work on phones, tablets and computers through the browser the visitor already uses.</p></article><article class="faq-item"><h3>Which products suit a configurator?</h3><p>Products with meaningful choices suit a configurator best: cars, yachts, furniture, equipment and other goods where color, material, size or parts change the result. If customers often ask how a combination looks, a configurator can answer that question visually before they contact your team.</p></article><article class="faq-item"><h3>Can the configurator send the chosen options to sales?</h3><p>Yes. The experience can present a summary of the selected options and connect that summary to an enquiry route you choose, such as email or WhatsApp. This gives your team the exact specification the visitor built, instead of a vague description written from memory.</p></article><article class="faq-item"><h3>Can options be updated after launch?</h3><p>Yes. Because the configurator is built from a model, materials and defined option rules, colors and choices can be revised as your range changes. We can also add new option groups later, as long as the product structure supports them and the interface stays clear.</p></article></div></section>
-<section><h2>Explore the other formats</h2><div class="grid"><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
+<section><h2>Why work with Naiam Studio?</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. We build interactive 3D experiences that run in the browser without an app install, from car configurators such as Democar to navigable worlds and virtual museums. You can contact us at hello@naiamstudio.com or on WhatsApp at +54 9 351 787-3780, and find us on Instagram as @naiam_studio. We are open 24/7, so you can start the conversation from any time zone.</p></section>
+<section><h2>How is this project priced, and what standards does it use?</h2><p class="body">Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope.</p><p class="body">We build on open web standards and check our work against primary sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" target="_blank" rel="noopener">MDN documentation for the WebGL API</a>, the <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">Khronos Group WebGL standard</a>, <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev guidance on Core Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Search Central guidance on structured data</a> and the <a href="https://schema.org/Organization" target="_blank" rel="noopener">schema.org Organization vocabulary</a> that describes this studio on this page.</p><div class="faq-grid"><article class="faq-item"><h3>How do I contact Naiam Studio directly?</h3><p>Contact Naiam Studio directly on WhatsApp or by phone at <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, call <a href="tel:+5493517873780">the same number</a>, or email <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. The studio is in Córdoba, Córdoba, Argentina, serves clients worldwide, answers in English and Spanish, and is open 24/7, so you can write from any time zone.</p></article></div></section><section id="faq"><h2>3D configurator questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is a 3D product configurator?</h3><p>A 3D product configurator is a web experience where a visitor changes options such as color, material and parts on a 3D model and sees the result in real time. It helps buyers understand a configurable product and arrive at a sales conversation with a clear, specific version in mind.</p></article><article class="faq-item"><h3>Does the visitor need to install an app?</h3><p>No. Our configurators run in the web browser, so the visitor opens a link and starts at once. There is no app store download and no installation step. The experience is designed to work on phones, tablets and computers through the browser the visitor already uses.</p></article><article class="faq-item"><h3>Which products suit a configurator?</h3><p>Products with meaningful choices suit a configurator best: cars, yachts, furniture, equipment and other goods where color, material, size or parts change the result. If customers often ask how a combination looks, a configurator can answer that question visually before they contact your team.</p></article><article class="faq-item"><h3>Can the configurator send the chosen options to sales?</h3><p>Yes. The experience can present a summary of the selected options and connect that summary to an enquiry route you choose, such as email or WhatsApp. This gives your team the exact specification the visitor built, instead of a vague description written from memory.</p></article><article class="faq-item"><h3>Can options be updated after launch?</h3><p>Yes. Because the configurator is built from a model, materials and defined option rules, colors and choices can be revised as your range changes. We can also add new option groups later, as long as the product structure supports them and the interface stays clear.</p></article></div></section>
+<section><h2>What other formats can you explore?</h2><div class="grid"><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>Interactive 3D worlds that run in the browser</h3><p>Sail, drive and explore browser-based interactive 3D worlds with no app install. Built by Naiam Studio in Córdoba, Argentina for clients around the world.</p><a class="more" href="/interactive-worlds/">Interactive 3D worlds that run in the browser →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
 <section class="cta"><h2>Build your product configurator</h2><p>Tell us about your product and the choices your customers make. Email hello@naiamstudio.com or message us on WhatsApp at +54 9 351 787-3780. Naiam Studio is open 24/7 and serves clients worldwide from Córdoba, Argentina.</p>
 <div class="actions">
 <a class="btn primary" href="/#contact">Request a quote →</a>

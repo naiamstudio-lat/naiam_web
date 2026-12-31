@@ -36,6 +36,73 @@
  "@context": "https://schema.org",
  "@graph": [
   {
+   "@type": "Organization",
+   "@id": "https://naiamstudio.com/#organization",
+   "name": "Naiam Studio",
+   "url": "https://naiamstudio.com/",
+   "logo": "https://naiamstudio.com/assets/icon-512.png",
+   "image": "https://naiamstudio.com/assets/og-image.jpg",
+   "description": "Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina. It builds 3D configurators, virtual tours, virtual museums and interactive worlds for clients worldwide.",
+   "email": "hello@naiamstudio.com",
+   "telephone": "+54-9-351-787-3780",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "areaServed": {
+    "@type": "Place",
+    "name": "Worldwide"
+   },
+   "openingHours": "Mo-Su 00:00-23:59",
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+   },
+   "sameAs": [
+    "https://www.instagram.com/naiam_studio/"
+   ],
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-9-351-787-3780",
+    "email": "hello@naiamstudio.com",
+    "availableLanguage": [
+     "en",
+     "es"
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mizpa.naiamstudio.com/#app",
+   "name": "Mizpa",
+   "url": "https://mizpa.naiamstudio.com/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Mizpa is a website readiness diagnostic by Naiam Studio. It checks whether a site is ready for search engines, AI assistants and agents.",
+   "creator": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
+   }
+  },
+  {
    "@type": "ProfessionalService",
    "@id": "https://naiamstudio.com/#studio",
    "name": "Naiam Studio",
@@ -51,7 +118,13 @@
    "openingHours": "Mo-Su 00:00-23:59",
    "sameAs": [
     "https://www.instagram.com/naiam_studio/"
-   ]
+   ],
+   "parentOrganization": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "brand": {
+    "@id": "https://mizpa.naiamstudio.com/#app"
+   }
   },
   {
    "@type": "WebPage",
@@ -65,6 +138,12 @@
     "@type": "WebSite",
     "name": "Naiam Studio",
     "url": "https://naiamstudio.com/"
+   },
+   "author": {
+    "@id": "https://naiamstudio.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://naiamstudio.com/#organization"
    }
   },
   {
@@ -147,6 +226,44 @@
       "@type": "Answer",
       "text": "Yes. New areas, objects, activities and content can be added to an existing world over time. Starting with a focused first version and expanding later is often practical, because the same link and place keep accumulating value for your audience."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a 3D project with Naiam Studio cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "How to start a 3D project with Naiam Studio",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Define the place and the purpose",
+     "text": "We agree what the world represents, what visitors should do inside it and what they should understand when they leave. A clear purpose keeps the world focused instead of becoming decoration."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Build the environment",
+     "text": "We create the terrain, water, buildings, vehicles or objects the world needs, with movement that feels natural in the browser. Performance is considered from the start so the world opens smoothly on common devices."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Add interaction and content",
+     "text": "We add the actions, points of interest and information panels that turn scenery into an experience. Controls are kept simple and labeled in plain language so first-time visitors can start without instructions."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Test, publish and expand",
+     "text": "We test movement and interaction in the browser, publish the world as a link and refine it with your feedback. New areas and content can be added later as the project grows."
     }
    ]
   }
@@ -168,14 +285,14 @@
 <a class="btn primary" href="/#contact">Request a quote →</a>
 <a class="btn ghost" href="https://ocean.naiamstudio.com/" target="_blank" rel="noopener">Explore the Demo Ocean world ↗</a>
 </div>
-<section><h2>What an interactive world does</h2><p class="body">An interactive world turns a message into a place. Instead of watching a video, the visitor moves: sailing across water, walking a street, entering a building or driving a route. Objects can respond, information can appear where it is relevant and the visitor chooses what to explore first. That freedom creates attention and memory, because the visitor discovers the content through their own actions rather than receiving it in a fixed order.</p><p class="body">Naiam Studio builds these worlds to run in the web browser, with no app install. Our Demo Ocean is a navigable ocean with a sailboat and a motor yacht with an interior to explore. Our Roadster demo is a physical driving simulator in the browser. Different subjects, same principle: a link opens a place the visitor can enter at once, on a phone, tablet or computer, and explore at their own pace.</p></section>
+<section><h2>What does an interactive world do?</h2><p class="body">An interactive world turns a message into a place. Instead of watching a video, the visitor moves: sailing across water, walking a street, entering a building or driving a route. Objects can respond, information can appear where it is relevant and the visitor chooses what to explore first. That freedom creates attention and memory, because the visitor discovers the content through their own actions rather than receiving it in a fixed order.</p><p class="body">Naiam Studio builds these worlds to run in the web browser, with no app install. Our Demo Ocean is a navigable ocean with a sailboat and a motor yacht with an interior to explore. Our Roadster demo is a physical driving simulator in the browser. Different subjects, same principle: a link opens a place the visitor can enter at once, on a phone, tablet or computer, and explore at their own pace.</p></section>
 <section><h2>Why brands build interactive worlds</h2><div class="grid"><div class="card"><span class="n">01</span><h3>People remember what they explored</h3><p>Moving through a place and discovering details creates a stronger memory than reading a claim. The visitor connects the brand or subject with actions they chose, which makes the experience easier to recall and describe to others.</p></div><div class="card"><span class="n">02</span><h3>A place, not a page</h3><p>A world can show scale, atmosphere and relationships that text and photos struggle to carry: how a harbor feels, how a vehicle behaves, how a site is laid out. Visitors grasp the whole before they study the details.</p></div><div class="card"><span class="n">03</span><h3>Open from a single link</h3><p>Because the world runs in the browser, it can be shared in campaigns, social posts, messages and QR codes. There is no app store step between curiosity and entry, which keeps the path from click to experience short.</p></div><div class="card"><span class="n">04</span><h3>Content inside the experience</h3><p>Information can live where it belongs: a label on a building, a panel inside a yacht, a point of interest on a route. Visitors meet facts in context, when the subject is in front of them and questions are natural.</p></div><div class="card"><span class="n">05</span><h3>Room to grow</h3><p>A world can start with one area and gain new zones, objects or activities over time. Seasonal content, new products or new stories can be added to the same place instead of starting a new campaign from zero.</p></div></div></section>
-<section><h2>Interactive formats compared</h2>
+<section><h2>Interactive formats compared?</h2>
 <table><thead><tr><th scope="col">Format</th><th scope="col">Visitor role</th><th scope="col">Best for</th></tr></thead><tbody><tr><td><b>Video</b></td><td>Watch a fixed sequence</td><td>Short, controlled storytelling</td></tr><tr><td><b>360 scene</b></td><td>Look around from one point</td><td>Showing a single viewpoint or room</td></tr><tr><td><b>Interactive world</b></td><td>Move freely and interact with objects</td><td>Places, vehicles and explorable stories</td></tr><tr><td><b>World with guided points</b></td><td>Explore freely with optional guidance</td><td>Education, tourism and product discovery</td></tr></tbody></table></section>
 <section><h2>How we build your interactive world</h2><ol class="steps"><li><h3>Define the place and the purpose</h3>We agree what the world represents, what visitors should do inside it and what they should understand when they leave. A clear purpose keeps the world focused instead of becoming decoration.</li><li><h3>Build the environment</h3>We create the terrain, water, buildings, vehicles or objects the world needs, with movement that feels natural in the browser. Performance is considered from the start so the world opens smoothly on common devices.</li><li><h3>Add interaction and content</h3>We add the actions, points of interest and information panels that turn scenery into an experience. Controls are kept simple and labeled in plain language so first-time visitors can start without instructions.</li><li><h3>Test, publish and expand</h3>We test movement and interaction in the browser, publish the world as a link and refine it with your feedback. New areas and content can be added later as the project grows.</li></ol></section>
-<section><h2>Why Naiam Studio</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. Our browser-based worlds include Demo Ocean, a navigable ocean with a sailboat and a motor yacht with an interior, and Roadster, a physical driving simulator. No app install is needed to enter either one. Contact hello@naiamstudio.com or WhatsApp +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
-<section id="faq"><h2>Interactive world questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is an interactive 3D world?</h3><p>An interactive 3D world is a navigable digital place that visitors explore freely in their browser, moving through an environment and interacting with objects or vehicles. Brands, tourism and education projects use worlds when experiencing a place communicates more than text or video.</p></article><article class="faq-item"><h3>Does an interactive world need an app?</h3><p>No. Our worlds run in the web browser, so a visitor opens a link and enters at once. Demo Ocean and Roadster both work this way. Removing the installation step makes a world easy to share in campaigns, messages and QR codes.</p></article><article class="faq-item"><h3>What can visitors do inside a world?</h3><p>Visitors can move through the environment, approach objects, enter interiors and open information where it is relevant. In Demo Ocean they can sail and explore a motor yacht interior. The exact actions are designed around your subject and the story you want to tell.</p></article><article class="faq-item"><h3>Who uses interactive worlds?</h3><p>Brands launching products, tourism destinations, educators, venues and cultural projects use interactive worlds when place and exploration matter. If your audience needs to understand how something feels, fits or behaves, a world can show it directly instead of describing it.</p></article><article class="faq-item"><h3>Can a world grow after launch?</h3><p>Yes. New areas, objects, activities and content can be added to an existing world over time. Starting with a focused first version and expanding later is often practical, because the same link and place keep accumulating value for your audience.</p></article></div></section>
-<section><h2>Explore the other formats</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
+<section><h2>Why work with Naiam Studio?</h2><p class="body">Naiam Studio is based in Córdoba, Córdoba, Argentina and serves clients globally. Our browser-based worlds include Demo Ocean, a navigable ocean with a sailboat and a motor yacht with an interior, and Roadster, a physical driving simulator. No app install is needed to enter either one. Contact hello@naiamstudio.com or WhatsApp +54 9 351 787-3780, or find @naiam_studio on Instagram. We are open 24/7.</p></section>
+<section><h2>How is this project priced, and what standards does it use?</h2><p class="body">Naiam Studio quotes each 3D project by scope, so there is no single list price. The quote depends on the format, the 3D model, the number of options or spaces, and the content you already have. Send your product, audience and goal on WhatsApp at +54 9 351 787-3780 or by email to hello@naiamstudio.com, and we reply with the format that fits and a quote for that scope.</p><p class="body">We build on open web standards and check our work against primary sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" target="_blank" rel="noopener">MDN documentation for the WebGL API</a>, the <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">Khronos Group WebGL standard</a>, <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev guidance on Core Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Search Central guidance on structured data</a> and the <a href="https://schema.org/Organization" target="_blank" rel="noopener">schema.org Organization vocabulary</a> that describes this studio on this page.</p><div class="faq-grid"><article class="faq-item"><h3>How do I contact Naiam Studio directly?</h3><p>Contact Naiam Studio directly on WhatsApp or by phone at <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, call <a href="tel:+5493517873780">the same number</a>, or email <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. The studio is in Córdoba, Córdoba, Argentina, serves clients worldwide, answers in English and Spanish, and is open 24/7, so you can write from any time zone.</p></article></div></section><section id="faq"><h2>Interactive world questions</h2><div class="faq-grid"><article class="faq-item"><h3>What is an interactive 3D world?</h3><p>An interactive 3D world is a navigable digital place that visitors explore freely in their browser, moving through an environment and interacting with objects or vehicles. Brands, tourism and education projects use worlds when experiencing a place communicates more than text or video.</p></article><article class="faq-item"><h3>Does an interactive world need an app?</h3><p>No. Our worlds run in the web browser, so a visitor opens a link and enters at once. Demo Ocean and Roadster both work this way. Removing the installation step makes a world easy to share in campaigns, messages and QR codes.</p></article><article class="faq-item"><h3>What can visitors do inside a world?</h3><p>Visitors can move through the environment, approach objects, enter interiors and open information where it is relevant. In Demo Ocean they can sail and explore a motor yacht interior. The exact actions are designed around your subject and the story you want to tell.</p></article><article class="faq-item"><h3>Who uses interactive worlds?</h3><p>Brands launching products, tourism destinations, educators, venues and cultural projects use interactive worlds when place and exploration matter. If your audience needs to understand how something feels, fits or behaves, a world can show it directly instead of describing it.</p></article><article class="faq-item"><h3>Can a world grow after launch?</h3><p>Yes. New areas, objects, activities and content can be added to an existing world over time. Starting with a focused first version and expanding later is often practical, because the same link and place keep accumulating value for your audience.</p></article></div></section>
+<section><h2>What other formats can you explore?</h2><div class="grid"><div class="card"><h3>3D product configurators that run in the browser</h3><p>Build a browser-based 3D product configurator for cars, yachts and custom products. No app install. Naiam Studio, Córdoba, serving clients worldwide.</p><a class="more" href="/3d-configurators/">3D product configurators that run in the browser →</a></div><div class="card"><h3>Virtual tours people can explore in the browser</h3><p>Explore spaces in a browser-based 3D virtual tour with no app install. For property, venues and exhibitions. Naiam Studio, Córdoba, working worldwide.</p><a class="more" href="/virtual-tours/">Virtual tours people can explore in the browser →</a></div><div class="card"><h3>Virtual museums with rooms artists can manage</h3><p>Create a browser-based virtual museum where each artist manages their own room. No app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/virtual-museums/">Virtual museums with rooms artists can manage →</a></div><div class="card"><h3>3D for real estate: tours and interactive models</h3><p>Show homes and developments with browser-based 3D tours and interactive models, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/real-estate-3d/">3D for real estate: tours and interactive models →</a></div><div class="card"><h3>Automotive 3D: configurators, previews and simulators</h3><p>Car configurators, PPF and tint previews and driving simulators in the browser, no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/automotive-3d/">Automotive 3D: configurators, previews and simulators →</a></div><div class="card"><h3>Yacht 3D: explore boats and interiors in the browser</h3><p>Explore yachts in browser-based 3D: sail, step aboard and view interiors with no app install. Naiam Studio, Córdoba, Argentina, serving clients globally.</p><a class="more" href="/yacht-3d/">Yacht 3D: explore boats and interiors in the browser →</a></div></div></section>
 <section class="cta"><h2>Build a world people can enter</h2><p>Tell us about the place, product or story you want visitors to explore. Email hello@naiamstudio.com or message us on WhatsApp at +54 9 351 787-3780. Naiam Studio is open 24/7 and serves clients worldwide from Córdoba, Argentina.</p>
 <div class="actions">
 <a class="btn primary" href="/#contact">Request a quote →</a>
