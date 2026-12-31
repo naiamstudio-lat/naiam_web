@@ -583,6 +583,39 @@ footer a:hover{color:var(--ink)}
   footer{flex-direction:column;gap:9px;padding:24px 18px calc(30px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
+
+/* Content sections use the same identity as the landing. */
+nav a.lang-pill{border:1px solid var(--line);border-radius:999px;padding:7px 15px;color:var(--ink);background:rgba(8,13,30,.5)}
+nav a.lang-pill:hover{border-color:var(--accent)}
+.svc h3{font-size:20px;margin-bottom:10px;letter-spacing:-.01em}
+.svc h3 a{color:inherit;text-decoration:none}
+.svc h3 a:hover{color:var(--accent)}
+.svc .more{display:inline-block;margin-top:16px;color:var(--accent);font-weight:700;text-decoration:none;font-size:15px}
+.svc .more:hover{color:var(--ink)}
+.industry-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;color:var(--muted);font-size:14px;letter-spacing:.06em}
+.industry-row a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--ink);background:rgba(10,17,36,.55);text-decoration:none;font-size:14px;letter-spacing:0}
+.industry-row a:hover{border-color:var(--accent);color:var(--accent)}
+.faq h2:not(:first-of-type){margin-top:64px}
+.faq .intro a,.faq p.body a{color:var(--accent)}
+.faq p.body{color:var(--muted);line-height:1.68;font-size:17px;max-width:72ch;margin-bottom:20px}
+ol.steps-grid{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:8px 0 10px}
+ol.steps-grid li{counter-increment:step;border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);padding:28px;color:var(--muted);line-height:1.62;font-size:15px}
+ol.steps-grid li::before{content:"0" counter(step);color:var(--accent);font-weight:800;letter-spacing:.2em;font-size:13px;display:block;margin-bottom:16px}
+ol.steps-grid h3{color:var(--ink);font-size:19px;margin-bottom:10px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);margin-bottom:16px}
+.table-wrap table{border:0;border-radius:0;background:transparent;backdrop-filter:none;margin-bottom:0;min-width:640px}
+.svc-grid.cols-auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.svc a.more{color:var(--accent)}
+.final .actions{justify-content:center;margin-top:34px}
+.byline{color:var(--muted);font-size:13.5px}
+.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;width:100%}
+.foot-cols h3{color:var(--ink);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.foot-cols ul{list-style:none;display:grid;gap:9px}
+.foot-cols a{color:var(--muted);text-decoration:none}
+.foot-cols a:hover{color:var(--ink)}
+.foot-cols address{font-style:normal;line-height:1.8;color:var(--muted)}
+.foot-cols address b{color:var(--ink)}
+@media (max-width:860px){.faq h2:not(:first-of-type){margin-top:44px}}
 </style>
 </head>
 <body>
@@ -593,7 +626,7 @@ footer a:hover{color:var(--ink)}
   <a class="logo" href="#top" aria-label="Naiam Studio"><img src="assets/logo-naiam-studio.png" alt="Naiam Studio"></a>
   <nav>
     <a href="#work">Work</a><a href="#real-estate">Real Estate</a><a href="#democar">Automotive</a>
-    <a href="#demo-ocean">Marine</a><a href="#vanguardiart">Culture</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="/es/" hreflang="es" lang="es">Español</a>
+    <a href="#demo-ocean">Marine</a><a href="#vanguardiart">Culture</a><a href="#contact">Contact</a><a class="lang-pill" href="/es/" hreflang="es" lang="es">Español</a>
   </nav>
   <a class="cta" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20to%20start%20a%203D%20project." target="_blank" rel="noopener">Start a project ↗</a>
 </header>
@@ -612,14 +645,11 @@ footer a:hover{color:var(--ink)}
           <a class="btn primary" href="#work">Explore our work →</a>
           <a class="btn ghost" href="#vanguardiart">Enter a world</a>
         </div>
-        <p class="lead" style="margin-top:22px;font-size:15.5px">Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina, serving clients worldwide and open 24/7. We build 3D configurators, virtual tours, virtual museums and interactive worlds that run in the browser from one link, with no app to install, for real estate, automotive, marine, culture and architecture brands.</p>
-        <p style="margin-top:12px;color:var(--muted);font-size:13.5px">By the Naiam Studio team in Córdoba, Córdoba, Argentina. Updated December 30, 2026.</p>
       </div>
       <div>
         <div class="stage" id="stage"><div class="orbit" id="orbit"></div></div>
         <div class="orbit-ui"><span class="now" id="orbitNow">VANGUARDIART</span><span class="orbit-track"><i id="orbitBar"></i></span><span class="hint">SCROLL TO ORBIT ↓</span></div>
       </div>
-      <p style="margin-top:26px;color:var(--muted)">3D by industry: <a href="/real-estate-3d/">Real estate 3D</a> · <a href="/automotive-3d/">Automotive 3D</a> · <a href="/yacht-3d/">Yacht 3D</a> · <a href="/es/" hreflang="es" lang="es">Versión en español</a></p>
     </div>
   </section></div>
   <section class="strip-wrap" data-theme="home">
@@ -638,10 +668,10 @@ footer a:hover{color:var(--ink)}
       <span class="eyebrow">WHAT WE BUILD</span>
       <h2>One studio. Every immersive format.</h2>
       <div class="svc-grid">
-        <div class="svc"><span class="n">01</span><h3><a href="/3d-configurators/" style="color:inherit;text-decoration:none">3D Configurators</a></h3><p>Cars, yachts and products your clients customize live in the browser — colors, parts, options, price.</p><br><a href="/3d-configurators/">Explore 3D configurators →</a></p></div>
-        <div class="svc"><span class="n">02</span><h3><a href="/virtual-tours/" style="color:inherit;text-decoration:none">Virtual Tours</a></h3><p>Walkable homes, showrooms and venues. Buyers explore before they visit, from any phone.</p><br><a href="/virtual-tours/">Explore virtual tours →</a></p></div>
-        <div class="svc"><span class="n">03</span><h3><a href="/virtual-museums/" style="color:inherit;text-decoration:none">Virtual Museums</a></h3><p>Artist rooms, catalogues and exhibitions in 3D, with a panel each artist manages alone.</p><br><a href="/virtual-museums/">Explore virtual museums →</a></p></div>
-        <div class="svc"><span class="n">04</span><h3><a href="/interactive-worlds/" style="color:inherit;text-decoration:none">Interactive Worlds</a></h3><p>Navigable oceans, shops and brand worlds that turn a link into an experience people share.</p><br><a href="/interactive-worlds/">Explore interactive worlds →</a></p></div>
+        <div class="svc"><span class="n">01</span><h3><a href="/3d-configurators/">3D Configurators</a></h3><p>Cars, yachts and products your clients customize live in the browser — colors, parts, options, price.</p><a class="more" href="/3d-configurators/">Explore 3D configurators →</a></div>
+        <div class="svc"><span class="n">02</span><h3><a href="/virtual-tours/">Virtual Tours</a></h3><p>Walkable homes, showrooms and venues. Buyers explore before they visit, from any phone.</p><a class="more" href="/virtual-tours/">Explore virtual tours →</a></div>
+        <div class="svc"><span class="n">03</span><h3><a href="/virtual-museums/">Virtual Museums</a></h3><p>Artist rooms, catalogues and exhibitions in 3D, with a panel each artist manages alone.</p><a class="more" href="/virtual-museums/">Explore virtual museums →</a></div>
+        <div class="svc"><span class="n">04</span><h3><a href="/interactive-worlds/">Interactive Worlds</a></h3><p>Navigable oceans, shops and brand worlds that turn a link into an experience people share.</p><a class="more" href="/interactive-worlds/">Explore interactive worlds →</a></div>
       </div>
     </div>
   </section>
@@ -652,16 +682,17 @@ footer a:hover{color:var(--ink)}
     <div class="faq">
       <span class="eyebrow">PROCESS, COMPARISON AND STANDARDS</span>
       <h2>How does a project with Naiam Studio work?</h2>
+      <p class="intro">Naiam Studio is an immersive 3D software factory in Córdoba, Córdoba, Argentina, serving clients worldwide and open 24/7. We build 3D configurators, virtual tours, virtual museums and interactive worlds that run in the browser from one link, with no app to install, for real estate, automotive, marine, culture and architecture brands.</p>
       <p class="intro">Every project follows the same five steps, in English or Spanish, from Córdoba to clients worldwide. The studio is open 24/7, and each experience ships as one browser link with no app to install.</p>
-      <ol style="color:var(--muted);line-height:1.7;font-size:16px;max-width:78ch;margin:0 0 34px 22px">
-        <li><b style="color:var(--ink)">Discovery.</b> You open a live demo, then tell us your product, audience and goal on WhatsApp or by email.</li>
-        <li><b style="color:var(--ink)">Proposal.</b> We reply with the format that fits your case and a quote for that scope. There is no single list price, because the model, the options and the content change the work.</li>
-        <li><b style="color:var(--ink)">3D production.</b> We design and build the experience: model, materials, camera views, interface and enquiry route.</li>
-        <li><b style="color:var(--ink)">Review.</b> You open the experience from a link, check each option and view, and we refine it with your feedback.</li>
-        <li><b style="color:var(--ink)">Publish and support.</b> The experience goes live as a link for your site, campaigns and sales conversations, and options can be updated as your range changes.</li>
+      <ol class="steps-grid">
+        <li><h3>Discovery</h3>You open a live demo, then tell us your product, audience and goal on WhatsApp or by email.</li>
+        <li><h3>Proposal</h3>We reply with the format that fits your case and a quote for that scope. There is no single list price, because the model, the options and the content change the work.</li>
+        <li><h3>3D production</h3>We design and build the experience: model, materials, camera views, interface and enquiry route.</li>
+        <li><h3>Review</h3>You open the experience from a link, check each option and view, and we refine it with your feedback.</li>
+        <li><h3>Publish and support</h3>The experience goes live as a link for your site, campaigns and sales conversations, and options can be updated as your range changes.</li>
       </ol>
       <h2>How does interactive 3D compare with photos, video and static 360?</h2>
-      <table>
+      <div class="table-wrap"><table>
         <thead><tr><th scope="col">Format</th><th scope="col">What the visitor can do</th><th scope="col">Limits</th><th scope="col">Best for</th></tr></thead>
         <tbody>
           <tr><td><b>Photos and PDF catalogue</b></td><td>View fixed images and fixed option lists</td><td>Every variant needs its own image; combinations stay imaginary</td><td>Simple products with few variants</td></tr>
@@ -669,7 +700,7 @@ footer a:hover{color:var(--ink)}
           <tr><td><b>Static 360 viewer</b></td><td>Turn the product or look around a captured space</td><td>Shape is visible, but options, interiors and prices do not change live</td><td>Showing finish, shape and captured places</td></tr>
           <tr><td><b>Interactive 3D by Naiam Studio</b></td><td>Configure, walk, sail or explore the real product in the browser</td><td>Needs a 3D model and defined option rules before launch</td><td>Configurable products, spaces and worlds that must sell before a visit</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <h2>What standards do we build on?</h2>
       <p class="body">We build on open web standards and check our work against primary sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" target="_blank" rel="noopener">MDN documentation for the WebGL API</a>, the <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">Khronos Group WebGL standard</a>, <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev guidance on Core Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Search Central guidance on structured data</a> and the <a href="https://schema.org/Organization" target="_blank" rel="noopener">schema.org Organization vocabulary</a> that describes this studio on this page.</p>
       <div class="faq-grid" style="margin-top:26px"><article class="faq-item"><h3>How do I contact Naiam Studio directly?</h3><p>Contact Naiam Studio directly on WhatsApp or by phone at <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, call <a href="tel:+5493517873780">the same number</a>, or email <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. The studio is in Córdoba, Córdoba, Argentina, serves clients worldwide, answers in English and Spanish, and is open 24/7, so you can write from any time zone.</p></article>
@@ -682,7 +713,7 @@ footer a:hover{color:var(--ink)}
       <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
       <h2>Questions, answered directly.</h2>
       <p class="intro">Naiam Studio is an immersive 3D software factory in Córdoba, Argentina. A 3D configurator is a web experience where a client changes colors, parts and options on a live 3D model. A virtual tour is a walkable 3D space that a buyer explores from a link. This page links to 5 live demos across 4 immersive formats, and every demo runs in the browser with no app to install.</p>
-      <table>
+      <div class="table-wrap"><table>
         <thead><tr><th scope="col">Format</th><th scope="col">Industries</th><th scope="col">Live example</th></tr></thead>
         <tbody>
           <tr><td><b>3D configurators</b></td><td>Automotive, marine and products</td><td><a href="https://democar.naiamstudio.com/" target="_blank" rel="noopener">Democar</a> · <a href="#democar">About Democar</a></td></tr>
@@ -690,7 +721,7 @@ footer a:hover{color:var(--ink)}
           <tr><td><b>Virtual museums</b></td><td>Culture, artists and exhibitions</td><td><a href="https://vanguardiart.com/" target="_blank" rel="noopener">Vanguardiart</a> · <a href="#vanguardiart">About Vanguardiart</a></td></tr>
           <tr><td><b>Interactive worlds</b></td><td>Marine, brands and architecture</td><td><a href="https://ocean.naiamstudio.com/" target="_blank" rel="noopener">Demo Ocean</a> · <a href="https://roadstertesla.naiamstudio.com/" target="_blank" rel="noopener">Roadster</a></td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="faq-grid">
         <article class="faq-item"><h3>What is Naiam Studio?</h3><p>Naiam Studio is an immersive 3D software factory based in Córdoba, Argentina. We design and build real-time 3D experiences that run in the browser: product configurators, virtual tours, virtual museums and interactive worlds. Our work helps real estate, automotive, marine and culture brands show products before a visit, so clients explore, understand and decide faster from any phone or computer.</p></article>
         <article class="faq-item"><h3>What does Naiam Studio build?</h3><p>We build four immersive formats: 3D configurators for cars, yachts and products; virtual tours for homes, showrooms and venues; virtual museums with artist rooms and live catalogues; and interactive worlds that turn a link into a navigable experience. Each format is designed, engineered and shipped for the web, with live demos you can enter today.</p></article>
@@ -730,6 +761,10 @@ footer a:hover{color:var(--ink)}
     <span class="eyebrow">NAIAM STUDIO</span>
     <h2>Your world, in immersive 3D.</h2>
     <p class="lead" style="margin-top:20px;text-align:center">Real estate, automotive, marine, culture and architecture — live demos you can enter today.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://wa.me/5493517873780?text=Hi%20Naiam%20Studio%2C%20I%20want%20to%20start%20a%203D%20project." target="_blank" rel="noopener">Start a project ↗</a>
+      <a class="btn ghost" href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>
+    </div>
     <form class="quote-form" id="quote-form" action="https://wa.me/5493517873780" method="get">
       <h3>Request a quote</h3>
       <p class="form-note">Tell us what you want to build. The form opens WhatsApp with your message ready to send to Naiam Studio in Córdoba, Córdoba, Argentina. We serve clients worldwide and we are open 24/7.</p>
@@ -768,7 +803,7 @@ footer a:hover{color:var(--ink)}
 </main>
 
 <footer>
-  <span>© Naiam Studio — Immersive 3D Experiences<br>Córdoba, Argentina · <a href="tel:+5493517873780">+54 9 351 787-3780</a> · <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a></span>
+  <span>© Naiam Studio — Immersive 3D Experiences<br><span class="byline">By the Naiam Studio team in Córdoba, Córdoba, Argentina. Updated December 30, 2026.</span><br>Córdoba, Argentina · <a href="tel:+5493517873780">+54 9 351 787-3780</a> · <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a></span>
   <nav class="foot-links" aria-label="Footer">
     <a href="#work">Work</a><a href="#real-estate">Real Estate</a><a href="#democar">Automotive</a>
     <a href="#demo-ocean">Marine</a><a href="#vanguardiart">Culture</a><a href="/3d-configurators/">3D Configurators</a><a href="/virtual-tours/">Virtual Tours</a><a href="/virtual-museums/">Virtual Museums</a><a href="/interactive-worlds/">Interactive Worlds</a><a href="/real-estate-3d/">Real Estate 3D</a><a href="/automotive-3d/">Automotive 3D</a><a href="/yacht-3d/">Yacht 3D</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>

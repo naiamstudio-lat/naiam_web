@@ -31,7 +31,249 @@
 <meta name="twitter:title" content="Naiam Studio — Experiencias 3D inmersivas que venden">
 <meta name="twitter:description" content="Naiam Studio crea configuradores 3D, tours virtuales, museos virtuales y mundos interactivos para inmobiliarias, automotriz, yates y cultura.">
 <meta name="twitter:image" content="https://naiamstudio.com/assets/og-image.jpg">
-<link rel="stylesheet" href="/assets/pages.css">
+<style>
+:root{
+  --bg:#030612; --ink:#f5f8ff; --muted:#aebdd4; --line:rgba(176,205,255,.20);
+  --accent:#9fd8ff; --accent2:#8b7cff; --mint:#5eead4; --card:rgba(9,15,32,.66);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;z-index:0}
+.aurora{position:fixed;inset:-20%;z-index:1;pointer-events:none;opacity:.85;
+  background:
+   radial-gradient(38% 30% at 18% 22%, color-mix(in srgb,var(--accent) 26%,transparent), transparent 70%),
+   radial-gradient(34% 28% at 84% 16%, color-mix(in srgb,var(--accent2) 30%,transparent), transparent 70%),
+   radial-gradient(46% 36% at 55% 88%, color-mix(in srgb,var(--accent) 16%,transparent), transparent 72%);
+  filter:blur(30px);transition:background 1s}
+.gridlines{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+  background:linear-gradient(rgba(160,195,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,195,255,.05) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(90% 80% at 50% 40%,#000 30%,transparent 100%)}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(125% 95% at 50% 8%,transparent 42%,rgba(1,3,9,.78) 100%)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:28px;padding:16px clamp(20px,4vw,56px);backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(3,6,18,.78),rgba(3,6,18,0))}
+.logo img{height:42px;display:block}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.cta{margin-left:8px;background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;box-shadow:0 8px 30px rgba(140,190,255,.35)}
+main{position:relative;z-index:2}
+section{padding:clamp(70px,9vh,110px) clamp(20px,5vw,72px);position:relative}
+.hero-pin{height:360vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:104px;padding-bottom:26px;overflow:hidden}
+.orbit-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.orbit-ui .now{font-weight:800;letter-spacing:.14em;font-size:13px;min-width:190px;text-align:center}
+.orbit-track{width:min(300px,44vw);height:3px;border-radius:99px;background:rgba(170,205,255,.18);overflow:hidden}
+.orbit-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.strip-wrap{padding-top:10px;padding-bottom:34px}
+.bigword{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-size:clamp(120px,19vw,300px);font-weight:900;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(170,205,255,.13);pointer-events:none;white-space:nowrap;z-index:-1}
+.eyebrow{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.22em;color:var(--muted);background:rgba(8,13,30,.5);width:max-content}
+h1{font-size:clamp(46px,6.4vw,100px);line-height:1.0;letter-spacing:-.025em;font-weight:850;max-width:11ch;margin:24px 0 18px;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+h1 .grad{background:linear-gradient(95deg,#e3f0ff,var(--accent) 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(16px,1.35vw,20px);line-height:1.6;max-width:52ch}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{border-radius:999px;padding:16px 30px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.primary{background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;box-shadow:0 10px 36px rgba(140,190,255,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(8,13,30,.45);backdrop-filter:blur(10px)}
+.hero-grid{display:grid;grid-template-columns:minmax(350px,.92fr) 1.45fr;gap:26px;align-items:center}
+.stage{position:relative;height:min(66vh,600px);perspective:1500px;touch-action:pan-y}
+.stage::before{content:"";position:absolute;left:50%;bottom:2%;width:78%;height:70px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 70%);filter:blur(18px)}
+.orbit{position:absolute;inset:0;transform-style:preserve-3d}
+.panel{position:absolute;left:50%;top:50%;width:min(270px,25vw);aspect-ratio:3/4.15;margin-left:calc(min(270px,25vw)/-2);margin-top:calc(min(270px,25vw)*4.15/3/-2);border-radius:24px;overflow:hidden;border:1px solid rgba(200,225,255,.35);box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 44px color-mix(in srgb,var(--accent) 22%,transparent);cursor:pointer;backface-visibility:hidden;background:#0a1124;padding:0;text-align:left;color:var(--ink);font:inherit}
+.panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(180deg,transparent,rgba(2,5,14,.92));font-weight:800;font-size:18px}
+.panel figcaption small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
+.panel .live{position:absolute;top:14px;left:14px;background:rgba(4,10,24,.72);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11px;letter-spacing:.16em}
+.panel .live i{color:var(--mint);font-style:normal}
+.hint{color:var(--muted);font-size:12px;letter-spacing:.2em;text-align:center}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(6,11,26,.55);backdrop-filter:blur(12px);padding:16px 0;position:relative;z-index:2}
+.marquee div{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite;font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--muted)}
+.marquee b{color:var(--ink)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.work-strip{margin-top:22px;border:1px solid var(--line);border-radius:26px;background:var(--card);backdrop-filter:blur(18px);padding:18px;display:grid;grid-template-columns:auto repeat(5,1fr) auto;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.work-strip .tag{align-self:center;font-size:12px;letter-spacing:.24em;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}
+.mini{border-radius:16px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:rgba(6,10,22,.65);transition:transform .25s,border-color .25s}
+.mini:hover{transform:translateY(-5px);border-color:var(--accent)}
+.mini img{width:100%;height:112px;object-fit:cover;display:block}
+.mini div{padding:12px 14px}
+.mini b{display:block;font-size:15px}
+.mini span{color:var(--muted);font-size:13px}
+.domain{align-self:center;color:var(--muted);font-size:14px;white-space:nowrap}
+.domain i{color:var(--mint);font-style:normal}
+.world{padding-block:clamp(46px,7vh,84px)}
+.world-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch;max-width:1380px;margin:0 auto}
+.world.flip .world-inner{grid-template-columns:.85fr 1.15fr}
+.world.flip .visual{order:2}
+.visual{position:relative;display:block;color:var(--ink);text-decoration:none;cursor:pointer;border-radius:30px;overflow:hidden;border:1px solid rgba(200,225,255,.3);min-height:440px;box-shadow:0 36px 100px rgba(0,0,0,.6)}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(2,5,14,.75))}
+.visual .num{position:absolute;top:20px;left:24px;z-index:2;font-size:15px;letter-spacing:.3em;color:#fff;opacity:.9}
+.visual .cap{position:absolute;left:24px;bottom:20px;z-index:2;font-weight:800;font-size:22px}
+.visual .cap small{display:block;color:var(--muted);font-weight:500;font-size:14px;margin-top:4px}
+.card{border:1px solid var(--line);border-radius:30px;background:var(--card);backdrop-filter:blur(20px);padding:clamp(28px,3.6vw,52px);display:flex;flex-direction:column;justify-content:center;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.2em;color:var(--accent);width:max-content}
+.world h2{font-size:clamp(40px,4.6vw,70px);letter-spacing:-.02em;line-height:1.03;margin:18px 0 16px}
+.world p{color:var(--muted);line-height:1.68;font-size:17px}
+.feats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.feats span{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13px;color:var(--ink);background:rgba(10,17,36,.55)}
+.enter{display:inline-flex;width:max-content;margin-top:30px;background:linear-gradient(120deg,#f2f7ff,#c7d9f4);color:#081226;border-radius:999px;padding:16px 30px;font-weight:800;text-decoration:none;box-shadow:0 10px 36px rgba(140,190,255,.3)}
+.soon{color:var(--muted);border:1px dashed var(--line);background:transparent;box-shadow:none}
+.services{max-width:1380px;margin:0 auto}
+.services h2{font-size:clamp(36px,4.4vw,64px);letter-spacing:-.02em;margin:16px 0 30px;max-width:16ch}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);padding:28px}
+.svc b{font-size:20px;display:block;margin-bottom:10px}
+.svc p{color:var(--muted);line-height:1.6;font-size:15px}
+.svc .n{color:var(--accent);font-weight:800;letter-spacing:.2em;font-size:13px;display:block;margin-bottom:16px}
+.final{text-align:center;display:flex;flex-direction:column;align-items:center;padding-block:clamp(80px,12vh,140px)}
+.final h2{font-size:clamp(44px,6.4vw,96px);letter-spacing:-.025em;line-height:1.02;max-width:14ch;margin-top:22px}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px clamp(20px,5vw,72px) 42px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);background:rgba(4,7,18,.6);backdrop-filter:blur(12px)}
+.progress{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:12px}
+.progress button{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;padding:0}
+.progress button.on{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+
+.svc h3{font-size:20px;margin-bottom:10px}
+.faq{max-width:1380px;margin:0 auto}
+.faq h2{font-size:clamp(36px,4.4vw,64px);letter-spacing:-.02em;margin:16px 0 18px;max-width:16ch}
+.faq .intro{color:var(--muted);line-height:1.68;font-size:17px;max-width:72ch;margin-bottom:26px}
+.faq table{width:100%;border-collapse:collapse;margin-bottom:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);backdrop-filter:blur(16px)}
+.faq th,.faq td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55;vertical-align:top}
+.faq th{color:var(--accent);letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+.faq td{color:var(--muted)}
+.faq td b{color:var(--ink)}
+.faq a{color:var(--accent)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.faq-item{border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);padding:28px}
+.faq-item h3{font-size:21px;line-height:1.32;margin-bottom:12px}
+.faq-item p{color:var(--muted);line-height:1.66;font-size:15.5px}
+.local{margin-top:16px;border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.local h3{font-size:18px;margin-bottom:10px}
+.local p,.local li{color:var(--muted);line-height:1.66;font-size:15.5px}
+.local ul{list-style:none}
+.local address{font-style:normal;color:var(--muted);line-height:1.66;font-size:15.5px}
+.local address b{color:var(--ink)}
+.quote-form{width:min(880px,100%);margin-top:38px;text-align:left;border:1px solid var(--line);border-radius:28px;background:var(--card);backdrop-filter:blur(20px);padding:clamp(26px,3.6vw,44px);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.quote-form h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;margin-bottom:10px}
+.quote-form .form-note{color:var(--muted);line-height:1.66;font-size:15.5px;margin-bottom:24px;max-width:62ch}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:16px;background:rgba(6,10,22,.72);color:var(--ink);font:inherit;font-size:16px;padding:15px 16px;outline:none}
+.field textarea{min-height:128px;resize:vertical;line-height:1.55}
+.field select option{background:#0a1124;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(159,216,255,.18)}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.form-actions .btn{border:0;cursor:pointer;font:inherit}
+.quote-form .form-alt{color:var(--muted);font-size:14px;line-height:1.6;margin-top:16px}
+.quote-form .form-alt a{color:var(--accent)}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}.form-actions .btn{flex:1 1 100%;text-align:center}}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:980px){.faq-grid,.local{grid-template-columns:1fr}.faq th,.faq td{padding:13px 14px}}
+@media (max-width:980px){
+  nav{display:none}
+  .hero-grid,.world-inner,.world.flip .world-inner{grid-template-columns:1fr}
+  .world.flip .visual{order:0}
+  .visual{min-height:320px}
+  .stage{height:54svh}
+  .panel{width:min(225px,60vw);margin-left:calc(min(225px,60vw)/-2);margin-top:calc(min(225px,60vw)*4.15/3/-2)}
+  .work-strip{grid-template-columns:1fr 1fr}
+  .work-strip .mini:last-of-type{grid-column:1/-1}
+  .work-strip .tag,.domain{display:none}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .progress{display:none}
+  .cta{margin-left:auto;padding:11px 18px}
+  .logo img{height:36px}
+  .bigword{top:7%}
+}
+@media (max-width:640px){
+  html,body{overflow-x:clip}
+  section{padding-inline:18px}
+  header{padding:12px 16px;gap:12px}
+  .logo img{height:30px}
+  .cta{font-size:13px;padding:10px 15px}
+  .hero-pin{height:330vh}
+  .hero{justify-content:flex-start;padding-top:82px;padding-bottom:18px}
+  .hero-grid{gap:14px}
+  .hero-grid>*,.world-inner>*{min-width:0}
+  .bigword{font-size:27vw;top:9%}
+  .eyebrow{font-size:10px;letter-spacing:.16em;padding:7px 12px;max-width:100%}
+  h1{font-size:clamp(37px,11vw,46px);margin:16px 0 12px;max-width:12ch}
+  .lead{font-size:15.5px;line-height:1.55}
+  .actions{gap:10px;margin-top:20px}
+  .actions .btn{flex:1 1 0;text-align:center;padding:14px 8px;font-size:14.5px;white-space:nowrap}
+  .stage{height:40svh;min-height:300px}
+  .panel{width:min(196px,54vw);margin-left:calc(min(196px,54vw)/-2);margin-top:calc(min(196px,54vw)*4.15/3/-2);border-radius:20px}
+  .panel figcaption{font-size:16px;padding:36px 14px 13px}
+  .orbit-ui{gap:12px;margin-top:2px}
+  .orbit-ui .now{min-width:0;font-size:11.5px;letter-spacing:.12em}
+  .orbit-track{flex:1;width:auto}
+  .orbit-ui .hint{display:none}
+  .strip-wrap{padding-bottom:26px}
+  .work-strip{padding:12px;gap:10px;border-radius:20px}
+  .mini img{height:88px}
+  .mini div{padding:10px 12px}
+  .mini b{font-size:14px}
+  .mini span{font-size:12px}
+  .marquee{padding:13px 0}
+  .marquee div{font-size:13px;gap:34px}
+  .world{padding-block:34px}
+  .world-inner{gap:16px}
+  .visual{min-height:262px;border-radius:24px}
+  .visual .num{top:16px;left:18px;font-size:13px}
+  .visual .cap{left:18px;right:18px;bottom:16px;font-size:20px}
+  .card{padding:24px 20px;border-radius:24px}
+  .chip{font-size:10.5px;letter-spacing:.14em;max-width:100%;white-space:normal;line-height:1.5}
+  .world h2{font-size:37px;margin:14px 0 12px}
+  .world p{font-size:15.5px;line-height:1.62}
+  .feats{gap:8px;margin-top:18px}
+  .feats span{font-size:12.5px;padding:8px 12px}
+  .enter{margin-top:22px;padding:15px 26px}
+  .services h2{font-size:34px;margin-bottom:22px}
+  .svc-grid{grid-template-columns:1fr;gap:12px}
+  .svc{padding:22px}
+  .final{padding-block:64px}
+  .final h2{font-size:41px}
+  .final .actions{width:100%}
+  .final .actions .btn{flex:1 1 100%}
+  footer{flex-direction:column;gap:9px;padding:24px 18px calc(30px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
+
+/* Content sections use the same identity as the landing. */
+nav a.lang-pill{border:1px solid var(--line);border-radius:999px;padding:7px 15px;color:var(--ink);background:rgba(8,13,30,.5)}
+nav a.lang-pill:hover{border-color:var(--accent)}
+.svc h3{font-size:20px;margin-bottom:10px;letter-spacing:-.01em}
+.svc h3 a{color:inherit;text-decoration:none}
+.svc h3 a:hover{color:var(--accent)}
+.svc .more{display:inline-block;margin-top:16px;color:var(--accent);font-weight:700;text-decoration:none;font-size:15px}
+.svc .more:hover{color:var(--ink)}
+.industry-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;color:var(--muted);font-size:14px;letter-spacing:.06em}
+.industry-row a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--ink);background:rgba(10,17,36,.55);text-decoration:none;font-size:14px;letter-spacing:0}
+.industry-row a:hover{border-color:var(--accent);color:var(--accent)}
+.faq h2:not(:first-of-type){margin-top:64px}
+.faq .intro a,.faq p.body a{color:var(--accent)}
+.faq p.body{color:var(--muted);line-height:1.68;font-size:17px;max-width:72ch;margin-bottom:20px}
+ol.steps-grid{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:8px 0 10px}
+ol.steps-grid li{counter-increment:step;border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);padding:28px;color:var(--muted);line-height:1.62;font-size:15px}
+ol.steps-grid li::before{content:"0" counter(step);color:var(--accent);font-weight:800;letter-spacing:.2em;font-size:13px;display:block;margin-bottom:16px}
+ol.steps-grid h3{color:var(--ink);font-size:19px;margin-bottom:10px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:var(--card);backdrop-filter:blur(16px);margin-bottom:16px}
+.table-wrap table{border:0;border-radius:0;background:transparent;backdrop-filter:none;margin-bottom:0;min-width:640px}
+.svc-grid.cols-auto{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.svc a.more{color:var(--accent)}
+.final .actions{justify-content:center;margin-top:34px}
+.byline{color:var(--muted);font-size:13.5px}
+.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;width:100%}
+.foot-cols h3{color:var(--ink);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.foot-cols ul{list-style:none;display:grid;gap:9px}
+.foot-cols a{color:var(--muted);text-decoration:none}
+.foot-cols a:hover{color:var(--ink)}
+.foot-cols address{font-style:normal;line-height:1.8;color:var(--muted)}
+.foot-cols address b{color:var(--ink)}
+@media (max-width:860px){.faq h2:not(:first-of-type){margin-top:44px}}
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -273,50 +515,100 @@
 </script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="logo" href="/es/" aria-label="Naiam Studio">NAIAM<span> STUDIO</span></a>
-<nav class="main" aria-label="Main"><a href="/es/configuradores-3d/">Configuradores 3D</a><a href="/es/tours-virtuales/">Tours virtuales</a><a href="/es/museos-virtuales/">Museos virtuales</a><a href="/es/mundos-interactivos/">Mundos interactivos</a><a href="/es/#contacto">Pedir una cotización</a><a class="lang" href="/" hreflang="en">English</a></nav>
-</div></header>
-<main><div class="wrap">
-<span class="eyebrow">Fábrica de software 3D inmersivo</span>
-<h1>Experiencias 3D inmersivas que venden</h1>
-<p class="bluf">Naiam Studio es una fábrica de software 3D inmersivo con base en Córdoba, Córdoba, Argentina, que atiende clientes en todo el mundo y abre 24/7. Creamos configuradores 3D, tours virtuales, museos virtuales y mundos interactivos que corren en el navegador desde un enlace, sin instalar aplicaciones, para inmobiliarias, concesionarias, marcas náuticas y cultura.</p>
-<p class="byline">Por el equipo de Naiam Studio en Córdoba, Córdoba, Argentina. Actualizado el 30 de diciembre de 2026.</p>
-<div class="actions">
-<a class="btn primary" href="#contacto">Pedir una cotización →</a>
-<a class="btn ghost" href="https://democar.naiamstudio.com/" target="_blank" rel="noopener">Abrir Democar, la demo en vivo ↗</a>
-<a class="btn ghost" href="https://wa.me/5493517873780?text=Hola%20Naiam%20Studio%2C%20quiero%20empezar%20un%20proyecto%203D." target="_blank" rel="noopener">WhatsApp ↗</a>
-</div>
-<section><h2>¿Qué construye Naiam Studio?</h2><p class="body">Construimos cuatro formatos inmersivos. Un configurador 3D es una experiencia web donde el cliente cambia colores, piezas y opciones sobre un modelo 3D en vivo. Un tour virtual es un espacio 3D transitable que el comprador explora desde un enlace. Un museo virtual reúne salas de artistas, catálogos y exposiciones en 3D, con un panel que cada artista gestiona por su cuenta. Un mundo interactivo convierte un enlace en un océano, una tienda o un mundo de marca navegable.</p><p class="body">Cada proyecto se diseña, se programa y se publica para la web. Las demos están en vivo hoy: Democar muestra un configurador de autos en tiempo real, Demo Ocean un océano navegable con velero y yate a motor con interior completo, Vanguardiart un museo de arte virtual, ScrollCar una historia de producto para estudios de PPF y polarizado, y Roadster un simulador físico en tiempo real.</p>
-<div class="grid"><div class="card"><span class="n">01</span><h3>Configuradores 3D que se prueban en el navegador</h3><p>Configuradores 3D en el navegador para explorar productos, comparar opciones y pedir cotización. Naiam Studio, Córdoba, alcance global, atención 24/7.</p><a class="more" href="/es/configuradores-3d/">Configuradores 3D que se prueban en el navegador →</a></div><div class="card"><span class="n">02</span><h3>Tours virtuales para recorrer espacios desde el navegador</h3><p>Tours virtuales interactivos en el navegador para recorrer espacios, destacar puntos de interés y recibir consultas. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/tours-virtuales/">Tours virtuales para recorrer espacios desde el navegador →</a></div><div class="card"><span class="n">03</span><h3>Museos virtuales con salas que se recorren en 3D</h3><p>Museos virtuales en el navegador con salas 3D, obras explorables y gestión por artista. Conozca Vanguardiart, de Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/museos-virtuales/">Museos virtuales con salas que se recorren en 3D →</a></div><div class="card"><span class="n">04</span><h3>Mundos interactivos 3D para explorar en el navegador</h3><p>Mundos interactivos 3D en el navegador para marcas, cultura y educación, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/mundos-interactivos/">Mundos interactivos 3D para explorar en el navegador →</a></div></div></section>
-<section><h2>3D para cada industria</h2><div class="grid"><div class="card"><h3>Experiencias 3D para inmobiliarias y desarrollos</h3><p>Experiencias 3D para inmobiliarias: recorridos de propiedades en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/inmobiliarias-3d/">Experiencias 3D para inmobiliarias y desarrollos →</a></div><div class="card"><h3>Experiencias 3D para el sector automotriz</h3><p>Experiencias 3D para el sector automotriz: configuradores, servicios y simuladores en el navegador. Naiam Studio, Córdoba, Argentina, alcance global, 24/7.</p><a class="more" href="/es/automotriz-3d/">Experiencias 3D para el sector automotriz →</a></div><div class="card"><h3>Experiencias 3D para yates y embarcaciones</h3><p>Experiencias 3D para yates y náutica: recorridos de cubierta e interior en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/yates-3d/">Experiencias 3D para yates y embarcaciones →</a></div></div></section>
-<section><h2>¿Por qué mostrar en 3D antes de la visita?</h2><div class="grid"><div class="card"><span class="n">01</span><h3>El cliente explora antes de visitar</h3><p>Un comprador recorre la casa, configura el auto o entra al yate desde su teléfono. La visita presencial llega después, con las dudas básicas ya resueltas y una intención más clara.</p></div><div class="card"><span class="n">02</span><h3>Un enlace, sin aplicaciones</h3><p>Cada experiencia corre en el navegador. El equipo comercial comparte un enlace por WhatsApp, correo o redes, y el cliente entra en segundos, sin descargas ni registros.</p></div><div class="card"><span class="n">03</span><h3>Opciones que se entienden</h3><p>Colores, materiales, piezas y precios se ven sobre el producto real en 3D, no en una lista. El cliente compara variantes en vivo y decide con más confianza.</p></div><div class="card"><span class="n">04</span><h3>Contenido que se comparte</h3><p>Un mundo navegable es una experiencia que la gente reenvía. El enlace viaja entre clientes, agentes y redes, y cada visita muestra el producto completo.</p></div><div class="card"><span class="n">05</span><h3>Equipo en Córdoba, clientes en el mundo</h3><p>Trabajamos desde Córdoba, Córdoba, Argentina, en español e inglés, con horario 24/7. Como todo se publica como enlace web, la distancia no limita el proyecto.</p></div></div></section>
-<section><h2>Formatos, industrias y demos en vivo</h2>
-<table><thead><tr><th scope="col">Formato</th><th scope="col">Industrias</th><th scope="col">Ejemplo en vivo</th></tr></thead><tbody><tr><td><b>Configuradores 3D</b></td><td>Automotriz, náutica y productos</td><td>Democar: pintura, ruedas y piezas aerodinámicas en vivo</td></tr><tr><td><b>Tours virtuales</b></td><td>Inmobiliarias, salones y espacios</td><td>Mundo inmobiliario en la página principal en inglés</td></tr><tr><td><b>Museos virtuales</b></td><td>Cultura, artistas y exposiciones</td><td>Vanguardiart: cada artista gestiona su sala</td></tr><tr><td><b>Mundos interactivos</b></td><td>Náutica, marcas y arquitectura</td><td>Demo Ocean y Roadster, navegables hoy</td></tr></tbody></table></section>
-<section><h2>¿Cómo empieza un proyecto 3D?</h2><ol class="steps"><li><h3>Abrir una demo</h3>Entrá a una demo en vivo y mirá el formato que más se acerca a tu producto: configurador, tour, museo o mundo interactivo.</li><li><h3>Contarnos el caso</h3>Escribinos por WhatsApp al +54 9 351 787-3780 o a hello@naiamstudio.com con tu producto, tu audiencia y tu objetivo comercial.</li><li><h3>Definir el formato</h3>Respondemos con el formato que encaja con tu caso y los pasos siguientes para diseñar, construir y publicar la experiencia.</li><li><h3>Publicar el enlace</h3>La experiencia queda en vivo como enlace web, lista para compartir en tu sitio, tus redes y tus conversaciones de venta.</li></ol></section>
-<section><h2>¿Quiénes somos?</h2><p class="body">Somos el equipo de Naiam Studio, una fábrica de software 3D inmersivo en Córdoba, Córdoba, Argentina. Diseñamos y programamos experiencias 3D en tiempo real para inmobiliarias, automotriz, náutica, cultura y arquitectura. También creamos Mizpa, nuestra herramienta de diagnóstico que evalúa si un sitio está listo para buscadores, asistentes de inteligencia artificial y agentes. Atendemos en español e inglés, abrimos 24/7 y publicamos cada proyecto como un enlace que funciona en cualquier navegador moderno, en cualquier país.</p></section>
-<section><h2>Demos en vivo para abrir hoy</h2>
-<p class="body">Cada demo corre en el navegador, sin instalar aplicaciones. Abrí la que más se acerca a tu industria y mirá el formato en acción antes de pedir una cotización.</p>
-<div class="grid">
-<div class="card"><h3>Democar</h3><p>Configurador 3D de autos en tiempo real: pintura, ruedas y piezas aerodinámicas en vivo.</p><a class="more" href="https://democar.naiamstudio.com/" target="_blank" rel="noopener">Abrir Democar, configurador de autos ↗</a></div>
-<div class="card"><h3>Demo Ocean</h3><p>Océano navegable con velero y yate a motor con interior completo, para marcas náuticas.</p><a class="more" href="https://ocean.naiamstudio.com/" target="_blank" rel="noopener">Abrir Demo Ocean, experiencia náutica ↗</a></div>
-<div class="card"><h3>Vanguardiart</h3><p>Museo de arte virtual con salas que cada artista gestiona desde su propio panel.</p><a class="more" href="https://vanguardiart.com/" target="_blank" rel="noopener">Abrir Vanguardiart, museo virtual ↗</a></div>
-<div class="card"><h3>ScrollCar</h3><p>Historia de producto en 3D para estudios de PPF y polarizado de autos.</p><a class="more" href="https://scrollcar.naiamstudio.com/" target="_blank" rel="noopener">Abrir ScrollCar, demo automotriz ↗</a></div>
-<div class="card"><h3>Roadster</h3><p>Simulador físico en tiempo real que se maneja desde el navegador.</p><a class="more" href="https://roadstertesla.naiamstudio.com/" target="_blank" rel="noopener">Abrir Roadster, simulador en vivo ↗</a></div>
-<div class="card"><h3>Mizpa</h3><p>Nuestra herramienta de diagnóstico: mide si un sitio está listo para buscadores, asistentes de IA y agentes.</p><a class="more" href="https://mizpa.naiamstudio.com/" target="_blank" rel="noopener">Abrir Mizpa, diagnóstico web ↗</a></div>
-</div></section>
+<canvas id="gl"></canvas>
+<div class="aurora"></div><div class="gridlines"></div><div class="vignette"></div>
 
-<section id="proceso"><h2>¿Cómo funciona un proyecto con Naiam Studio?</h2><p class="body">Cada proyecto sigue los mismos cinco pasos, en español o inglés, desde Córdoba para clientes en todo el mundo. El estudio abre 24/7 y cada experiencia se publica como un enlace de navegador, sin aplicaciones para instalar.</p><ol class="steps"><li><h3>Descubrimiento</h3>Abrís una demo en vivo y nos contás tu producto, tu audiencia y tu objetivo por WhatsApp o correo.</li><li><h3>Propuesta</h3>Respondemos con el formato que encaja con tu caso y una cotización para ese alcance. No hay un precio único de lista, porque el modelo, las opciones y el contenido cambian el trabajo.</li><li><h3>Producción 3D</h3>Diseñamos y construimos la experiencia: modelo, materiales, cámaras, interfaz y ruta de consulta.</li><li><h3>Revisión</h3>Abrís la experiencia desde un enlace, revisás cada opción y vista, y la refinamos con tus comentarios.</li><li><h3>Publicación y soporte</h3>La experiencia queda en vivo como enlace para tu sitio, tus campañas y tus conversaciones de venta, y las opciones se pueden actualizar cuando cambie tu oferta.</li></ol></section>
-<section><h2>¿Cómo se compara el 3D interactivo con fotos, video y 360 estático?</h2><table><thead><tr><th scope="col">Formato</th><th scope="col">Qué puede hacer el visitante</th><th scope="col">Límites</th><th scope="col">Ideal para</th></tr></thead><tbody><tr><td><b>Fotos y catálogo PDF</b></td><td>Ver imágenes fijas y listas fijas de opciones</td><td>Cada variante necesita su imagen; las combinaciones quedan imaginarias</td><td>Productos simples con pocas variantes</td></tr><tr><td><b>Video</b></td><td>Mirar un recorrido fijo elegido por el productor</td><td>El visitante no puede explorar, cambiar opciones ni ir a lo que le importa</td><td>Contar una historia y primera impresión</td></tr><tr><td><b>Visor 360 estático</b></td><td>Girar el producto o mirar un espacio capturado</td><td>Se ve la forma, pero opciones, interiores y precios no cambian en vivo</td><td>Mostrar terminación, forma y lugares capturados</td></tr><tr><td><b>3D interactivo de Naiam Studio</b></td><td>Configurar, recorrer, navegar o explorar el producto real en el navegador</td><td>Necesita un modelo 3D y reglas de opciones definidas antes del lanzamiento</td><td>Productos configurables, espacios y mundos que deben vender antes de la visita</td></tr></tbody></table></section>
-<section><h2>¿Sobre qué estándares construimos?</h2><p class="body">Construimos sobre estándares web abiertos y contrastamos el trabajo con fuentes primarias: la <a href="https://developer.mozilla.org/es/docs/Web/API/WebGL_API" target="_blank" rel="noopener">documentación de MDN sobre la API WebGL</a>, el <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">estándar WebGL del Khronos Group</a>, la <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">guía de web.dev sobre Core Web Vitals</a>, la <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">guía de Google Search Central sobre datos estructurados</a> y el <a href="https://schema.org/Organization" target="_blank" rel="noopener">vocabulario Organization de schema.org</a> que describe a este estudio en esta página.</p><div class="faq-grid"><article class="faq-item"><h3>¿Cómo contacto directamente a Naiam Studio?</h3><p>Contactá directamente a Naiam Studio por WhatsApp o teléfono al <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, llamá <a href="tel:+5493517873780">al mismo número</a> o escribí a <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. El estudio está en Córdoba, Córdoba, Argentina, atiende clientes en todo el mundo, responde en español e inglés y abre 24/7, así que podés escribir desde cualquier zona horaria.</p></article><article class="faq-item"><h3>¿Cuánto cuesta un proyecto 3D con Naiam Studio?</h3><p>Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance.</p></article></div></section>
-<section id="preguntas"><h2>Preguntas frecuentes</h2><div class="faq-grid"><article class="faq-item"><h3>¿Qué es Naiam Studio?</h3><p>Naiam Studio es una fábrica de software 3D inmersivo con base en Córdoba, Córdoba, Argentina, que atiende clientes en todo el mundo. Diseñamos y construimos experiencias 3D en tiempo real que corren en el navegador: configuradores de productos, tours virtuales, museos virtuales y mundos interactivos para inmobiliarias, automotriz, náutica y cultura.</p></article><article class="faq-item"><h3>¿Los visitantes necesitan instalar una aplicación?</h3><p>No. Cada experiencia de Naiam Studio corre directamente en el navegador web, así que el visitante abre un enlace y empieza a explorar sin descargas. Las demos Democar, Demo Ocean, Vanguardiart, ScrollCar y Roadster están en vivo hoy y funcionan en computadora y teléfono, cada una con una industria y un modelo de interacción distinto.</p></article><article class="faq-item"><h3>¿Con qué industrias trabaja Naiam Studio?</h3><p>Trabajamos con inmobiliarias, automotriz, náutica, cultura y arquitectura. Las concesionarias usan configuradores para vender autos antes de la visita, las desarrolladoras usan tours virtuales para mostrar viviendas antes de construirlas, las marcas de yates usan océanos e interiores navegables, y los museos usan salas 3D que cada artista gestiona desde su panel.</p></article><article class="faq-item"><h3>¿Dónde está Naiam Studio y qué zonas atiende?</h3><p>Naiam Studio está en Córdoba, Córdoba, Argentina, y atiende clientes en todo el mundo, porque cada proyecto se publica como un enlace que funciona en cualquier navegador moderno. Abrimos 24/7. Escribinos por WhatsApp o teléfono al +54 9 351 787-3780, por correo a hello@naiamstudio.com o en Instagram como @naiam_studio.</p></article><article class="faq-item"><h3>¿Cómo pido una cotización?</h3><p>Completá el formulario de esta página o escribinos por WhatsApp al +54 9 351 787-3780 con tu producto, tu audiencia y tu objetivo. Respondemos con el formato que encaja con tu caso, configurador, tour virtual, museo o mundo interactivo, y los pasos siguientes para diseñarlo, construirlo y publicarlo en la web.</p></article><article class="faq-item"><h3>¿Cuánto cuesta un proyecto 3D con Naiam Studio?</h3><p>Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance.</p></article></div></section>
-<section class="cta" id="contacto"><h2>Tu mundo, en 3D inmersivo</h2><p>Inmobiliarias, automotriz, náutica, cultura y arquitectura: demos en vivo que podés abrir hoy. Contanos qué querés construir y pedí una cotización por WhatsApp o correo.</p>
-<form class="quote" id="formulario-cotizacion" action="https://wa.me/5493517873780" method="get">
-<div><label for="cotizacion-nombre">Tu nombre</label>
+<header>
+  <a class="logo" href="#top" aria-label="Naiam Studio"><img src="/assets/logo-naiam-studio.png" alt="Naiam Studio"></a>
+  <nav>
+    <a href="#work">Trabajo</a><a href="#real-estate">Inmobiliarias</a><a href="#democar">Automotriz</a>
+    <a href="#demo-ocean">Náutica</a><a href="#vanguardiart">Cultura</a><a href="#contacto">Contacto</a><a class="lang-pill" href="/" hreflang="en" lang="en">English</a>
+  </nav>
+  <a class="cta" href="https://wa.me/5493517873780?text=Hola%20Naiam%20Studio%2C%20quiero%20empezar%20un%20proyecto%203D." target="_blank" rel="noopener">Empezar un proyecto ↗</a>
+</header>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main id="top">
+  <div class="hero-pin" id="heroPin"><section class="hero" data-theme="home">
+    <div class="bigword">NAIAM</div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">FÁBRICA DE SOFTWARE 3D INMERSIVO</span>
+        <h1>Experiencias 3D <span class="grad">inmersivas</span> que venden.</h1>
+        <p class="lead">Construimos 3D en tiempo real, tours virtuales y experiencias interactivas para inmobiliarias, automotriz, náutica y cultura, pensadas para atraer, enseñar y convertir.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explorar nuestro trabajo →</a>
+          <a class="btn ghost" href="#vanguardiart">Entrar a un mundo</a>
+        </div>
+      </div>
+      <div>
+        <div class="stage" id="stage"><div class="orbit" id="orbit"></div></div>
+        <div class="orbit-ui"><span class="now" id="orbitNow">VANGUARDIART</span><span class="orbit-track"><i id="orbitBar"></i></span><span class="hint">DESLIZÁ PARA ORBITAR ↓</span></div>
+      </div>
+    </div>
+  </section></div>
+  <section class="strip-wrap" data-theme="home">
+    <div class="work-strip" id="work" style="margin-top:0">
+      <span class="tag">TRABAJO SELECCIONADO</span>
+      <span class="domain"><i>●</i> naiamstudio.com</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+  <div id="world-sections"></div>
+
+  <section data-theme="home">
+    <div class="services">
+      <span class="eyebrow">QUÉ CONSTRUIMOS</span>
+      <h2>Un estudio. Todos los formatos inmersivos.</h2>
+      <div class="svc-grid">
+        <div class="svc"><span class="n">01</span><h3><a href="/es/configuradores-3d/">Configuradores 3D</a></h3><p>Autos, yates y productos que tus clientes personalizan en vivo en el navegador: colores, piezas, opciones y precio.</p><a class="more" href="/es/configuradores-3d/">Explorar configuradores 3D →</a></div>
+        <div class="svc"><span class="n">02</span><h3><a href="/es/tours-virtuales/">Tours virtuales</a></h3><p>Casas, salones y espacios transitables. Los compradores exploran antes de visitar, desde cualquier teléfono.</p><a class="more" href="/es/tours-virtuales/">Explorar tours virtuales →</a></div>
+        <div class="svc"><span class="n">03</span><h3><a href="/es/museos-virtuales/">Museos virtuales</a></h3><p>Salas de artistas, catálogos y exposiciones en 3D, con un panel que cada artista gestiona por su cuenta.</p><a class="more" href="/es/museos-virtuales/">Explorar museos virtuales →</a></div>
+        <div class="svc"><span class="n">04</span><h3><a href="/es/mundos-interactivos/">Mundos interactivos</a></h3><p>Océanos navegables, tiendas y mundos de marca que convierten un enlace en una experiencia para compartir.</p><a class="more" href="/es/mundos-interactivos/">Explorar mundos interactivos →</a></div>
+      </div>
+      <p class="industry-row"><span>3D POR INDUSTRIA</span><a href="/es/inmobiliarias-3d/">3D para inmobiliarias</a><a href="/es/automotriz-3d/">3D automotriz</a><a href="/es/yates-3d/">3D para yates</a><a href="/" hreflang="en" lang="en">English version</a></p>
+    </div>
+  </section>
+
+<section data-theme="home"><div class="faq"><h2>¿Qué construye Naiam Studio?</h2><p class="intro">Construimos cuatro formatos inmersivos. Un configurador 3D es una experiencia web donde el cliente cambia colores, piezas y opciones sobre un modelo 3D en vivo. Un tour virtual es un espacio 3D transitable que el comprador explora desde un enlace. Un museo virtual reúne salas de artistas, catálogos y exposiciones en 3D, con un panel que cada artista gestiona por su cuenta. Un mundo interactivo convierte un enlace en un océano, una tienda o un mundo de marca navegable.</p><p class="intro">Cada proyecto se diseña, se programa y se publica para la web. Las demos están en vivo hoy: Democar muestra un configurador de autos en tiempo real, Demo Ocean un océano navegable con velero y yate a motor con interior completo, Vanguardiart un museo de arte virtual, ScrollCar una historia de producto para estudios de PPF y polarizado, y Roadster un simulador físico en tiempo real.</p>
+<div class="svc-grid cols-auto"><div class="svc"><span class="n">01</span><h3>Configuradores 3D que se prueban en el navegador</h3><p>Configuradores 3D en el navegador para explorar productos, comparar opciones y pedir cotización. Naiam Studio, Córdoba, alcance global, atención 24/7.</p><a class="more" href="/es/configuradores-3d/">Configuradores 3D que se prueban en el navegador →</a></div><div class="svc"><span class="n">02</span><h3>Tours virtuales para recorrer espacios desde el navegador</h3><p>Tours virtuales interactivos en el navegador para recorrer espacios, destacar puntos de interés y recibir consultas. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/tours-virtuales/">Tours virtuales para recorrer espacios desde el navegador →</a></div><div class="svc"><span class="n">03</span><h3>Museos virtuales con salas que se recorren en 3D</h3><p>Museos virtuales en el navegador con salas 3D, obras explorables y gestión por artista. Conozca Vanguardiart, de Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/museos-virtuales/">Museos virtuales con salas que se recorren en 3D →</a></div><div class="svc"><span class="n">04</span><h3>Mundos interactivos 3D para explorar en el navegador</h3><p>Mundos interactivos 3D en el navegador para marcas, cultura y educación, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/mundos-interactivos/">Mundos interactivos 3D para explorar en el navegador →</a></div></div></div></section>
+<section data-theme="home"><div class="faq"><h2>3D para cada industria</h2><div class="svc-grid cols-auto"><div class="svc"><h3>Experiencias 3D para inmobiliarias y desarrollos</h3><p>Experiencias 3D para inmobiliarias: recorridos de propiedades en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, Argentina, alcance global.</p><a class="more" href="/es/inmobiliarias-3d/">Experiencias 3D para inmobiliarias y desarrollos →</a></div><div class="svc"><h3>Experiencias 3D para el sector automotriz</h3><p>Experiencias 3D para el sector automotriz: configuradores, servicios y simuladores en el navegador. Naiam Studio, Córdoba, Argentina, alcance global, 24/7.</p><a class="more" href="/es/automotriz-3d/">Experiencias 3D para el sector automotriz →</a></div><div class="svc"><h3>Experiencias 3D para yates y embarcaciones</h3><p>Experiencias 3D para yates y náutica: recorridos de cubierta e interior en el navegador, sin instalar aplicaciones. Naiam Studio, Córdoba, alcance global.</p><a class="more" href="/es/yates-3d/">Experiencias 3D para yates y embarcaciones →</a></div></div></div></section>
+<section data-theme="home"><div class="faq"><h2>¿Por qué mostrar en 3D antes de la visita?</h2><div class="svc-grid cols-auto"><div class="svc"><span class="n">01</span><h3>El cliente explora antes de visitar</h3><p>Un comprador recorre la casa, configura el auto o entra al yate desde su teléfono. La visita presencial llega después, con las dudas básicas ya resueltas y una intención más clara.</p></div><div class="svc"><span class="n">02</span><h3>Un enlace, sin aplicaciones</h3><p>Cada experiencia corre en el navegador. El equipo comercial comparte un enlace por WhatsApp, correo o redes, y el cliente entra en segundos, sin descargas ni registros.</p></div><div class="svc"><span class="n">03</span><h3>Opciones que se entienden</h3><p>Colores, materiales, piezas y precios se ven sobre el producto real en 3D, no en una lista. El cliente compara variantes en vivo y decide con más confianza.</p></div><div class="svc"><span class="n">04</span><h3>Contenido que se comparte</h3><p>Un mundo navegable es una experiencia que la gente reenvía. El enlace viaja entre clientes, agentes y redes, y cada visita muestra el producto completo.</p></div><div class="svc"><span class="n">05</span><h3>Equipo en Córdoba, clientes en el mundo</h3><p>Trabajamos desde Córdoba, Córdoba, Argentina, en español e inglés, con horario 24/7. Como todo se publica como enlace web, la distancia no limita el proyecto.</p></div></div></div></section>
+<section data-theme="home"><div class="faq"><h2>Formatos, industrias y demos en vivo</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Formato</th><th scope="col">Industrias</th><th scope="col">Ejemplo en vivo</th></tr></thead><tbody><tr><td><b>Configuradores 3D</b></td><td>Automotriz, náutica y productos</td><td>Democar: pintura, ruedas y piezas aerodinámicas en vivo</td></tr><tr><td><b>Tours virtuales</b></td><td>Inmobiliarias, salones y espacios</td><td>Mundo inmobiliario en la página principal en inglés</td></tr><tr><td><b>Museos virtuales</b></td><td>Cultura, artistas y exposiciones</td><td>Vanguardiart: cada artista gestiona su sala</td></tr><tr><td><b>Mundos interactivos</b></td><td>Náutica, marcas y arquitectura</td><td>Demo Ocean y Roadster, navegables hoy</td></tr></tbody></table></div></div></section>
+<section data-theme="home"><div class="faq"><h2>¿Cómo empieza un proyecto 3D?</h2><ol class="steps-grid"><li><h3>Abrir una demo</h3>Entrá a una demo en vivo y mirá el formato que más se acerca a tu producto: configurador, tour, museo o mundo interactivo.</li><li><h3>Contarnos el caso</h3>Escribinos por WhatsApp al +54 9 351 787-3780 o a hello@naiamstudio.com con tu producto, tu audiencia y tu objetivo comercial.</li><li><h3>Definir el formato</h3>Respondemos con el formato que encaja con tu caso y los pasos siguientes para diseñar, construir y publicar la experiencia.</li><li><h3>Publicar el enlace</h3>La experiencia queda en vivo como enlace web, lista para compartir en tu sitio, tus redes y tus conversaciones de venta.</li></ol></div></section>
+<section data-theme="home"><div class="faq"><h2>¿Quiénes somos?</h2><p class="intro">Somos el equipo de Naiam Studio, una fábrica de software 3D inmersivo en Córdoba, Córdoba, Argentina. Diseñamos y programamos experiencias 3D en tiempo real para inmobiliarias, automotriz, náutica, cultura y arquitectura. También creamos Mizpa, nuestra herramienta de diagnóstico que evalúa si un sitio está listo para buscadores, asistentes de inteligencia artificial y agentes. Atendemos en español e inglés, abrimos 24/7 y publicamos cada proyecto como un enlace que funciona en cualquier navegador moderno, en cualquier país.</p></div></section>
+<section data-theme="home"><div class="faq"><h2>Demos en vivo para abrir hoy</h2>
+<p class="intro">Cada demo corre en el navegador, sin instalar aplicaciones. Abrí la que más se acerca a tu industria y mirá el formato en acción antes de pedir una cotización.</p>
+<div class="svc-grid cols-auto">
+<div class="svc"><h3>Democar</h3><p>Configurador 3D de autos en tiempo real: pintura, ruedas y piezas aerodinámicas en vivo.</p><a class="more" href="https://democar.naiamstudio.com/" target="_blank" rel="noopener">Abrir Democar, configurador de autos ↗</a></div>
+<div class="svc"><h3>Demo Ocean</h3><p>Océano navegable con velero y yate a motor con interior completo, para marcas náuticas.</p><a class="more" href="https://ocean.naiamstudio.com/" target="_blank" rel="noopener">Abrir Demo Ocean, experiencia náutica ↗</a></div>
+<div class="svc"><h3>Vanguardiart</h3><p>Museo de arte virtual con salas que cada artista gestiona desde su propio panel.</p><a class="more" href="https://vanguardiart.com/" target="_blank" rel="noopener">Abrir Vanguardiart, museo virtual ↗</a></div>
+<div class="svc"><h3>ScrollCar</h3><p>Historia de producto en 3D para estudios de PPF y polarizado de autos.</p><a class="more" href="https://scrollcar.naiamstudio.com/" target="_blank" rel="noopener">Abrir ScrollCar, demo automotriz ↗</a></div>
+<div class="svc"><h3>Roadster</h3><p>Simulador físico en tiempo real que se maneja desde el navegador.</p><a class="more" href="https://roadstertesla.naiamstudio.com/" target="_blank" rel="noopener">Abrir Roadster, simulador en vivo ↗</a></div>
+<div class="svc"><h3>Mizpa</h3><p>Nuestra herramienta de diagnóstico: mide si un sitio está listo para buscadores, asistentes de IA y agentes.</p><a class="more" href="https://mizpa.naiamstudio.com/" target="_blank" rel="noopener">Abrir Mizpa, diagnóstico web ↗</a></div>
+</div></div></section>
+<section data-theme="home" id="proceso"><div class="faq"><h2>¿Cómo funciona un proyecto con Naiam Studio?</h2><p class="intro">Naiam Studio es una fábrica de software 3D inmersivo con base en Córdoba, Córdoba, Argentina, que atiende clientes en todo el mundo y abre 24/7. Creamos configuradores 3D, tours virtuales, museos virtuales y mundos interactivos que corren en el navegador desde un enlace, sin instalar aplicaciones, para inmobiliarias, concesionarias, marcas náuticas y cultura.</p><p class="intro">Cada proyecto sigue los mismos cinco pasos, en español o inglés, desde Córdoba para clientes en todo el mundo. El estudio abre 24/7 y cada experiencia se publica como un enlace de navegador, sin aplicaciones para instalar.</p><ol class="steps-grid"><li><h3>Descubrimiento</h3>Abrís una demo en vivo y nos contás tu producto, tu audiencia y tu objetivo por WhatsApp o correo.</li><li><h3>Propuesta</h3>Respondemos con el formato que encaja con tu caso y una cotización para ese alcance. No hay un precio único de lista, porque el modelo, las opciones y el contenido cambian el trabajo.</li><li><h3>Producción 3D</h3>Diseñamos y construimos la experiencia: modelo, materiales, cámaras, interfaz y ruta de consulta.</li><li><h3>Revisión</h3>Abrís la experiencia desde un enlace, revisás cada opción y vista, y la refinamos con tus comentarios.</li><li><h3>Publicación y soporte</h3>La experiencia queda en vivo como enlace para tu sitio, tus campañas y tus conversaciones de venta, y las opciones se pueden actualizar cuando cambie tu oferta.</li></ol></div></section>
+<section data-theme="home"><div class="faq"><h2>¿Cómo se compara el 3D interactivo con fotos, video y 360 estático?</h2><div class="table-wrap"><table><thead><tr><th scope="col">Formato</th><th scope="col">Qué puede hacer el visitante</th><th scope="col">Límites</th><th scope="col">Ideal para</th></tr></thead><tbody><tr><td><b>Fotos y catálogo PDF</b></td><td>Ver imágenes fijas y listas fijas de opciones</td><td>Cada variante necesita su imagen; las combinaciones quedan imaginarias</td><td>Productos simples con pocas variantes</td></tr><tr><td><b>Video</b></td><td>Mirar un recorrido fijo elegido por el productor</td><td>El visitante no puede explorar, cambiar opciones ni ir a lo que le importa</td><td>Contar una historia y primera impresión</td></tr><tr><td><b>Visor 360 estático</b></td><td>Girar el producto o mirar un espacio capturado</td><td>Se ve la forma, pero opciones, interiores y precios no cambian en vivo</td><td>Mostrar terminación, forma y lugares capturados</td></tr><tr><td><b>3D interactivo de Naiam Studio</b></td><td>Configurar, recorrer, navegar o explorar el producto real en el navegador</td><td>Necesita un modelo 3D y reglas de opciones definidas antes del lanzamiento</td><td>Productos configurables, espacios y mundos que deben vender antes de la visita</td></tr></tbody></table></div></div></section>
+<section data-theme="home"><div class="faq"><h2>¿Sobre qué estándares construimos?</h2><p class="intro">Construimos sobre estándares web abiertos y contrastamos el trabajo con fuentes primarias: la <a href="https://developer.mozilla.org/es/docs/Web/API/WebGL_API" target="_blank" rel="noopener">documentación de MDN sobre la API WebGL</a>, el <a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener">estándar WebGL del Khronos Group</a>, la <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">guía de web.dev sobre Core Web Vitals</a>, la <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">guía de Google Search Central sobre datos estructurados</a> y el <a href="https://schema.org/Organization" target="_blank" rel="noopener">vocabulario Organization de schema.org</a> que describe a este estudio en esta página.</p><div class="faq-grid"><article class="faq-item"><h3>¿Cómo contacto directamente a Naiam Studio?</h3><p>Contactá directamente a Naiam Studio por WhatsApp o teléfono al <a href="https://wa.me/5493517873780" target="_blank" rel="noopener">+54 9 351 787-3780</a>, llamá <a href="tel:+5493517873780">al mismo número</a> o escribí a <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>. El estudio está en Córdoba, Córdoba, Argentina, atiende clientes en todo el mundo, responde en español e inglés y abre 24/7, así que podés escribir desde cualquier zona horaria.</p></article><article class="faq-item"><h3>¿Cuánto cuesta un proyecto 3D con Naiam Studio?</h3><p>Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance.</p></article></div></div></section>
+<section data-theme="home" id="preguntas"><div class="faq"><h2>Preguntas frecuentes</h2><div class="faq-grid"><article class="faq-item"><h3>¿Qué es Naiam Studio?</h3><p>Naiam Studio es una fábrica de software 3D inmersivo con base en Córdoba, Córdoba, Argentina, que atiende clientes en todo el mundo. Diseñamos y construimos experiencias 3D en tiempo real que corren en el navegador: configuradores de productos, tours virtuales, museos virtuales y mundos interactivos para inmobiliarias, automotriz, náutica y cultura.</p></article><article class="faq-item"><h3>¿Los visitantes necesitan instalar una aplicación?</h3><p>No. Cada experiencia de Naiam Studio corre directamente en el navegador web, así que el visitante abre un enlace y empieza a explorar sin descargas. Las demos Democar, Demo Ocean, Vanguardiart, ScrollCar y Roadster están en vivo hoy y funcionan en computadora y teléfono, cada una con una industria y un modelo de interacción distinto.</p></article><article class="faq-item"><h3>¿Con qué industrias trabaja Naiam Studio?</h3><p>Trabajamos con inmobiliarias, automotriz, náutica, cultura y arquitectura. Las concesionarias usan configuradores para vender autos antes de la visita, las desarrolladoras usan tours virtuales para mostrar viviendas antes de construirlas, las marcas de yates usan océanos e interiores navegables, y los museos usan salas 3D que cada artista gestiona desde su panel.</p></article><article class="faq-item"><h3>¿Dónde está Naiam Studio y qué zonas atiende?</h3><p>Naiam Studio está en Córdoba, Córdoba, Argentina, y atiende clientes en todo el mundo, porque cada proyecto se publica como un enlace que funciona en cualquier navegador moderno. Abrimos 24/7. Escribinos por WhatsApp o teléfono al +54 9 351 787-3780, por correo a hello@naiamstudio.com o en Instagram como @naiam_studio.</p></article><article class="faq-item"><h3>¿Cómo pido una cotización?</h3><p>Completá el formulario de esta página o escribinos por WhatsApp al +54 9 351 787-3780 con tu producto, tu audiencia y tu objetivo. Respondemos con el formato que encaja con tu caso, configurador, tour virtual, museo o mundo interactivo, y los pasos siguientes para diseñarlo, construirlo y publicarlo en la web.</p></article><article class="faq-item"><h3>¿Cuánto cuesta un proyecto 3D con Naiam Studio?</h3><p>Naiam Studio cotiza cada proyecto 3D según el alcance, así que no hay un precio único de lista. La cotización depende del formato, del modelo 3D, de la cantidad de opciones o espacios y del contenido que ya tengas. Enviá tu producto, tu audiencia y tu objetivo por WhatsApp al +54 9 351 787-3780 o por correo a hello@naiamstudio.com, y respondemos con el formato que encaja y una cotización para ese alcance.</p></article></div></div></section>
+
+  <section class="final" id="contacto" data-theme="home">
+    <span class="eyebrow">NAIAM STUDIO</span>
+    <h2>Tu mundo, en 3D inmersivo.</h2>
+    <p class="lead" style="margin-top:20px;text-align:center">Inmobiliarias, automotriz, náutica, cultura y arquitectura: demos en vivo que podés abrir hoy. Contanos qué querés construir y pedí una cotización por WhatsApp o correo.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://wa.me/5493517873780?text=Hola%20Naiam%20Studio%2C%20quiero%20empezar%20un%20proyecto%203D." target="_blank" rel="noopener">Empezar un proyecto ↗</a>
+      <a class="btn ghost" href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a>
+    </div>
+    <form class="quote-form" id="formulario-cotizacion" action="https://wa.me/5493517873780" method="get"><h3>Pedir una cotización</h3><p class="form-note">Contanos qué querés construir. El formulario abre WhatsApp con tu mensaje listo para enviar a Naiam Studio en Córdoba, Córdoba, Argentina. Atendemos clientes en todo el mundo y abrimos 24/7.</p><div class="form-grid"><div class="field"><label for="cotizacion-nombre">Tu nombre</label>
 <input id="cotizacion-nombre" name="name" type="text" autocomplete="name" required></div>
-<div><label for="cotizacion-correo">Correo electrónico</label>
+<div class="field"><label for="cotizacion-correo">Correo electrónico</label>
 <input id="cotizacion-correo" name="email" type="email" autocomplete="email" required></div>
-<div><label for="cotizacion-proyecto">Tipo de proyecto</label>
+<div class="field full"><label for="cotizacion-proyecto">Tipo de proyecto</label>
 <select id="cotizacion-proyecto" name="project" required>
 <option value="">Elegí un tipo de proyecto</option>
 <option value="Configurador 3D">Configurador 3D</option>
@@ -325,15 +617,18 @@
 <option value="Mundo interactivo">Mundo interactivo</option>
 <option value="Otro">Otro</option>
 </select></div>
-<div><label for="cotizacion-mensaje">Mensaje</label>
+<div class="field full"><label for="cotizacion-mensaje">Mensaje</label>
 <textarea id="cotizacion-mensaje" name="message" required placeholder="Tu producto, tu audiencia y tu objetivo"></textarea></div>
-<div class="form-actions">
+</div><div class="form-actions">
 <button class="btn primary" type="submit">Pedir cotización por WhatsApp ↗</button>
 <button class="btn ghost" type="button" id="cotizacion-correo-boton">Enviar por correo</button>
 </div>
-</form></section>
-</div></main>
-<footer class="site"><div class="wrap"><div class="cols">
+<p class="form-alt">¿Preferís un mensaje directo? Escribí a <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a> o llamá al <a href="tel:+5493517873780">+54 9 351 787-3780</a>.</p></form>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-cols">
 <div><h3>Estudio</h3><address><b>Naiam Studio</b><br>Córdoba, Córdoba, Argentina — clientes en todo el mundo<br>Abierto 24/7<br>
 <a href="tel:+5493517873780">+54 9 351 787-3780</a><br>
 <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a><br>
@@ -343,7 +638,13 @@
 <div><h3>Servicios</h3><ul><li><a href="/es/configuradores-3d/">Configuradores 3D</a></li><li><a href="/es/tours-virtuales/">Tours virtuales</a></li><li><a href="/es/museos-virtuales/">Museos virtuales</a></li><li><a href="/es/mundos-interactivos/">Mundos interactivos</a></li></ul></div>
 <div><h3>Industrias</h3><ul><li><a href="/es/inmobiliarias-3d/">Inmobiliarias</a></li><li><a href="/es/automotriz-3d/">Automotriz</a></li><li><a href="/es/yates-3d/">Yates</a></li></ul></div>
 <div><h3>Zonas que atendemos</h3><ul><li>Todo el mundo</li><li>Córdoba, Córdoba, Argentina</li><li>América Latina</li><li>Proyectos web en español e inglés</li></ul></div>
-</div></div></footer>
+</div>
+  <span>© Naiam Studio — Experiencias 3D inmersivas<br><span class="byline">Por el equipo de Naiam Studio en Córdoba, Córdoba, Argentina. Actualizado el 30 de diciembre de 2026.</span><br>
+  Córdoba, Argentina · <a href="tel:+5493517873780">+54 9 351 787-3780</a> · <a href="mailto:hello@naiamstudio.com">hello@naiamstudio.com</a></span>
+  <span>Inmobiliarias · Automotriz · Náutica · Cultura · Arquitectura<br>
+  <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a> · naiamstudio.com</span>
+</footer>
+
 <script>
 /* Save the language choice in a cookie. The edge rule reads it. */
 (function () {
@@ -382,6 +683,292 @@
       encodeURIComponent('Pedido de cotización 3D') + '&body=' + encodeURIComponent(readFormText());
   }});
 }})();
+</script>
+<script>
+/* ===== DATA: add a world here and the whole site grows ===== */
+const WORLDS = [
+  { id:'vanguardiart', name:'Vanguardiart', cat:'Cultura / Museo virtual', img:'/assets/world-vanguardiart.jpg',
+    url:'https://vanguardiart.com/', live:true,
+    desc:'Un museo de arte virtual en 3D donde cada artista tiene su propia sala. Los visitantes entran desde el navegador, sin aplicaciones ni descargas, y cada artista gestiona su catálogo desde su panel.',
+    feats:['Salas de artistas','Catálogo en vivo','ES / EN','Exposiciones presenciales'],
+    theme:{ bg:0x0a0618, fog:0x1a0f38, ring:0xb79cff, particle:0xd9c9ff, accent:'#b79cff', accent2:'#5eead4' } },
+  { id:'demo-ocean', name:'Demo Ocean', cat:'Náutica / Experiencia en yate', img:'/assets/world-demo-ocean.jpg',
+    url:'https://ocean.naiamstudio.com/', live:true,
+    desc:'Un océano 3D navegable creado con MiradorTec: velero, yate a motor con interior completo y una lancha, cámara libre, turbo y anillos para coleccionar, en computadora y teléfono.',
+    feats:['3 embarcaciones','Cámara libre','Joystick móvil','Interior completo del yate'],
+    theme:{ bg:0x02141f, fog:0x073a56, ring:0x38e1ff, particle:0x9beaff, accent:'#38e1ff', accent2:'#2dd4bf' } },
+  { id:'democar', name:'Democar', cat:'Automotriz / Configurador', img:'/assets/world-democar.jpg',
+    url:'https://democar.naiamstudio.com/', live:true,
+    desc:'Un configurador de autos 3D en tiempo real en el navegador: pintura, ruedas y piezas aerodinámicas cambian en vivo mientras el auto gira bajo la luz del salón. El formato que las concesionarias usan para vender antes de la visita.',
+    feats:['Pintura y ruedas en vivo','Kits aerodinámicos','Luz de salón','Configuraciones para compartir'],
+    theme:{ bg:0x080614, fog:0x22124e, ring:0x8b7cff, particle:0xc4b5fd, accent:'#8b7cff', accent2:'#38e1ff' } },
+  { id:'scrollcar', name:'ScrollCar', cat:'Automotriz / PPF y polarizado', img:'/assets/world-scrollcar.jpg',
+    url:'https://scrollcar.naiamstudio.com/', live:true,
+    desc:'Una historia de producto en 3D guiada por el desplazamiento, para estudios de PPF y polarizado: el brillo se vuelve satinado panel por panel, las luces cortan un túnel nocturno y la visita termina en una reserva.',
+    feats:['Brillo / satinado','Relato con desplazamiento','Manejo nocturno','Reserva integrada'],
+    theme:{ bg:0x02120e, fog:0x06382c, ring:0x2ee6c8, particle:0x99f6e4, accent:'#2ee6c8', accent2:'#0d9488' } },
+  { id:'roadster', name:'Roadster', cat:'Automotriz / Simulador físico', img:'/assets/world-roadster.jpg',
+    url:'https://roadstertesla.naiamstudio.com/', live:true,
+    desc:'Un simulador físico en tiempo real en el navegador: subí por una rampa curva hasta que el auto queda colgando de ventiladores de succión, gira en el aire con propulsores de gas frío y aterriza sobre sus ruedas.',
+    feats:['Física real','Ventiladores de succión','Propulsores de gas frío','Manejo con joystick'],
+    theme:{ bg:0x0d0505, fog:0x2b0d0d, ring:0xff4d4d, particle:0xffb3b3, accent:'#ff6b6b', accent2:'#2ee6c8' } },
+  { id:'real-estate', name:'Inmobiliarias', cat:'Tour virtual interactivo', img:'/assets/world-real-estate.jpg',
+    url:null, live:false,
+    desc:'Tours inmersivos de propiedades que permiten recorrer la casa antes de construirla: distribución, luz y terminaciones, desde un solo enlace. El próximo mundo que se suma a la órbita.',
+    feats:['Distribuciones transitables','Luz de día / atardecer','Opciones de terminación','Captura de contactos'],
+    theme:{ bg:0x140c05, fog:0x3d2410, ring:0xffb86b, particle:0xffd9a8, accent:'#ffb86b', accent2:'#f472b6' } },
+  { id:'architecture', name:'Arquitectura', cat:'Modelo 3D y visualización', img:'/assets/world-architecture.jpg',
+    url:null, live:false,
+    desc:'Maquetas interactivas y visualización arquitectónica para estudios y desarrolladoras: orbitá el proyecto, cortá secciones y presentalo como un producto.',
+    feats:['Modelos interactivos','Cortes de sección','Modo presentación','Entrega web'],
+    theme:{ bg:0x0a0e14, fog:0x22303f, ring:0xcfe6ff, particle:0xe6f2ff, accent:'#cfe6ff', accent2:'#8b7cff' } },
+];
+const HOME_THEME = { bg:0x030612, fog:0x0b1730, ring:0x9fd8ff, particle:0xbfe3ff, accent:'#9fd8ff', accent2:'#8b7cff' };
+window.__NAIAM__ = { WORLDS, HOME_THEME };
+
+/* ===== DOM first: content never depends on the 3D layer ===== */
+const orbit = document.getElementById('orbit');
+const panels = WORLDS.map((w,i)=>{
+  const b = document.createElement('button');
+  b.className = 'panel'; b.setAttribute('aria-label', w.name);
+  b.innerHTML = `<img src="${w.img}" alt="${w.name}">
+    <span class="live">${w.live ? '<i>●</i> LIVE DEMO' : 'MUY PRONTO'}</span>
+    <figcaption>${w.name}<small>${w.cat}</small></figcaption>`;
+  b.addEventListener('click', ()=>{
+    if(window.__dragMoved > 6) return;
+    if(w.live) window.open(w.url,'_blank','noopener');
+    else document.getElementById(w.id)?.scrollIntoView({behavior:'smooth'}); });
+  orbit.appendChild(b);
+  return b;
+});
+window.__panels = panels;
+
+const strip = document.getElementById('work');
+WORLDS.forEach(w=>{
+  const a = document.createElement('a');
+  a.className = 'mini';
+  if(w.live){ a.href = w.url; a.target = '_blank'; a.rel = 'noopener'; } else a.href = '#'+w.id;
+  a.innerHTML = `<img src="${w.img}" alt="${w.name}"><div><b>${w.name}</b><span>${w.cat}</span></div>`;
+  strip.insertBefore(a, strip.lastElementChild);
+});
+
+document.getElementById('marquee').innerHTML =
+  Array(2).fill(WORLDS.map(w=>`<span><b>${w.name.toUpperCase()}</b> — ${w.cat.toUpperCase()}</span>`).join('<span>✦</span>')+'<span>✦</span>').join('');
+
+const wrap = document.getElementById('world-sections');
+WORLDS.forEach((w,i)=>{
+  const s = document.createElement('section');
+  s.className = 'world' + (i%2 ? ' flip' : '');
+  s.id = w.id; s.dataset.theme = w.id;
+  s.innerHTML = `<div class="world-inner">
+    <${'a'} class="visual" ${'${w.live ? `href="${w.url}" target="_blank" rel="noopener" aria-label="Abrir la demo en vivo de ${w.name}"` : `href="#${w.id}"`}'}><img src="${w.img}" alt="${w.name}">
+      <span class="num">0${i+1} / 0${WORLDS.length}</span>
+      <span class="cap">${w.name}<small>${w.cat}${w.live ? ' · Abrir demo en vivo ↗' : ''}</small></span></a>
+    <div class="card">
+      <span class="chip">${w.cat.toUpperCase()}</span>
+      <h2>${w.name}</h2><p>${w.desc}</p>
+      <div class="feats">${w.feats.map(f=>`<span>${f}</span>`).join('')}</div>
+      ${w.live
+        ? `<a class="enter" href="${w.url}" target="_blank" rel="noopener">Entrar a la demo en vivo ↗</a>`
+        : `<span class="enter soon">Muy pronto — preguntanos</span>`}
+    </div></div>`;
+  wrap.appendChild(s);
+});
+
+/* theme switching (CSS vars work even without WebGL) */
+const themes = { home:HOME_THEME, ...Object.fromEntries(WORLDS.map(w=>[w.id,w.theme])) };
+const sections = [...document.querySelectorAll('section[data-theme]')];
+const progress = document.getElementById('progress');
+sections.forEach(s=>{
+  const b = document.createElement('button');
+  b.addEventListener('click', ()=>s.scrollIntoView({behavior:'smooth'}));
+  progress.appendChild(b);
+});
+window.__setTheme = t=>{
+  document.documentElement.style.setProperty('--accent', t.accent);
+  document.documentElement.style.setProperty('--accent2', t.accent2);
+  window.__goalTheme = t;
+};
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      window.__setTheme(themes[e.target.dataset.theme]);
+      [...progress.children].forEach((b,i)=>b.classList.toggle('on', sections[i]===e.target));
+    }
+  });
+},{ threshold:.35 });
+sections.forEach(s=>io.observe(s));
+
+/* orbit carousel (pure DOM/CSS 3D) */
+const STEP = Math.PI*2/WORLDS.length;
+let angle = 0, dragging = false, lastX = 0, velocity = 0;
+window.__orbitTarget = 0;
+const stage = document.getElementById('stage');
+stage.addEventListener('pointerdown', e=>{ dragging=true; lastX=e.clientX; velocity=0; window.__dragMoved=0; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  const dx = e.clientX-lastX; lastX = e.clientX; window.__dragMoved=(window.__dragMoved||0)+Math.abs(dx);
+  dragOffset += dx*.006; velocity = dx*.006;
+});
+addEventListener('pointerup', ()=>{ dragging=false; });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pin = document.getElementById('heroPin');
+const orbitNow = document.getElementById('orbitNow');
+const orbitBar = document.getElementById('orbitBar');
+let dragOffset = 0;
+(function spin(){
+  requestAnimationFrame(spin);
+  /* pinned hero: page scroll is captured by the orbit until it completes a full turn */
+  const rect = pin.getBoundingClientRect();
+  const total = pin.offsetHeight - innerHeight;
+  /* deterministic capture: window.__captureProg pins progress + time */
+  const cap = window.__captureProg;
+  const prog = cap != null ? cap : Math.min(1, Math.max(0, -rect.top/total));
+  if(!dragging){ dragOffset += velocity; velocity *= .94; }
+  const scrollAngle = -prog * STEP * WORLDS.length;
+  window.__orbitTarget = scrollAngle + dragOffset;
+  angle = cap != null ? window.__orbitTarget : angle + (window.__orbitTarget-angle)*.09;
+  const active = ((Math.round(-angle/STEP) % WORLDS.length) + WORLDS.length) % WORLDS.length;
+  if(orbitNow.textContent !== WORLDS[active].name.toUpperCase()){
+    orbitNow.textContent = WORLDS[active].name.toUpperCase();
+    if(prog>0 && prog<1) window.__setTheme(WORLDS[active].theme);
+  }
+  orbitBar.style.width = (prog*100)+'%';
+  const R = Math.min(innerWidth*.23, 360);
+  const t = cap != null ? cap*20 : performance.now()*.001;
+  panels.forEach((p,i)=>{
+    const a = angle + i*STEP;
+    const x = Math.sin(a)*R, z = Math.cos(a)*R - R;
+    const s = .7 + (Math.cos(a)+1)/2*.42;
+    p.style.transform = `translate3d(${x}px,${Math.sin(t*1.15+i*1.3)*10}px,${z}px) rotateY(${-a*.55}rad) scale(${s})`;
+    p.style.zIndex = String(100+Math.round(Math.cos(a)*50));
+    p.style.opacity = String(.4 + (Math.cos(a)+1)/2*.6);
+  });
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+/* ===== THREE.JS LAYER (optional enhancement) ===== */
+try{
+  const THREE = await import('three');
+  const { HOME_THEME } = window.__NAIAM__;
+  const canvas = document.getElementById('gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<900 ? 1.5 : 2));
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(HOME_THEME.bg);
+  scene.fog = new THREE.FogExp2(HOME_THEME.fog, .026);
+  const camera = new THREE.PerspectiveCamera(58, 1, .1, 220);
+  camera.position.set(0, 2.4, 15);
+  const resize = ()=>{ renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); };
+  addEventListener('resize', resize); resize();
+
+  /* dense particle field */
+  const COUNT = 3400, pos = new Float32Array(COUNT*3);
+  for(let i=0;i<COUNT;i++){
+    const r = 12+Math.random()*52, t = Math.random()*Math.PI*2;
+    pos.set([Math.cos(t)*r,(Math.random()-.5)*36,Math.sin(t)*r-12], i*3);
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const pMat = new THREE.PointsMaterial({ color:HOME_THEME.particle, size:.1, transparent:true, opacity:.9, depthWrite:false });
+  const points = new THREE.Points(pGeo,pMat); scene.add(points);
+
+  /* wireframe planet + atmosphere */
+  const planetMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, wireframe:true, transparent:true, opacity:.16 });
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(6.4,42,30), planetMat);
+  planet.position.set(6.5,-2.4,-14); scene.add(planet);
+  const atmoMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.05, side:THREE.BackSide });
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(7.6,42,30), atmoMat);
+  atmo.position.copy(planet.position); scene.add(atmo);
+
+  /* orbital rings + platform discs */
+  const ringMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.6 });
+  const rings = new THREE.Group();
+  [[8.2,.014,Math.PI/2.25,0],[10.2,.01,Math.PI/2.05,.5],[12.4,.008,Math.PI/1.9,-.4],[14.6,.006,Math.PI/2.1,.9]]
+    .forEach(([r,tube,rx,rz])=>{
+      const m = new THREE.Mesh(new THREE.TorusGeometry(r,tube,8,240), ringMat);
+      m.rotation.set(rx,0,rz); rings.add(m);
+    });
+  rings.position.set(3.6,-1.8,-7); scene.add(rings);
+  const discMat = new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.18, side:THREE.DoubleSide });
+  [3.4,5,6.7,8.5].forEach((r,i)=>{
+    const d = new THREE.Mesh(new THREE.RingGeometry(r-.06,r,140), discMat);
+    d.rotation.x = -Math.PI/2; d.position.set(3.6,-4.8-i*.14,-7); scene.add(d);
+  });
+
+  /* tunnel of rings you fly through while scrolling */
+  const tunnel = new THREE.Group();
+  for(let i=0;i<14;i++){
+    const m = new THREE.Mesh(new THREE.TorusGeometry(9.5,.02,8,120),
+      new THREE.MeshBasicMaterial({ color:HOME_THEME.ring, transparent:true, opacity:.14 }));
+    m.position.z = -i*7; tunnel.add(m);
+  }
+  tunnel.position.set(0,1,-16); scene.add(tunnel);
+
+  /* floating glass shards */
+  const shardMat = new THREE.MeshPhysicalMaterial({ color:0xbfd9ff, transparent:true, opacity:.16, roughness:.1, metalness:.1 });
+  const shards = [];
+  for(let i=0;i<34;i++){
+    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(.16+Math.random()*.55,0), shardMat);
+    s.position.set((Math.random()-.5)*34,(Math.random()-.5)*18,-4-Math.random()*20);
+    s.userData = { sp:.2+Math.random()*.8, ph:Math.random()*Math.PI*2 };
+    scene.add(s); shards.push(s);
+  }
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  const glow = new THREE.PointLight(HOME_THEME.ring, 70, 70);
+  glow.position.set(5,5,5); scene.add(glow);
+
+  const cur = { bg:new THREE.Color(HOME_THEME.bg), fog:new THREE.Color(HOME_THEME.fog),
+                ring:new THREE.Color(HOME_THEME.ring), particle:new THREE.Color(HOME_THEME.particle) };
+  let mouseX=0, mouseY=0, visible=true;
+  addEventListener('pointermove', e=>{ mouseX=e.clientX/innerWidth-.5; mouseY=e.clientY/innerHeight-.5; });
+  document.addEventListener('visibilitychange', ()=>{ visible=!document.hidden; });
+  const clock = new THREE.Clock();
+
+  (function tick(){
+    requestAnimationFrame(tick);
+    if(!visible) return;
+    const t = clock.getElapsedTime(), sy = scrollY;
+    const page = Math.max(1, document.body.scrollHeight-innerHeight);
+    const prog = sy/page;
+
+    points.rotation.y = t*.018 + sy*.00014;
+    rings.rotation.y = t*.055 + sy*.0007;
+    rings.rotation.z = Math.sin(t*.18)*.07;
+    rings.position.y = -1.8 + Math.sin(t*.6)*.28;
+    planet.rotation.y = t*.05 + prog*2.4;
+    planet.position.x = 6.5 - prog*13;            /* planet travels across as you scroll */
+    planet.position.y = -2.4 + prog*5.2;
+    atmo.position.copy(planet.position);
+    tunnel.position.z = -16 + (sy*.012 % 7);      /* fly-through loop */
+    tunnel.rotation.z = t*.03;
+    shards.forEach(s=>{
+      s.rotation.x += .003*s.userData.sp; s.rotation.y += .004*s.userData.sp;
+      s.position.y += Math.sin(t*s.userData.sp+s.userData.ph)*.004;
+    });
+    camera.position.x += ((mouseX*2.6)-camera.position.x)*.04;
+    camera.position.y += ((2.4-mouseY*1.7)-camera.position.y)*.04;
+    camera.position.z = 15 - prog*3.2;            /* dolly in while navigating */
+    camera.lookAt(1.2,0,-7);
+
+    const goal = window.__goalTheme || HOME_THEME, k = .04;
+    cur.bg.lerp(new THREE.Color(goal.bg),k);
+    cur.fog.lerp(new THREE.Color(goal.fog),k);
+    cur.ring.lerp(new THREE.Color(goal.ring),k);
+    cur.particle.lerp(new THREE.Color(goal.particle),k);
+    scene.background.copy(cur.bg); scene.fog.color.copy(cur.fog);
+    ringMat.color.copy(cur.ring); discMat.color.copy(cur.ring);
+    planetMat.color.copy(cur.ring); atmoMat.color.copy(cur.ring);
+    tunnel.children.forEach(m=>m.material.color.copy(cur.ring));
+    pMat.color.copy(cur.particle); glow.color.copy(cur.ring);
+    renderer.render(scene,camera);
+  })();
+}catch(e){ /* WebGL/CDN unavailable: CSS aurora + content carry the page */ }
 </script>
 </body>
 </html>
